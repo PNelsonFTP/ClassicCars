@@ -1,5 +1,11 @@
 # Future improvements and acceptance status
 
+## November 30 inventory refresh
+
+The November 30 refresh retains **5,519 ads / 5,482 groups**, including **5,500 public ads / 5,469 public groups**. It added **50 ads**, recorded **555 numeric asking-price changes** (244 decreases, 311 increases), and refreshed details for **329 distinct ads**. **1 previously tracked ad** is newly seller-reported sold.
+
+The [refresh report](docs/validation/refresh-2026-11-30-comparison.md) records configured-source coverage, 5,155 due ClassicCars detail tasks and retained access/missing-page limits. Updated road tables provide 1,645 estimated ads from 157 city routes; default approximate four-hour shopping returns 481 ads / 475 groups, including 167 near-limit ads. The refresh fetched catalogs first, then used separate freshness-aware detail passes to reduce unnecessary repeat requests. The earlier same-day task-selection efficiency follow-up remains a code-level review item. Cross-listing identity, source permissions, unsupported origins/destinations and exact vehicle-location uncertainty remain open. Application code, dependencies and collection settings are unchanged.
+
 ## November 26 inventory refresh
 
 The November 26 refresh retains **5,469 ads / 5,432 groups**, including **5,450 public ads / 5,419 public groups**. It added **87 ads**, recorded **70 numeric asking-price changes** (67 decreases, 3 increases), and refreshed details for **329 distinct ads**. **4 previously tracked ads** are newly seller-reported sold.

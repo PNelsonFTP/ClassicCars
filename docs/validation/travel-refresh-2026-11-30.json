@@ -1,0 +1,39 @@
+{
+  "verifiedAt": "2026-11-30T21:03:20.754Z",
+  "exportGeneratedAt": "2026-11-30T21:03:16.257Z",
+  "latestInventoryObservation": "2026-11-30T21:02:55.799Z",
+  "publicAds": 5500,
+  "origins": [
+    "Wheaton, IL"
+  ],
+  "roadGraph": {
+    "version": "29160383e0b6755e298daaea8bb3d44cfbbdb4239e913ccb8eaafa38dec19c6a",
+    "sourceUrl": "https://download.geofabrik.de/north-america/us-midwest-latest.osm.pbf",
+    "observedAt": "2026-10-20T20:23:47Z",
+    "profile": "car-no-ferries-us-v1",
+    "region": "US Midwest",
+    "attribution": "© OpenStreetMap contributors. Traffic-free OSRM city routes; ferries excluded; US regional graph.",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  "places": 109723,
+  "routedPlaces": 157,
+  "unresolvedPlaces": 362,
+  "quality": {
+    "vehicleCities": 1002,
+    "advertisedCities": 5493,
+    "ambiguous": 146,
+    "offsite": 786,
+    "estimates": 1645,
+    "within": 497,
+    "borderline": 242,
+    "unknown": 3855,
+    "nearbyAwaitingDetail": 171
+  },
+  "defaultResults": 481,
+  "detailChunks": 55,
+  "publicFiles": 115,
+  "publicBytes": 74794214,
+  "travelSha256": "f21abd397a0e4dd3d31871c43cf4dc056ae18db9525c85f017305b421f3a2e4e",
+  "privacyScan": true,
+  "catalogParity": true
+}

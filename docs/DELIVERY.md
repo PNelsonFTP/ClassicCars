@@ -1,5 +1,11 @@
 # MuscleScout 1.1.0 delivery
 
+## November 30 inventory refresh
+
+The November 30 refresh retains **5,519 ads / 5,482 groups**, including **5,500 public ads / 5,469 public groups**. It added **50 ads**, recorded **555 numeric asking-price changes** (244 decreases, 311 increases), and refreshed details for **329 distinct ads**. **1 previously tracked ad** is newly seller-reported sold.
+
+The [refresh comparison](validation/refresh-2026-11-30-comparison.md), [public export audit](validation/public-export-review-2026-11-30.json), [travel verification](validation/travel-refresh-2026-11-30.json) and [static browser checks](validation/static-review-2026-11-30.json) record the verified data and exports. Updated road tables provide 1,645 estimated ads from 157 city routes; default approximate four-hour shopping returns 481 ads / 475 groups, including 167 near-limit ads. Private database/environment recovery pairs, raw evidence and road caches remain excluded from Git. Publication results are appended after deployment verification.
+
 ## November 26 inventory refresh
 
 The November 26 refresh retains **5,469 ads / 5,432 groups**, including **5,450 public ads / 5,419 public groups**. It added **87 ads**, recorded **70 numeric asking-price changes** (67 decreases, 3 increases), and refreshed details for **329 distinct ads**. **4 previously tracked ads** are newly seller-reported sold.
