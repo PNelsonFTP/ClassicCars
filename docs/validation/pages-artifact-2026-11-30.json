@@ -1,0 +1,151 @@
+{
+  "recordedAt": "2026-11-30T21:14:29.776Z",
+  "status": "repair locally verified; publication pending",
+  "inventoryCommit": "66c56d04ad19ec90bb75f6c5bd34eb6ca1955bce",
+  "failures": [
+    {
+      "workflowUrl": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/46512884543",
+      "attempt": 1,
+      "conclusion": "failure",
+      "failedStep": "deploy-pages artifact metadata lookup",
+      "uploadSucceeded": true,
+      "artifactId": 15423238781,
+      "artifactName": "github-pages",
+      "uploadedBytes": 5952902,
+      "uploadFinalizedAt": "2026-11-30T21:06:10.529Z",
+      "lookupAt": "2026-11-30T21:06:10.843Z",
+      "lookupArtifactCount": 0,
+      "laterApiArtifactCount": 1,
+      "laterApiArtifactExpired": false
+    },
+    {
+      "workflowUrl": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/46512884543",
+      "attempt": 2,
+      "action": "Reran failed Pages job; no application, inventory or workflow change.",
+      "conclusion": "failure",
+      "failedStep": "deploy-pages metadata lookup found two same-name artifacts after job reupload",
+      "artifactIds": [
+        15423818402,
+        15423238781
+      ]
+    },
+    {
+      "workflowUrl": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/46513795533",
+      "attempt": 1,
+      "conclusion": "failure",
+      "failedStep": "deploy-pages metadata lookup returned zero artifacts after successful upload"
+    }
+  ],
+  "interpretation": "Evidence is consistent with delayed artifact visibility; the exact GitHub-side cause is unconfirmed.",
+  "repair": {
+    "workflow": ".github/workflows/pages.yml",
+    "workflowSha256": "29dbfe8199f7e2e7a5dff68bed8d007a351f2d1e318099eb53287d5fa66181a1",
+    "attemptSpecificArtifactNames": true,
+    "currentRunIdNameSizeExpiryReadinessCheck": true,
+    "maximumPolls": 12,
+    "pollDelaySeconds": 5,
+    "settlingDelaySeconds": 5,
+    "stepTimeoutMinutes": 2,
+    "jobActionsPermission": "read",
+    "missingFilesFailClosed": true,
+    "applicationAndInventoryBytesUnchanged": true,
+    "dependenciesUnchanged": true
+  },
+  "checks": {
+    "checkedAt": "2026-11-30T21:14:02.912865+00:00",
+    "yamlSyntax": {
+      "passed": true,
+      "parser": "Ruby Psych 3.1.0",
+      "note": "YAML syntax verified; Psych uses YAML 1.1 on-key coercion. No workflow file rewritten."
+    },
+    "bashSyntax": true,
+    "allPassed": true,
+    "networkRequests": 0,
+    "cases": [
+      {
+        "name": "eventual",
+        "passed": true,
+        "exitCode": 0,
+        "apiCalls": 3,
+        "simulatedSleepSeconds": 15
+      },
+      {
+        "name": "always_missing",
+        "passed": true,
+        "exitCode": 1,
+        "apiCalls": 12,
+        "simulatedSleepSeconds": 60
+      },
+      {
+        "name": "gh403",
+        "passed": true,
+        "exitCode": 1,
+        "apiCalls": 1,
+        "simulatedSleepSeconds": 0
+      },
+      {
+        "name": "badquery",
+        "passed": true,
+        "exitCode": 1,
+        "apiCalls": 1,
+        "simulatedSleepSeconds": 0
+      },
+      {
+        "name": "invalid_id",
+        "passed": true,
+        "exitCode": 1,
+        "apiCalls": 0,
+        "simulatedSleepSeconds": 0
+      },
+      {
+        "name": "invalid_name",
+        "passed": true,
+        "exitCode": 1,
+        "apiCalls": 0,
+        "simulatedSleepSeconds": 0
+      },
+      {
+        "name": "wrong_name",
+        "passed": true,
+        "exitCode": 1,
+        "apiCalls": 12,
+        "simulatedSleepSeconds": 60
+      },
+      {
+        "name": "wrong_id",
+        "passed": true,
+        "exitCode": 1,
+        "apiCalls": 12,
+        "simulatedSleepSeconds": 60
+      },
+      {
+        "name": "expired",
+        "passed": true,
+        "exitCode": 1,
+        "apiCalls": 12,
+        "simulatedSleepSeconds": 60
+      },
+      {
+        "name": "empty_artifact",
+        "passed": true,
+        "exitCode": 1,
+        "apiCalls": 12,
+        "simulatedSleepSeconds": 60
+      }
+    ],
+    "releaseConfig": {
+      "actionsPinned": 13,
+      "dockerDigestPinned": true
+    },
+    "sbom": {
+      "manifestHashesVerified": 7,
+      "inputHashesVerified": true
+    }
+  },
+  "limitation": "REST readiness plus a settling delay mitigates the lookup race. The deployment action reads a separate artifact service; the exact GitHub-side cause is unconfirmed.",
+  "references": [
+    "https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/src/internal/api-client.js",
+    "https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/action.yml",
+    "https://docs.github.com/en/rest/actions/artifacts"
+  ]
+}

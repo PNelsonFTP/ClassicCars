@@ -68,6 +68,6 @@ Strict TypeScript, **305 unit tests in 29 files**, **20 desktop/mobile browser t
 
 The previously queued November 23 macOS check subsequently completed successfully; the [follow-up CI receipt](github-ci-nov23-followup-2026-11-26.json) records all six passing jobs.
 
-Application code, collection settings, dependencies and lockfile are unchanged. Baselines, raw seller evidence, credentials, databases and recovery copies remain private and ignored. The public snapshot excludes the configured restricted observations.
+Application code, collection settings, dependencies and lockfile are unchanged. The Pages workflow now uses attempt-specific artifact names and a bounded metadata-readiness check after repeated deployment lookup failures; the [incident receipt](pages-artifact-2026-11-30.json) distinguishes observed failures from the suspected GitHub-side visibility delay. Baselines, raw seller evidence, credentials, databases and recovery copies remain private and ignored. The public snapshot excludes the configured restricted observations.
 
 [Aggregate refresh evidence](refresh-2026-11-30.json). Publication results are recorded separately in [delivery status](../DELIVERY.md).

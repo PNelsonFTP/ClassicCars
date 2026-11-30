@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -43,9 +44,35 @@ jobs:
       - name: Package static output
         run: tar --dereference --hard-dereference --directory out --exclude=.git --exclude=.github -cf "$RUNNER_TEMP/artifact.tar" .
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        id: pages_artifact
         with:
-          name: github-pages
+          name: github-pages-${{ github.run_attempt }}
           path: ${{ runner.temp }}/artifact.tar
           retention-days: 1
+          if-no-files-found: error
+      - name: Wait for Pages artifact metadata
+        timeout-minutes: 2
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.pages_artifact.outputs.artifact-id }}
+          PAGES_ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+        run: |
+          [[ "$PAGES_ARTIFACT_ID" =~ ^[0-9]+$ ]] || exit 1
+          [[ "$PAGES_ARTIFACT_NAME" =~ ^github-pages-[0-9]+$ ]] || exit 1
+          for attempt in {1..12}; do
+            visible_id="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq ".artifacts[] | select(.id == $PAGES_ARTIFACT_ID and .name == \"$PAGES_ARTIFACT_NAME\" and .expired == false and .size_in_bytes > 0) | .id")"
+            if [[ "$visible_id" == "$PAGES_ARTIFACT_ID" ]]; then
+              echo "Pages artifact metadata is available."
+              # The deployment action uses a separate artifact listing service.
+              sleep 5
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Uploaded Pages artifact metadata did not become visible."
+          exit 1
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
