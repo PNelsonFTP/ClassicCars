@@ -1,6 +1,6 @@
 {
   "recordedAt": "2026-11-30T21:14:29.776Z",
-  "status": "repair locally verified; publication pending",
+  "status": "published and verified live",
   "inventoryCommit": "66c56d04ad19ec90bb75f6c5bd34eb6ca1955bce",
   "failures": [
     {
@@ -147,5 +147,15 @@
     "https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/src/internal/api-client.js",
     "https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/action.yml",
     "https://docs.github.com/en/rest/actions/artifacts"
-  ]
+  ],
+  "recovery": {
+    "workflowUrl": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/46514648384",
+    "conclusion": "success",
+    "sourceCommit": "5729707d348541d5fc4a032d25b8f47289c8ae85",
+    "liveCheckedAt": "2026-11-30T21:17:24.993Z",
+    "publicJsonFilesMatched": 113,
+    "publicAds": 5500,
+    "runtimeErrors": 0,
+    "missingSiteAssets": 0
+  }
 }

@@ -71,3 +71,7 @@ The previously queued November 23 macOS check subsequently completed successfull
 Application code, collection settings, dependencies and lockfile are unchanged. The Pages workflow now uses attempt-specific artifact names and a bounded metadata-readiness check after repeated deployment lookup failures; the [incident receipt](pages-artifact-2026-11-30.json) distinguishes observed failures from the suspected GitHub-side visibility delay. Baselines, raw seller evidence, credentials, databases and recovery copies remain private and ignored. The public snapshot excludes the configured restricted observations.
 
 [Aggregate refresh evidence](refresh-2026-11-30.json). Publication results are recorded separately in [delivery status](../DELIVERY.md).
+
+## Publication
+
+Published data commit [`5729707`](https://github.com/PNelsonFTP/ClassicCars/commit/5729707d348541d5fc4a032d25b8f47289c8ae85) passed the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/46514648384) and [all six CI jobs](github-ci-2026-11-30.json). [Live verification](github-pages-2026-11-30.json) matched all 113 public JSON files and the catalog consumed by the browser. Search, listing details, real images, city/ZIP lookup, travel filters and 1440/390/375px layouts passed without runtime errors, missing site assets or horizontal overflow. The closing documentation-only commit does not change published application/data bytes.

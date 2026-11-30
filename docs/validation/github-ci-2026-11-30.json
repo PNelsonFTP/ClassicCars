@@ -1,0 +1,46 @@
+{
+  "conclusion": "success",
+  "headSha": "5729707d348541d5fc4a032d25b8f47289c8ae85",
+  "jobs": [
+    {
+      "name": "browser",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/46514649178/job/142186860775"
+    },
+    {
+      "name": "Node 24 on windows-2025",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/46514649178/job/142186861149"
+    },
+    {
+      "name": "Node 24 on ubuntu-24.04",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/46514649178/job/142186861229"
+    },
+    {
+      "name": "container",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/46514649178/job/142186861536"
+    },
+    {
+      "name": "Node 24 on macos-15",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/46514649178/job/142186861667"
+    },
+    {
+      "name": "Node 22.18.0 on ubuntu-24.04",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/46514649178/job/142186861709"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/46514649178",
+  "workflowName": "Validate MuscleScout",
+  "checkedAt": "2026-11-30T21:18:53.136959+00:00"
+}

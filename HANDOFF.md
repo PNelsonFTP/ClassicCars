@@ -2,6 +2,10 @@
 
 ## November 30 inventory refresh
 
+Published data commit [`5729707`](https://github.com/PNelsonFTP/ClassicCars/commit/5729707d348541d5fc4a032d25b8f47289c8ae85) passed the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/46514648384) and [all six CI jobs](docs/validation/github-ci-2026-11-30.json). [Live verification](docs/validation/github-pages-2026-11-30.json) matched all 113 public JSON files and the catalog consumed by the browser. Search, listing details, real images, city/ZIP lookup, travel filters and 1440/390/375px layouts passed without runtime errors, missing site assets or horizontal overflow.
+
+The Pages artifact lookup/retry issue was repaired without changing application or inventory bytes. The [incident receipt](docs/validation/pages-artifact-2026-11-30.json) records observed failures, ten passing guard checks and successful deployment recovery.
+
 The November 30 refresh retains **5,519 ads / 5,482 groups**, including **5,500 public ads / 5,469 public groups**. It added **50 ads**, recorded **555 numeric asking-price changes** (244 decreases, 311 increases), and refreshed details for **329 distinct ads**. **1 previously tracked ad** is newly seller-reported sold.
 
 The configured scan refreshed 93 catalog pages and observed 3,108 distinct ads. Updated road tables provide 1,645 estimated ads from 157 city routes; default approximate four-hour shopping returns 481 ads / 475 groups, including 167 near-limit ads. Restricted sources, missing detail pages and remaining enrichment are recorded in the [dated refresh report](docs/validation/refresh-2026-11-30-comparison.md). No sale is inferred from an absent page.

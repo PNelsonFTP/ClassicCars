@@ -1,12 +1,14 @@
 # MuscleScout
 
-Inventory refreshed and published November 26, 2026 at [MuscleScout on GitHub Pages](https://pnelsonftp.github.io/ClassicCars/). All six CI jobs passed. [Live verification](docs/validation/github-pages-2026-11-26.json) passed, including approximate four-hour results, city/ZIP lookup, mobile layouts and exact hashes for all 113 public JSON files. See [delivery status](docs/DELIVERY.md) for the deployed commit and workflow records.
+Inventory refreshed and published November 30, 2026 at [MuscleScout on GitHub Pages](https://pnelsonftp.github.io/ClassicCars/). All six CI jobs passed. [Live verification](docs/validation/github-pages-2026-11-30.json) passed, including approximate four-hour results, city/ZIP lookup, mobile layouts and exact hashes for all 113 public JSON files. See [delivery status](docs/DELIVERY.md) for the deployed commit and workflow records.
 
 The October 21 update adds **about-four-hour road travel**, city/ZIP home controls, visible near-limit matches and a static travel table for GitHub Pages. It also improves location evidence, collector recovery/priority, duplicate stock matching, alerts and publication checks. See the [implementation and operating guide](docs/TRAVEL_AND_RESULTS_IMPLEMENTATION.md); the [review](docs/LOCATION_AND_RESULTS_REVIEW_2026-10-21.md) retains the original measured gaps. That release retained October 19 inventory dates; geographic enrichment does not renew source observations. Its verification recorded 1,484 ads with road estimates and 488 default nearby ads (483 groups, including 157 near-limit ads). See the [verification record](docs/validation/travel-2026-10-21.json): 305 unit tests, 20 desktop/mobile tests and both static exports pass.
 
 Documentation and approved cleanup completed October 20, 2026. Inventory at that cleanup remained the October 19 export. See the [full project review](docs/PROJECT_REVIEW_2026-10-20.md) and [cleanup results](docs/CLEANUP_RESULTS_2026-10-20.md): High/Medium candidates were cleaned, required backup copies and all Low files preserved, and both static builds, 276 unit tests and 18 browser tests passed. No commit or publication was performed during that cleanup turn.
 
 ## November 30 inventory refresh
+
+Published data commit [`5729707`](https://github.com/PNelsonFTP/ClassicCars/commit/5729707d348541d5fc4a032d25b8f47289c8ae85) passed the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/46514648384) and [all six CI jobs](docs/validation/github-ci-2026-11-30.json). [Live verification](docs/validation/github-pages-2026-11-30.json) matched all 113 public JSON files and the catalog consumed by the browser. Search, listing details, real images, city/ZIP lookup, travel filters and 1440/390/375px layouts passed without runtime errors, missing site assets or horizontal overflow.
 
 The November 30 refresh retains **5,519 ads / 5,482 groups**, including **5,500 public ads / 5,469 public groups**. It added **50 ads**, recorded **555 numeric asking-price changes** (244 decreases, 311 increases), and refreshed details for **329 distinct ads**. **1 previously tracked ad** is newly seller-reported sold.
 

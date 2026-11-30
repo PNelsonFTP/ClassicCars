@@ -1,6 +1,6 @@
 # Validation — 1.1.0
 
-## November 30 inventory refresh — locally verified
+## November 30 inventory refresh — verified live
 
 The Pages workflow received an artifact-readiness/retry repair after two clean runs failed to find successfully uploaded packages. The [incident receipt](docs/validation/pages-artifact-2026-11-30.json) records the failures, the duplicate-package retry and the targeted workflow checks. Application/data bytes are unchanged by this repair.
 
@@ -8,7 +8,7 @@ The November 30 refresh retains **5,519 ads / 5,482 groups**, including **5,500 
 
 Strict TypeScript, 305 unit tests / 29 files, 20 desktop/mobile browser tests, isolated release smoke, both static exports, browser export checks, SQLite integrity and the seven-report SBOM chain pass. [Public export verification](docs/validation/public-export-review-2026-11-30.json) confirms canonical redaction, dates, content-addressed detail chunks, matching built data and configured credential exclusion. [Travel verification](docs/validation/travel-refresh-2026-11-30.json) confirms 157 city routes and 1,645 estimated ads. Default approximate four-hour results contain 481 ads / 475 groups; excluding near-limit results gives 314 ads / 313 groups; strict reported-vehicle routes return 177 ads.
 
-See the [refresh report](docs/validation/refresh-2026-11-30-comparison.md) and [static browser receipt](docs/validation/static-review-2026-11-30.json). Required backups and original evidence are retained. No ingest runs, collection leases or task-owned test/router listeners remain active at wind down. Live publication is recorded separately in [delivery status](docs/DELIVERY.md).
+See the [refresh report](docs/validation/refresh-2026-11-30-comparison.md) and [static browser receipt](docs/validation/static-review-2026-11-30.json). Required backups and original evidence are retained. No ingest runs, collection leases or task-owned test/router listeners remain active at wind down. Published data commit [`5729707`](https://github.com/PNelsonFTP/ClassicCars/commit/5729707d348541d5fc4a032d25b8f47289c8ae85) passed the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/46514648384) and [all six CI jobs](docs/validation/github-ci-2026-11-30.json). [Live verification](docs/validation/github-pages-2026-11-30.json) matched all 113 public JSON files and the catalog consumed by the browser. Search, listing details, real images, city/ZIP lookup, travel filters and 1440/390/375px layouts passed without runtime errors, missing site assets or horizontal overflow. The closing documentation commit does not change deployed application/data bytes.
 
 ## November 26 inventory refresh — verified live
 
