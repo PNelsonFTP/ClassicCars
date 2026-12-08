@@ -1,12 +1,14 @@
 # Validation — 1.1.0
 
-## December 8 inventory refresh — locally verified
+## December 8 inventory refresh — verified live
+
+The initial macOS CI attempt executed no steps because GitHub could not allocate a hosted runner; its annotations cite macOS runner capacity constraints. A targeted retry remains queued as of the linked CI receipt. All local macOS checks passed; the five completed remote jobs and the live site passed. This is a hosted-runner availability limitation, not a reported project test failure.
 
 The December 8 refresh retains **5,866 ads / 5,829 groups**, including **5,847 public ads / 5,816 public groups**. It added **347 ads**, recorded **257 numeric asking-price changes** (248 decreases, 9 increases), and refreshed details for **339 distinct ads**. **2 previously tracked ads** are newly seller-reported sold.
 
 Strict TypeScript, 305 unit tests / 29 files, 20 desktop/mobile browser tests, isolated release smoke, both static exports, browser export checks, SQLite integrity and the seven-report SBOM chain pass. [Public export verification](docs/validation/public-export-review-2026-12-08.json) confirms canonical redaction, dates, content-addressed detail chunks, matching built data and configured credential exclusion. [Travel verification](docs/validation/travel-refresh-2026-12-08.json) confirms 159 city routes and 1,665 estimated ads. Default approximate four-hour results contain 493 ads / 488 groups; excluding near-limit results gives 324 ads / 323 groups; strict reported-vehicle routes return 176 ads.
 
-See the [refresh report](docs/validation/refresh-2026-12-08-comparison.md) and [static browser receipt](docs/validation/static-review-2026-12-08.json). Required backups and original evidence are retained. No ingest runs, collection leases or task-owned test/router listeners remain active at wind down. Live publication is recorded separately in [delivery status](docs/DELIVERY.md).
+See the [refresh report](docs/validation/refresh-2026-12-08-comparison.md) and [static browser receipt](docs/validation/static-review-2026-12-08.json). Required backups and original evidence are retained. No ingest runs, collection leases or task-owned test/router listeners remain active at wind down. Published data commit [`20b6f08`](https://github.com/PNelsonFTP/ClassicCars/commit/20b6f08ac831278e282361ecd897d02dd4becc95) passed the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/48141993685) and [five completed CI jobs](docs/validation/github-ci-2026-12-08.json). The macOS 15 job remains queued as of 2026-12-08T21:15:50.907Z. [Live verification](docs/validation/github-pages-2026-12-08.json) matched all 117 public JSON files and the catalog consumed by the browser. Search, listing details, real images, city/ZIP lookup, travel filters and 1440/390/375px layouts passed without runtime errors, missing site assets or horizontal overflow. The closing documentation commit does not change deployed application/data bytes.
 
 ## November 30 inventory refresh — verified live
 

@@ -1,0 +1,68 @@
+{
+  "attempt": 2,
+  "conclusion": "",
+  "headSha": "20b6f08ac831278e282361ecd897d02dd4becc95",
+  "jobs": [
+    {
+      "conclusion": "",
+      "name": "Node 24 on macos-15",
+      "status": "queued",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/48141994815/job/147819826629"
+    },
+    {
+      "conclusion": "success",
+      "name": "Node 24 on ubuntu-24.04",
+      "status": "completed",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/48141994815/job/147819829464"
+    },
+    {
+      "conclusion": "success",
+      "name": "browser",
+      "status": "completed",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/48141994815/job/147819829944"
+    },
+    {
+      "conclusion": "success",
+      "name": "Node 24 on windows-2025",
+      "status": "completed",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/48141994815/job/147819925409"
+    },
+    {
+      "conclusion": "success",
+      "name": "Node 22.18.0 on ubuntu-24.04",
+      "status": "completed",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/48141994815/job/147819932093"
+    },
+    {
+      "conclusion": "success",
+      "name": "container",
+      "status": "completed",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/48141994815/job/147819936828"
+    }
+  ],
+  "status": "queued",
+  "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/48141994815",
+  "workflowName": "Validate MuscleScout",
+  "checkedAt": "2026-12-08T21:15:50.907Z",
+  "runnerCapacityIncident": {
+    "observedAt": "2026-12-08T21:14:17.021Z",
+    "runId": 48141994815,
+    "jobId": 147745847230,
+    "sourceCommit": "20b6f08ac831278e282361ecd897d02dd4becc95",
+    "conclusion": "cancelled",
+    "runnerName": "",
+    "stepsExecuted": 0,
+    "annotations": [
+      {
+        "level": "failure",
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+      },
+      {
+        "level": "notice",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+      }
+    ],
+    "otherJobsPassed": 5,
+    "recovery": "Retry only the cancelled macOS job; no source, inventory or workflow change."
+  }
+}
