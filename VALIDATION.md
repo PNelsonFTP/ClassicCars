@@ -1,5 +1,13 @@
 # Validation — 1.1.0
 
+## December 8 inventory refresh — locally verified
+
+The December 8 refresh retains **5,866 ads / 5,829 groups**, including **5,847 public ads / 5,816 public groups**. It added **347 ads**, recorded **257 numeric asking-price changes** (248 decreases, 9 increases), and refreshed details for **339 distinct ads**. **2 previously tracked ads** are newly seller-reported sold.
+
+Strict TypeScript, 305 unit tests / 29 files, 20 desktop/mobile browser tests, isolated release smoke, both static exports, browser export checks, SQLite integrity and the seven-report SBOM chain pass. [Public export verification](docs/validation/public-export-review-2026-12-08.json) confirms canonical redaction, dates, content-addressed detail chunks, matching built data and configured credential exclusion. [Travel verification](docs/validation/travel-refresh-2026-12-08.json) confirms 159 city routes and 1,665 estimated ads. Default approximate four-hour results contain 493 ads / 488 groups; excluding near-limit results gives 324 ads / 323 groups; strict reported-vehicle routes return 176 ads.
+
+See the [refresh report](docs/validation/refresh-2026-12-08-comparison.md) and [static browser receipt](docs/validation/static-review-2026-12-08.json). Required backups and original evidence are retained. No ingest runs, collection leases or task-owned test/router listeners remain active at wind down. Live publication is recorded separately in [delivery status](docs/DELIVERY.md).
+
 ## November 30 inventory refresh — verified live
 
 The Pages workflow received an artifact-readiness/retry repair after two clean runs failed to find successfully uploaded packages. The [incident receipt](docs/validation/pages-artifact-2026-11-30.json) records the failures, the duplicate-package retry and the targeted workflow checks. Application/data bytes are unchanged by this repair.
