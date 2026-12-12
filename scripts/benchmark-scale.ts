@@ -5,7 +5,7 @@ import path from "node:path";
 import os from "node:os";
 import assert from "node:assert/strict";
 import { catalogListing, packCatalog, unpackCatalog } from "../shared/catalog";
-import { searchListings, matches } from "../shared/search";
+import { prepareSearch, searchListings, matches } from "../shared/search";
 import { projectFreshness } from "../shared/freshness";
 import { rankDuplicateCandidates } from "../shared/duplicates";
 import { evaluateAlertPolicy } from "../shared/alert-policy";
@@ -76,6 +76,7 @@ console.log(
   }),
 );
 const queries: Record<string, unknown>[] = [];
+const prepared = prepareSearch(decoded);
 for (const { name, filters } of scaleQueries()) {
   gc();
   const start = performance.now(),
@@ -99,6 +100,17 @@ for (const { name, filters } of scaleQueries()) {
   );
   assert.equal(browser.rawCount, expected.rawCount);
   assert.equal(browser.groupCount, expected.groupCount);
+  const fast = prepared.search(filters, workspace, BENCHMARK_NOW);
+  assert.equal(
+    signature(fast.rows),
+    signature(expected.rows),
+    name + ": prepared order differs",
+  );
+  assert.equal(fast.groupCount, expected.groupCount);
+  assert.equal(
+    prepared.count(filters, workspace, BENCHMARK_NOW),
+    expected.rawCount,
+  );
   const alertStart = performance.now(),
     matchingAds = searchListings(
       full,
@@ -115,6 +127,16 @@ for (const { name, filters } of scaleQueries()) {
         .sort(),
     ),
     `${name}: alert membership differs`,
+  );
+  assert.equal(
+    digest(
+      prepared
+        .matchingAds(filters, workspace, BENCHMARK_NOW)
+        .rows.map((l) => l.id)
+        .sort(),
+    ),
+    digest(matchingAds.map((l) => l.id).sort()),
+    name + ": prepared alerts differ",
   );
   const alertResult = evaluateAlertPolicy({
     allListings: full,

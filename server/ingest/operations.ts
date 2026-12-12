@@ -6,6 +6,13 @@ export interface OperationsStore {
   get(key: string): Promise<string | null>;
   list(prefix: string): Promise<{ key: string; value: string }[]>;
   cas(key: string, previous: string | null, value: string): Promise<boolean>;
+  // SQLite can load and edit just the addressed rows in one transaction.
+  // Other stores retain the original compare-and-swap queue contract.
+  detailQueue?(
+    sourceId: string,
+    ids?: readonly string[],
+    edit?: (q: DetailQueue) => DetailQueue,
+  ): Promise<DetailQueue>;
 }
 export type Scope = "regional" | "nationwide";
 export type JobStatus =
@@ -26,6 +33,8 @@ export type CollectionJob = {
   detailCap?: number;
   smoke: boolean;
   fresh?: boolean;
+  full?: boolean;
+  paired?: boolean;
   origin: "manual" | "schedule" | "legacy";
   status: JobStatus;
   createdAt: string;
@@ -93,7 +102,9 @@ export type DetailTask = {
   attempts: number;
   consecutiveFailures?: number;
   catalogSignature?: string;
+  catalogObservedAt?: string;
   catalogChanged?: boolean;
+  catalogChangedAt?: string;
   retryHistory?: { at: string; reason: string; previousKind: string }[];
   nextAttemptAt: string | null;
   lastAttemptAt?: string;
@@ -132,12 +143,42 @@ function appendHealth(
 ) {
   h.history = [...h.history, { at, action, reason, kind }].slice(-100);
 }
+// The old queue fingerprint mixed detail-only information into the catalog.
+// During its one-time transition, don't reopen a fresh ad just because the
+// card omits a VIN, stock number, price or previously confirmed status.
+function catalogFactsChanged(prior: DetailTask, signature: string) {
+  if (!prior.catalogSignature || signature === prior.catalogSignature)
+    return false;
+  if (prior.catalogObservedAt) return true;
+  try {
+    const old = JSON.parse(prior.catalogSignature),
+      current = JSON.parse(signature);
+    if (
+      !Array.isArray(old) ||
+      !Array.isArray(current) ||
+      current.length !== 12 ||
+      old.length !== 12
+    )
+      return true;
+    return current.some(
+      (value, i) =>
+        value !== old[i] &&
+        value != null &&
+        !(i === 6 && value === "unknown") &&
+        !(i === 3 && !value && current[2] == null),
+    );
+  } catch {
+    return true;
+  }
+}
 export class CollectionOperations {
   constructor(
     readonly store: OperationsStore,
     readonly now: () => number = Date.now,
   ) {}
   async read<T>(key: string): Promise<T | null> {
+    if (key.startsWith("details:") && this.store.detailQueue)
+      return (await this.store.detailQueue(key.slice(8))) as T;
     const raw = await this.store.get(PREFIX + key);
     return raw ? (JSON.parse(raw) as T) : null;
   }
@@ -145,7 +186,14 @@ export class CollectionOperations {
     key: string,
     initial: () => T,
     fn: (value: T) => T,
+    detailIds?: readonly string[],
   ): Promise<T> {
+    if (key.startsWith("details:") && this.store.detailQueue)
+      return (await this.store.detailQueue(
+        key.slice(8),
+        detailIds,
+        (q) => fn(q as T) as DetailQueue,
+      )) as T;
     for (let attempt = 0; attempt < 20; attempt++) {
       const raw = await this.store.get(PREFIX + key);
       const value = fn(raw ? (JSON.parse(raw) as T) : initial());
@@ -167,6 +215,8 @@ export class CollectionOperations {
         | "detailCap"
         | "smoke"
         | "fresh"
+        | "full"
+        | "paired"
         | "origin"
         | "parentJobId"
       >
@@ -183,6 +233,8 @@ export class CollectionOperations {
       detailCap: input.detailCap,
       smoke: input.smoke || false,
       fresh: input.fresh || false,
+      full: input.full,
+      paired: input.paired,
       origin: input.origin || "manual",
       parentJobId: input.parentJobId,
       status: "queued",
@@ -523,6 +575,7 @@ export class CollectionOperations {
       evidenceHash: string;
       cacheHit: boolean;
       parserVersion: string;
+      terminal?: boolean;
     },
   ) {
     return this.mutate<CatalogCheckpoint>(
@@ -609,6 +662,7 @@ export class CollectionOperations {
       parserVersion?: string;
       lastObservedAt?: string;
       catalogSignature?: string;
+      catalogObservedAt?: string;
     }[],
   ) {
     return this.mutate(
@@ -617,32 +671,61 @@ export class CollectionOperations {
       (q) => {
         for (const row of rows) {
           const prior = q.items[row.id];
-          const observed =
-            row.lastDetailObservedAt ||
-            (row.parserVersion?.includes("detail")
-              ? row.lastObservedAt
-              : undefined);
+          const observed = row.lastDetailObservedAt || undefined;
           if (prior) {
+            // A crash after the canonical ad write and before the checkpoint
+            // should not cause a same-day fetch. Never clear a reviewed block.
             if (
+              observed &&
+              !prior.error &&
+              prior.status !== "blocked" &&
+              (!prior.catalogChanged ||
+                (!prior.catalogChangedAt && row.lastObservedAt === observed) ||
+                (prior.catalogChangedAt &&
+                  Date.parse(observed) >=
+                    Date.parse(prior.catalogChangedAt))) &&
+              (!prior.completedAt ||
+                Date.parse(observed) >= Date.parse(prior.completedAt))
+            ) {
+              prior.completedAt = observed;
+              prior.status = "complete";
+              prior.nextAttemptAt = null;
+              prior.catalogChanged = false;
+              delete prior.catalogChangedAt;
+            }
+            const older =
+              row.catalogObservedAt &&
+              prior.catalogObservedAt &&
+              Date.parse(row.catalogObservedAt) <
+                Date.parse(prior.catalogObservedAt);
+            if (
+              !older &&
               row.catalogSignature &&
-              prior.catalogSignature &&
-              row.catalogSignature !== prior.catalogSignature
+              catalogFactsChanged(prior, row.catalogSignature) &&
+              (!row.catalogObservedAt ||
+                !prior.completedAt ||
+                Date.parse(row.catalogObservedAt) >
+                  Date.parse(prior.completedAt))
             ) {
               prior.catalogChanged = true;
+              prior.catalogChangedAt = row.catalogObservedAt || iso(this.now());
               if (prior.status === "complete") {
                 prior.status = "pending";
                 prior.nextAttemptAt = null;
               }
             }
-            if (row.catalogSignature)
+            if (row.catalogSignature && !older) {
               prior.catalogSignature = row.catalogSignature;
-            prior.url = row.url;
+              prior.catalogObservedAt = row.catalogObservedAt;
+            }
+            if (!older) prior.url = row.url;
             if (!prior.scopes.includes(scope)) prior.scopes.push(scope);
             if (!prior.queryIds.includes(queryId)) prior.queryIds.push(queryId);
           } else
             q.items[row.id] = {
               listingId: row.id,
               catalogSignature: row.catalogSignature,
+              catalogObservedAt: row.catalogObservedAt,
               url: row.url,
               scopes: [scope],
               queryIds: [queryId],
@@ -656,23 +739,32 @@ export class CollectionOperations {
         }
         return q;
       },
+      rows.map((row) => row.id),
     );
   }
   async detailTasks(
     sourceId: string,
-    scope: Scope,
+    scope: Scope | "both",
     maxAgeMs: number | ((id: string) => number),
   ) {
     const q = await this.details(sourceId);
-    return Object.values(q.items)
+    return this.dueTasks(Object.values(q.items), scope, maxAgeMs);
+  }
+  dueTasks(
+    rows: DetailTask[],
+    scope: Scope | "both",
+    maxAgeMs: number | ((id: string) => number),
+  ) {
+    const now = this.now();
+    return rows
       .filter(
         (t) =>
-          t.scopes.includes(scope) &&
+          (scope === "both" || t.scopes.includes(scope)) &&
           t.status !== "blocked" &&
-          (!t.nextAttemptAt || Date.parse(t.nextAttemptAt) <= this.now()) &&
+          (!t.nextAttemptAt || Date.parse(t.nextAttemptAt) <= now) &&
           (t.status !== "complete" ||
             !t.completedAt ||
-            this.now() - Date.parse(t.completedAt) >=
+            now - Date.parse(t.completedAt) >=
               (typeof maxAgeMs === "number"
                 ? maxAgeMs
                 : maxAgeMs(t.listingId))),
@@ -691,9 +783,15 @@ export class CollectionOperations {
       (q) => {
         const task = q.items[id];
         if (task) {
+          if (
+            task.catalogChangedAt &&
+            Date.parse(observedAt) < Date.parse(task.catalogChangedAt)
+          )
+            return q;
           task.status = "complete";
           task.consecutiveFailures = 0;
           task.catalogChanged = false;
+          delete task.catalogChangedAt;
           task.attempts++;
           task.lastAttemptAt = iso(this.now());
           task.completedAt = observedAt;
@@ -702,6 +800,7 @@ export class CollectionOperations {
         }
         return q;
       },
+      [id],
     );
   }
   async failDetail(
@@ -731,6 +830,7 @@ export class CollectionOperations {
         }
         return q;
       },
+      [id],
     );
   }
   /** Manual reviewed resume reopens failed tasks, retaining their original error/attempt history. */
@@ -771,9 +871,10 @@ export class CollectionOperations {
             .at(-1) || null;
         return q;
       },
+      [listingId],
     );
   }
-  async reopenSourceTasks(sourceId: string) {
+  async reopenSourceTasks(sourceId: string, includeDetails = true) {
     for (const row of await this.store.list(
       PREFIX + "catalog:" + sourceId + ":",
     )) {
@@ -791,6 +892,7 @@ export class CollectionOperations {
         },
       );
     }
+    if (!includeDetails) return;
     return this.mutate(
       "details:" + sourceId,
       () => ({ sourceId, items: {} }) as DetailQueue,
@@ -804,14 +906,21 @@ export class CollectionOperations {
       },
     );
   }
-  async progress(sourceId?: string) {
+  async progress(sourceId?: string, catalogOnly = new Set<string>()) {
     const health = await this.allHealth();
     const catalogs = (await this.store.list(PREFIX + "catalog:"))
       .map((r) => JSON.parse(r.value) as CatalogCheckpoint)
       .filter((c) => !sourceId || c.sourceId === sourceId);
-    const queues = (await this.store.list(PREFIX + "details:"))
-      .map((r) => JSON.parse(r.value) as DetailQueue)
-      .filter((q) => !sourceId || q.sourceId === sourceId);
+    const queues = await Promise.all(
+      (await this.store.list(PREFIX + "details:"))
+        .map((r) => JSON.parse(r.value) as DetailQueue & { indexed?: boolean })
+        .filter(
+          (q) =>
+            !catalogOnly.has(q.sourceId) &&
+            (!sourceId || q.sourceId === sourceId),
+        )
+        .map((q) => (q.indexed ? this.details(q.sourceId) : q)),
+    );
     return {
       catalogs: catalogs.map((c) => ({
         ...c,

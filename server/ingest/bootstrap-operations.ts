@@ -249,59 +249,60 @@ export async function bootstrapLegacyOperations(
       healthCreated = health === proposed;
     }
     let addedDetails = 0;
-    await operations.mutate(
-      "details:" + sourceId,
-      () => ({ sourceId, items: {} }) as DetailQueue,
-      (queue) => {
-        addedDetails = 0;
-        for (const row of rows) {
-          const scope = row.scope,
-            prior = queue.items[row.id];
-          if (prior) {
-            if (!prior.scopes.includes(scope)) prior.scopes.push(scope);
-            if (!prior.queryIds.includes("legacy-observation"))
-              prior.queryIds.push("legacy-observation");
-            continue;
+    if (source?.detailMode !== "catalog-only")
+      await operations.mutate(
+        "details:" + sourceId,
+        () => ({ sourceId, items: {} }) as DetailQueue,
+        (queue) => {
+          addedDetails = 0;
+          for (const row of rows) {
+            const scope = row.scope,
+              prior = queue.items[row.id];
+            if (prior) {
+              if (!prior.scopes.includes(scope)) prior.scopes.push(scope);
+              if (!prior.queryIds.includes("legacy-observation"))
+                prior.queryIds.push("legacy-observation");
+              continue;
+            }
+            const observed = row.lastDetailObservedAt
+              ? stamp(row.lastDetailObservedAt, now)
+              : row.parserVersion.includes("detail")
+                ? stamp(row.lastObservedAt, now)
+                : undefined;
+            const discoveredAt =
+              stamp(row.firstSeenAt, now) ||
+              stamp(row.lastObservedAt, now) ||
+              new Date(now).toISOString();
+            const blocked = health!.state === "review" || !source?.enabled;
+            queue.items[row.id] = {
+              listingId: row.id,
+              url: row.url,
+              scopes: [scope],
+              queryIds: ["legacy-observation"],
+              discoveredAt,
+              status: observed ? "complete" : blocked ? "blocked" : "pending",
+              attempts: 0,
+              nextAttemptAt: null,
+              ...(observed ? { completedAt: observed } : {}),
+              ...(stamp(row.lastDetailAttemptAt, now)
+                ? { lastAttemptAt: stamp(row.lastDetailAttemptAt, now) }
+                : {}),
+              ...(!observed && blocked
+                ? {
+                    error: health!.lastFailure || {
+                      kind: "policy" as const,
+                      message: source?.enabled
+                        ? "Source requires access review before detail work."
+                        : "Source adapter is disabled or unconfigured; no automatic detail request is authorized.",
+                    },
+                  }
+                : {}),
+            };
+            addedDetails++;
           }
-          const observed = row.lastDetailObservedAt
-            ? stamp(row.lastDetailObservedAt, now)
-            : row.parserVersion.includes("detail")
-              ? stamp(row.lastObservedAt, now)
-              : undefined;
-          const discoveredAt =
-            stamp(row.firstSeenAt, now) ||
-            stamp(row.lastObservedAt, now) ||
-            new Date(now).toISOString();
-          const blocked = health!.state === "review" || !source?.enabled;
-          queue.items[row.id] = {
-            listingId: row.id,
-            url: row.url,
-            scopes: [scope],
-            queryIds: ["legacy-observation"],
-            discoveredAt,
-            status: observed ? "complete" : blocked ? "blocked" : "pending",
-            attempts: 0,
-            nextAttemptAt: null,
-            ...(observed ? { completedAt: observed } : {}),
-            ...(stamp(row.lastDetailAttemptAt, now)
-              ? { lastAttemptAt: stamp(row.lastDetailAttemptAt, now) }
-              : {}),
-            ...(!observed && blocked
-              ? {
-                  error: health!.lastFailure || {
-                    kind: "policy" as const,
-                    message: source?.enabled
-                      ? "Source requires access review before detail work."
-                      : "Source adapter is disabled or unconfigured; no automatic detail request is authorized.",
-                  },
-                }
-              : {}),
-          };
-          addedDetails++;
-        }
-        return queue;
-      },
-    );
+          return queue;
+        },
+      );
     summaries.push({
       sourceId,
       retainedAds: rows.length,

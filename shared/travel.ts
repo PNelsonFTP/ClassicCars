@@ -30,7 +30,15 @@ export function resolvePlace(
   index: ReturnType<typeof createPlaceIndex>,
 ): Place | null {
   if (!location || (location.country && location.country !== "US")) return null;
-  const candidates = index.get(stateKey(location.city, location.state)) || [];
+  const exact = index.get(stateKey(location.city, location.state));
+  // Expand a conventional abbreviation only if there was no direct match.
+  const alias = location.city
+    .replace(/^saint\s+/i, "St. ")
+    .replace(/^fort\s+/i, "Ft. ");
+  const candidates =
+    exact ||
+    (alias !== location.city && index.get(stateKey(alias, location.state))) ||
+    [];
   const preferred = candidates.filter((p) => p.kind === "place");
   const rows = preferred.length ? preferred : candidates;
   return rows.length === 1 ? rows[0] : null;
@@ -46,10 +54,54 @@ export function isOffsite(l: Listing) {
         l.flags.includes("Off-site vehicle location unknown")))
   );
 }
+export const routeFailureKey = (origin: string, destination: string) =>
+  JSON.stringify([origin, destination]);
+
+// One validated lookup per projection. Never reuse a table after a change of graph or points.
+export function createRouteIndex(atlas: TravelAtlas) {
+  const origins = new Map(atlas.origins.map((p) => [placeKey(p), p]));
+  const places = new Map(atlas.places.map((p) => [p.id, p]));
+  const routes = new Map<string, ListingTravel["estimates"]>();
+  const failures = new Map<string, Record<string, string>>();
+  for (const e of atlas.estimates) {
+    const place = places.get(e.destinationId),
+      origin = origins.get(e.originKey);
+    if (
+      !place ||
+      !origin ||
+      e.graphVersion !== atlas.graph.version ||
+      e.graphObservedAt !== atlas.graph.observedAt ||
+      e.profile !== atlas.graph.profile ||
+      e.destinationPoint[0] !== place.lon ||
+      e.destinationPoint[1] !== place.lat ||
+      e.originPoint[0] !== origin.lon ||
+      e.originPoint[1] !== origin.lat
+    )
+      continue;
+    const bucket = routes.get(place.id) ?? [];
+    bucket.push(e);
+    routes.set(place.id, bucket);
+  }
+  for (const [key, reason] of Object.entries(atlas.unresolved)) {
+    if (!key.startsWith("[")) continue;
+    try {
+      const [origin, id] = JSON.parse(key);
+      if (!origins.has(origin) || !places.has(id)) continue;
+      const bucket = failures.get(id) ?? {};
+      bucket[origin] = reason;
+      failures.set(id, bucket);
+    } catch {
+      /* Ignore unrecognized historical keys. */
+    }
+  }
+  return { routes, failures };
+}
+
 export function resolveListingTravel(
   l: Listing,
   atlas: TravelAtlas,
   index = createPlaceIndex(atlas.places),
+  routeIndex = createRouteIndex(atlas),
 ): ListingTravel {
   if (isOffsite(l))
     return {
@@ -87,25 +139,13 @@ export function resolveListingTravel(
         ? "City needs review; no unique local place match."
         : "No usable city has been reported.",
     };
-  const estimates = atlas.estimates.filter(
-    (e) =>
-      e.destinationId === place.id &&
-      e.graphVersion === atlas.graph.version &&
-      e.graphObservedAt === atlas.graph.observedAt &&
-      e.profile === atlas.graph.profile &&
-      e.destinationPoint[0] === place.lon &&
-      e.destinationPoint[1] === place.lat &&
-      atlas.origins.some(
-        (p) =>
-          placeKey(p) === e.originKey &&
-          p.lon === e.originPoint[0] &&
-          p.lat === e.originPoint[1],
-      ),
-  );
+  const estimates = routeIndex.routes.get(place.id) ?? [];
+  const reasonsByOrigin = routeIndex.failures.get(place.id);
   return {
     basis,
     place,
     estimates,
+    ...(reasonsByOrigin ? { reasonsByOrigin } : {}),
     reason:
       atlas.unresolved[place.id] ||
       (basis === "advertised-city"
@@ -115,10 +155,11 @@ export function resolveListingTravel(
 }
 export function projectTravel(listings: Listing[], atlas?: TravelAtlas) {
   if (!atlas) return listings.map((l) => ({ ...l, travel: undefined }));
-  const index = createPlaceIndex(atlas.places);
+  const index = createPlaceIndex(atlas.places),
+    routes = createRouteIndex(atlas);
   return listings.map((l) => ({
     ...l,
-    travel: resolveListingTravel(l, atlas, index),
+    travel: resolveListingTravel(l, atlas, index, routes),
   }));
 }
 export function routeEvidenceKnown(
@@ -223,7 +264,7 @@ export function travelResult(
       );
     if (t?.place && !e)
       return unknown(
-        `No road estimate for this starting city and destination. ${t.reason}`,
+        `No road estimate for this starting city and destination. ${t.reasonsByOrigin?.[s.originKey] ?? t.reason}`,
       );
     return unknown(
       t?.reason ||
@@ -233,14 +274,14 @@ export function travelResult(
     );
   }
   const margin =
-    s.travelMode === "strict"
+    s.travelMode !== "approximate"
       ? 0
       : Math.max(
           s.planningBuffer === "conservative" ? 30 : 15,
           minutes * (s.planningBuffer === "conservative" ? 0.2 : 0.1),
         );
   const low =
-      s.planningBuffer === "conservative" || s.travelMode === "strict"
+      s.planningBuffer === "conservative" || s.travelMode !== "approximate"
         ? minutes
         : // The stock car profile already reduces tagged speeds; allow for model variance
           // without altering the real road baseline or implying traffic calibration.
@@ -261,7 +302,7 @@ export function travelResult(
   const label =
     high < 15
       ? "Under 15 min drive"
-      : s.travelMode === "strict"
+      : s.travelMode !== "approximate"
         ? `~${round(minutes)} drive`
         : from === to
           ? `About ${to} drive`
@@ -290,10 +331,17 @@ export function tripDestination(l: Listing) {
     ? null
     : l.travel?.place || l.vehicleLocation || l.seller.location;
 }
+/** Split unresolved destinations by the next action needed. */
+export function routeGap(l: Listing): "offsite" | "city" | "route" {
+  if (isOffsite(l)) return "offsite";
+  if (!l.travel?.place) return "city";
+  return "route";
+}
 export function travelQuality(
   listings: Listing[],
   s: Search,
   now = Date.now(),
+  resolve = (l: Listing) => travelResult(l, s, now),
 ) {
   const counts = {
     vehicleCities: 0,
@@ -313,7 +361,7 @@ export function travelQuality(
       counts.advertisedCities++;
     if (l.travel?.basis === "ambiguous") counts.ambiguous++;
     if (isOffsite(l)) counts.offsite++;
-    const r = travelResult(l, s, now);
+    const r = resolve(l);
     if (r.minutes != null) counts.estimates++;
     if (r.status === "within") counts.within++;
     if (r.status === "borderline") counts.borderline++;

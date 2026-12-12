@@ -14,16 +14,64 @@ export async function searchPage(
     getWorkspace(),
   ]);
   async function* batches() {
-    // These filters are unconditional AND predicates in every mode and use existing indexed columns.
-    if (filters.favoritesOnly && workspace.favorites.length === 0) {
+    const favoritesOnly = filters.favoritesOnly || filters.mode === "shortlist";
+    if (favoritesOnly && workspace.favorites.length === 0) {
       yield [];
       return;
     }
+    // Only push necessary conditions from canonical listing columns. Never
+    // use projected availability, vehicleState or driveMinutes as a shortcut.
+    const byYear = ![
+      "identity-review",
+      "specialty-review",
+      "shortlist",
+    ].includes(filters.mode);
+    const auction =
+      filters.mode === "auctions" || filters.mode === "auction-review";
+    const prices = {
+      ...(filters.minPrice != null ? { gte: filters.minPrice } : {}),
+      ...(filters.maxPrice != null ? { lte: filters.maxPrice } : {}),
+    };
+    const allowMissing = filters.unknownPrice || filters.priceOnRequest;
     const where = {
-      ...(filters.sources.length ? { sourceId: { in: filters.sources } } : {}),
-      ...(filters.favoritesOnly && workspace.favorites.length <= 500
+      ...(filters.sources.length && filters.sources.length <= 300
+        ? { sourceId: { in: filters.sources } }
+        : {}),
+      ...(favoritesOnly && workspace.favorites.length <= 500
         ? { id: { in: workspace.favorites } }
         : {}),
+      ...(auction
+        ? { saleType: "auction" }
+        : filters.saleTypes.length && filters.saleTypes.length <= 20
+          ? { saleType: { in: filters.saleTypes } }
+          : {}),
+      AND: [
+        ...(byYear
+          ? [
+              {
+                OR: [
+                  {
+                    model: { in: [...new Set(filters.models)] },
+                    year: { gte: filters.minYear, lte: filters.maxYear },
+                  },
+                  ...(filters.specialty
+                    ? [
+                        {
+                          model: "Mustang",
+                          year: { gte: 1960, lte: filters.specialtyMaxYear },
+                        },
+                      ]
+                    : []),
+                ],
+              },
+            ]
+          : []),
+        ...(!allowMissing
+          ? [{ askingPrice: { not: null, ...prices } }]
+          : filters.minPrice != null || filters.maxPrice != null
+            ? [{ OR: [{ askingPrice: null }, { askingPrice: prices }] }]
+            : []),
+      ],
     };
     let cursor: string | undefined;
     while (true) {

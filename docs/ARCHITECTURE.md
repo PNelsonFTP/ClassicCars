@@ -1,5 +1,9 @@
 # Architecture and developer reference
 
+## December 12 search and publishing
+
+The [search and inventory guide](SEARCH_AND_INVENTORY_2026-12-12.md) describes the prepared browser search, streaming backend selection, freshness and route invalidation. `shared/published.ts` reads a revalidated manifest and hash-checked gzip payload. Detail chunks, compatibility dictionary and full snapshot derive from the same redacted export. `scripts/verify-travel.ts` checks all three representations and verifies each detail against its full record. See [evidence replay](EVIDENCE_REPLAY.md) for the offline parser and [collection](COLLECTION.md) for queue storage and coordination.
+
 ## October 21 travel architecture
 
 `shared/travel-contract.ts` defines validated place/road artifacts. `scripts/build-place-catalog.py` converts Census and GeoNames sources into lazy state catalogs. Native `scripts/prepare-road-graph.mjs` prepares the Midwest OSRM graph; `scripts/build-travel.ts` computes each distinct origin/place/profile once. The graph and heavy source files stay ignored under `data/routing/`; `public/data/travel.json` contains coarse place points and routed durations with explicit context/provenance.
@@ -45,7 +49,7 @@ The published snapshot works without a backend or maps. Static hosting cannot ex
 | Shared contracts and search | `shared/schema.ts`, `shared/search.ts`; versioned Zod contracts, time-dependent projection, eligibility, filtering, sorting and grouping shared by browser, API and alerts. |
 | Catalog transport | `shared/catalog.ts`, `server/store.ts`; public full snapshot, compact searchable catalog, lossless dictionary transport and lazy exact-ad detail chunks. |
 | API and storage | `server/index.ts`, `api.ts`, `store.ts`; authentication, optimistic workspace revisions, listing/observation merge, settings, export and renewable leases. |
-| Collection operations | `server/ingest/operations.ts`, `state.ts`, `collector.ts`, `failures.ts`, `server/collection-api.ts`; durable jobs, checkpoints, detail queues, failure classification and access reviews. |
+| Collection operations | `server/ingest/operations.ts`, `state.ts`, `collector.ts`, `collection-plan.ts`, `detail-priority.ts`, `failures.ts` and `server/collection-api.ts` manage durable jobs, coordinated scans, checkpoints, detail scheduling, source health and access reviews. |
 | Parsing and scope | `server/ingest/adapters.ts`, `marketplace-parsers.mjs`, `normalize.ts`, `scope-validation.ts`; source identity, evidence extraction, URL scope and terminal-page validation. |
 | Network and geography | `server/safe-fetch.ts`, `service-budget.ts`, `geography.ts`, `shared/location-merge.ts`; bounded requests, cross-process budgets, validated locations and fresh route caches. |
 | Duplicate reconciliation | `shared/duplicates.ts`, `server/grouping.ts`, `components/DuplicateReview.tsx`; candidate indexes, evidence/conflict ranking, auditable decisions and reversible reviewed merges. |
@@ -65,7 +69,9 @@ Prisma tables remain `Listing`, `Observation`, `IngestRun`, `Lease`, `Setting`, 
 |---|---|---|
 | Job | `collection:v1:job:<uuid>` | Kind, scope/caps, status, heartbeat, attempts, cancellation, result and next eligible run. |
 | Catalog progress | `collection:v1:catalog:<source>:<scope>:<configured-URL-hash>` | Separate query seeds, FIFO page tasks, attempts, terminal evidence, original observation time and cycle completion. |
-| Detail progress | `collection:v1:details:<source>` | Source-wide tasks keyed by stable ad ID, with discovered scopes/query IDs and independent attempt/due dates. |
+| Detail queue | `collection:v1:details:<source>` | Legacy queue until the first successful mutation, then an indexed marker. Readers support both formats. |
+| Detail progress | `collection:v2:task:<encoded-source>:<ad-id>` | One indexed row per ad with scopes, query IDs, raw catalog signature, attempts, failures and observation dates. |
+| Regional comparison | `collection:v1:pair:<national-checkpoint>:<regional-checkpoint>` | Paired model counts, comparison date, equivalence result and number of subsequent derived scans. |
 | Source health | `collection:v1:health:<source>` | Active/cooldown/review/smoke-required state, classified failure, next permitted time and bounded review history. |
 | Schedule | `collection:v1:schedule` | Last attempt/completion and next due interval. Legacy `last-collection` remains compatible; old `collection-request` is migrated to a real job. |
 | Provider budget | `service-budget:<service-or-origin>` | UTC-day reservations, next request slot and persisted cooldown/reason. |
@@ -75,11 +81,11 @@ Prisma tables remain `Listing`, `Observation`, `IngestRun`, `Lease`, `Setting`, 
 | Delivery | `DeliveryAttempt`; `delivery-batch:<hash>`, `delivery-retry:<attempt-id>:<time>` | Per-alert attempts, frozen batch membership/stable deduplication identity and manual retry audit. |
 | Feed import | `feed-receipt:<feed-id>:<content-hash>`, `feed-progress:<feed-id>:<scope>:<query-hash>` | Exact-page idempotency, manifest receipt and declared query cursor continuity. |
 
-The operational adapter performs compare-and-swap writes so cancellation and worker checkpoints cannot silently overwrite each other. Leases separately protect the worker cycle, collection, geocoding, routing, alert evaluation and delivery; expiration is recovery support, not permission to run concurrently with an active owner.
+The operational adapter uses compare-and-swap writes for jobs and checkpoints. SQLite transactions protect detail queue updates and the one-time conversion of each legacy queue. Back up before upgrading. An older worker cannot read converted tasks. Leases separately protect the worker cycle, collection, geocoding, routing, alert evaluation and delivery.
 
 `Observation` separates source payloads, asks, bids, availability and user review events. Raw evidence remains in ignored `data/cache` and `data/research`; database-only backup cannot recover those files. Sources/origins are tracked in `config/sources.json`; credentials/endpoints remain in `.env` and user settings in SQLite.
 
-`operations:bootstrap` imports existing inventory and historical run evidence into missing operational queues/health entirely offline. It retains original listing scope and observation dates, uses `legacy-observation` query attribution, and creates no jobs, network requests, listing observations or fictional catalog completion. Existing new-state records win. This bootstrap was executed on the local real inventory; its report is [operations-bootstrap.json](validation/operations-bootstrap.json).
+`operations:bootstrap` imports retained inventory and run evidence into missing operational queues and health offline. It preserves original listing scope and observation dates, uses `legacy-observation` query attribution and skips detail queues for catalog-only dealers. It creates no jobs, network requests, listing observations or catalog completions. Existing records win. The [earlier bootstrap report](validation/operations-bootstrap.json) describes a historical run.
 
 Browser snapshot/sample workspaces remain independent of the database. Storage keys include application, base path and mode; connected/session keys also include backend. Connected updates require the latest workspace revision and return 409 on conflict. Tokens use tab sessionStorage; passwords are not stored. Stable source-ad IDs preserve notes/favorites when grouping changes.
 
@@ -134,13 +140,17 @@ Connected page search reads projected database columns in 500-row ID batches, wi
 
 ## Collection, access and evidence
 
-Catalog checkpoints are keyed by source, requested scope and configured URL set. Query attribution survives pagination. Canonical URLs suppress duplicate work; scope guards reject pagination that drifts to a different configured query. Successful pages append discovered pages and detail IDs to durable queues. Tiny repeated caps therefore advance existing queues instead of rebuilding the first pages. Detail tasks survive independently of rediscovery and report both source-wide and scoped backlog. A completed catalog cycle can refresh later according to cache policy.
+See the [collection runbook](COLLECTION.md) for commands, limits, migration and interpretation of telemetry. A CLI `--full` job holds one collection lease, runs at most two sources with disjoint origins, serializes listing and group writes, then exports once. Ordinary regional and nationwide scans remain available independently.
+
+Catalog checkpoints are keyed by source, requested scope and configured URL set. Canonical URLs suppress duplicate work and scope guards reject pagination drift. Successful pages persist ads and eligible detail tasks before advancing their checkpoint. Catalog-only sources retain historical tasks without adding, retrying or counting them as active work. Other sources keep a shared detail queue across scopes. Priority uses shopping matches, evidence gaps, advertised city diversity and oldest due work.
+
+Full ClassicCars scans visit nationwide queries first. A fully validated pass can derive the nearby subset after a successful paired comparison. Missing evidence, unexpected count drops and periodic rechecks restore direct regional visits when permitted. A derived pass retains nationwide provenance and leaves direct regional checkpoints unchanged. Pairing, anomaly handling and report fields are documented in [Regional evidence](COLLECTION.md#regional-evidence).
 
 Terminal-page evidence includes original observation time, parser version and cache identity. Reports distinguish configured scope, observed inventory, incomplete traversal, stale evidence and complete traversal of a declared query. Neither queue exhaustion nor removing a travel filter establishes nationwide market completeness. `coverage:report` is offline and cannot refresh live validation dates.
 
 Failures distinguish access, policy, layout, rate limits, server/network errors, missing pages, budgets and cancellation. Access/policy failures pause for review; transient failures receive bounded retries/cooldowns. Detail tasks retain lifetime attempts for history and use a separate consecutive-failure counter for blocking; successes reset it. Audited per-detail transient retries preserve original errors and cooldowns. Access/policy/layout/missing failures do not use that transient path. Source review requires a reason and a successful bounded live smoke before normal access resumes. Reviews retain server Retry-After. Cache hits preserve their network observation time and do not consume new network request reservations. Raw source failures never establish a sale/removal.
 
-`safe-fetch.ts` allows configured credential-free HTTPS origins/public DNS destinations, pins DNS resolution, permits bounded same-origin GET redirects, limits size/time and checks robots. Persistent origin/provider budgets reserve slots atomically across CLI/API/worker processes and survive restart; counts represent accepted reservations, including a slot whose later network attempt fails or is cancelled. Daily limits reset by UTC day, while cooldowns survive that reset.
+`safe-fetch.ts` allows configured credential-free HTTPS origins and public DNS destinations, pins DNS resolution, bounds same-origin GET redirects and rejects aborted or incomplete responses. Each request has a 25-second idle limit and a default 45-second overall deadline covering DNS and redirects. Redirects on collector pages recheck the destination against robots rules and reserve another slot. Persistent origin and provider budgets reserve slots atomically across CLI, API and worker processes. Accepted reservations count even if a later request fails or is cancelled. Daily limits reset at midnight UTC while cooldowns survive that reset.
 
 ## Geography, groups, reviews and delivery
 

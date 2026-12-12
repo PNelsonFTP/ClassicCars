@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-22T01:43:36.521Z",
+  "generatedAt": "2026-12-12T18:55:18.779Z",
   "application": {
     "name": "musclescout",
     "version": "1.1.0",
@@ -10,57 +10,57 @@
   "node": "v26.7.0",
   "npm": "11.19.0",
   "inputs": {
-    "packageJsonSha256": "8bbfbc273944540105ec308aa0e9fabe2e6a52b27700f6481f27f57c4f64df57",
-    "packageLockSha256": "cdd0f7991945234d59d82283f2a974b7e77efa6302aae60116d4066081cdb1aa"
+    "packageJsonSha256": "c1b1372435eb235d4da0a04176617f6542e095334a3adab36ee5e241575db67c",
+    "packageLockSha256": "80a963177db475e357b6d91e027662a95e7a45aacc749397a1040c7352f0231c"
   },
   "counts": {
     "musclescout.cdx.json": {
-      "dependencies": 368,
+      "dependencies": 370,
       "rootComponents": 1,
-      "graphEntries": 369
+      "graphEntries": 371
     },
     "musclescout-runtime.cdx.json": {
-      "dependencies": 128,
+      "dependencies": 130,
       "rootComponents": 1,
-      "graphEntries": 129
+      "graphEntries": 131
     },
     "musclescout.spdx.json": {
-      "packagesIncludingRoot": 369,
-      "relationships": 644
+      "packagesIncludingRoot": 371,
+      "relationships": 645
     }
   },
-  "lockEntries": 471,
-  "installedLockEntries": 369,
+  "lockEntries": 491,
+  "installedLockEntries": 371,
   "files": [
     {
       "file": "musclescout.cdx.json",
-      "bytes": 448644,
-      "sha256": "534249426bfa71434018feb9c300386ab5eefde9fbb90f2635e3c74acb962f2c"
+      "bytes": 451685,
+      "sha256": "31139dd514c3a441442a30c4d51464d708b0b1ed68d0e89ced9bd059378ff957"
     },
     {
       "file": "musclescout-runtime.cdx.json",
-      "bytes": 159076,
-      "sha256": "824c96248f4c0924dbb650ebbe54b3705a8a100dea14208924e8014f6a9f122f"
+      "bytes": 161873,
+      "sha256": "c2b7479287bdfcbe8610c4878eea3f029b7f776e19fb68539739118224fb686a"
     },
     {
       "file": "musclescout.spdx.json",
-      "bytes": 455959,
-      "sha256": "667ef517b72577429553811a4a7ffb482cca86182a10168e3787f98323eb3072"
+      "bytes": 458417,
+      "sha256": "346c7560a4b8f4efbeeb70fceccc3b07c3cb9384fbd25ed254512ec772d63b56"
     },
     {
       "file": "lockfile-inventory.json",
-      "bytes": 343203,
-      "sha256": "52f40eec1aea81668450a3861cf6e197f9a2bfc47658b3fdcd3e0b97e82157de"
+      "bytes": 358608,
+      "sha256": "982e6826447915bba25eaccead8b9c5f4b6e8566b191f9bf33bb9cd6facdc5e9"
     },
     {
       "file": "LICENSE_INVENTORY.md",
-      "bytes": 40141,
-      "sha256": "bbe88a036999109e65af38308a22d098419cc3053ff7ee217d1234a58de479b2"
+      "bytes": 42543,
+      "sha256": "ece0fb85a5be3ca796584fc8594cd2ff8ffcf9cd40e90f90d5e4610025563e59"
     },
     {
       "file": "target-artifacts.json",
-      "bytes": 13245,
-      "sha256": "cc3babe7afeacb66d024b464c2a058f032e21177aebf80f366de7dbdd40192eb"
+      "bytes": 13243,
+      "sha256": "dcb317ec23a6a949385c29593967b8ad1eac48bc9047fc4334da4660710403d3"
     },
     {
       "file": "bundled-artifacts.json",
@@ -70,7 +70,7 @@
   ],
   "audit": {
     "file": "npm-audit.json",
-    "sha256": "bbbb58b124f657098e123fd8f11b50ab61c00c6c33869d25ca97578d4521e989",
+    "sha256": "bad520bf3fe8bc257d9ece2d0c4169d8422b195c290a1c9937f684a61bf78d47",
     "note": "Separate advisory query; generation does not refresh it. See SBOM.md for its observation date."
   },
   "limitations": [

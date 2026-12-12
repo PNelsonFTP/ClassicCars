@@ -1,5 +1,9 @@
 # Validation — 1.1.0
 
+## December 12 search revision
+
+See the [search validation notes](docs/SEARCH_AND_INVENTORY_2026-12-12.md), [collection runbook](docs/COLLECTION.md) and [SBOM](SBOM.md). Verification covers the repository export, local connected backend, static root and project-path builds, synthetic 50,000-ad parity and both replay scopes. The only new live dealer source checked was NextGen. The December 11 release below remains the prior verified public deployment.
+
 ## December 11 inventory refresh — verified live
 
 The December 11 refresh retains **5,949 ads / 5,908 groups**, including **5,930 public ads / 5,895 public groups**. It added **83 ads**, recorded **90 numeric asking-price changes** (72 decreases, 18 increases), and refreshed details for **322 distinct ads**. No previously tracked ads changed to seller-reported sold.

@@ -1,12 +1,11 @@
-import { createPlaceIndex, resolveListingTravel } from "../shared/travel";
-import type { TravelAtlas } from "../shared/travel-contract";
 import {
-  listingSchema,
-  type Listing,
-  type Search,
-  type Workspace,
-} from "../shared/schema";
-import { matches, searchListings } from "../shared/search";
+  createPlaceIndex,
+  createRouteIndex,
+  resolveListingTravel,
+} from "../shared/travel";
+import type { TravelAtlas } from "../shared/travel-contract";
+import { listingSchema, type Search, type Workspace } from "../shared/schema";
+import { searchAccumulator } from "../shared/search";
 import { projectFreshness } from "../shared/freshness";
 import type { SearchPage } from "../shared/api-client";
 export type SearchPageInput = {
@@ -27,10 +26,18 @@ export async function searchPageFromBatches(
   const placeIndex = input.travelAtlas
     ? createPlaceIndex(input.travelAtlas.places)
     : undefined;
-  const now = input.now ?? Date.now(),
-    matching: Listing[] = [];
+  const routes = input.travelAtlas
+    ? createRouteIndex(input.travelAtlas)
+    : undefined;
+  const now = input.now ?? Date.now();
   const start = Math.max(0, Math.floor(offset)),
     take = Math.max(1, Math.min(200, Math.floor(limit)));
+  const matching = searchAccumulator(
+    filters,
+    input.workspace,
+    now,
+    start + take,
+  );
   for await (const rows of input.batches)
     for (const row of rows) {
       const listing = projectFreshness(
@@ -44,19 +51,19 @@ export async function searchPageFromBatches(
           listing,
           input.travelAtlas,
           placeIndex,
+          routes,
         );
       else listing.travel = undefined;
-      if (matches(listing, filters, input.workspace, now))
-        matching.push(listing);
+      matching.add(listing);
     }
-  const result = searchListings(matching, filters, input.workspace, now),
+  const result = matching.finish(),
+    total = filters.grouped ? result.groupCount : result.rawCount,
     rows = result.rows.slice(start, start + take);
   return {
     ...result,
     rows,
-    total: result.rows.length,
+    total,
     offset: start,
-    nextOffset:
-      start + rows.length < result.rows.length ? start + rows.length : null,
+    nextOffset: start + rows.length < total ? start + rows.length : null,
   };
 }

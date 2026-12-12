@@ -1,0 +1,152 @@
+{
+  "generatedAt": "2026-12-12T18:59:14.068Z",
+  "ads": 5933,
+  "warmMs": 41.537541000000004,
+  "trials": 31,
+  "samples": [
+    {
+      "scope": "everyday",
+      "query": "All",
+      "ads": 508,
+      "groups": 503,
+      "medianMs": 0.48,
+      "p95Ms": 0.51
+    },
+    {
+      "scope": "everyday",
+      "query": "Camaro",
+      "ads": 130,
+      "groups": 128,
+      "medianMs": 0.33,
+      "p95Ms": 0.36
+    },
+    {
+      "scope": "everyday",
+      "query": "Camaro 1969",
+      "ads": 36,
+      "groups": 36,
+      "medianMs": 0.48,
+      "p95Ms": 0.67
+    },
+    {
+      "scope": "everyday",
+      "query": "V8 only",
+      "ads": 192,
+      "groups": 190,
+      "medianMs": 0.61,
+      "p95Ms": 0.78
+    },
+    {
+      "scope": "everyday",
+      "query": "C3",
+      "ads": 110,
+      "groups": 110,
+      "medianMs": 0.55,
+      "p95Ms": 0.65
+    },
+    {
+      "scope": "everyday",
+      "query": "C2 Corvette",
+      "ads": 63,
+      "groups": 63,
+      "medianMs": 0.5,
+      "p95Ms": 0.76
+    },
+    {
+      "scope": "everyday",
+      "query": "Fox body",
+      "ads": 23,
+      "groups": 23,
+      "medianMs": 0.47,
+      "p95Ms": 0.58
+    },
+    {
+      "scope": "everyday",
+      "query": "SS",
+      "ads": 23,
+      "groups": 23,
+      "medianMs": 1.08,
+      "p95Ms": 1.26
+    },
+    {
+      "scope": "everyday",
+      "query": "69 Camaro",
+      "ads": 36,
+      "groups": 36,
+      "medianMs": 0.49,
+      "p95Ms": 0.63
+    },
+    {
+      "scope": "nationwide",
+      "query": "All",
+      "ads": 3249,
+      "groups": 3235,
+      "medianMs": 1.48,
+      "p95Ms": 2.01
+    },
+    {
+      "scope": "nationwide",
+      "query": "Camaro",
+      "ads": 867,
+      "groups": 864,
+      "medianMs": 0.56,
+      "p95Ms": 0.81
+    },
+    {
+      "scope": "nationwide",
+      "query": "Camaro 1969",
+      "ads": 252,
+      "groups": 252,
+      "medianMs": 0.56,
+      "p95Ms": 0.98
+    },
+    {
+      "scope": "nationwide",
+      "query": "V8 only",
+      "ads": 718,
+      "groups": 713,
+      "medianMs": 0.73,
+      "p95Ms": 0.99
+    },
+    {
+      "scope": "nationwide",
+      "query": "C3",
+      "ads": 734,
+      "groups": 733,
+      "medianMs": 0.69,
+      "p95Ms": 0.95
+    },
+    {
+      "scope": "nationwide",
+      "query": "C2 Corvette",
+      "ads": 382,
+      "groups": 382,
+      "medianMs": 0.57,
+      "p95Ms": 0.69
+    },
+    {
+      "scope": "nationwide",
+      "query": "Fox body",
+      "ads": 116,
+      "groups": 115,
+      "medianMs": 0.49,
+      "p95Ms": 0.68
+    },
+    {
+      "scope": "nationwide",
+      "query": "SS",
+      "ads": 95,
+      "groups": 95,
+      "medianMs": 1.1,
+      "p95Ms": 1.17
+    },
+    {
+      "scope": "nationwide",
+      "query": "69 Camaro",
+      "ads": 252,
+      "groups": 252,
+      "medianMs": 0.56,
+      "p95Ms": 0.68
+    }
+  ]
+}

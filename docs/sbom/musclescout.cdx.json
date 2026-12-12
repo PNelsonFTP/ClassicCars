@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:24212a91-5f32-4c3d-bd91-f4a21829c7f8",
+  "serialNumber": "urn:uuid:598d881d-448d-41d2-a183-bf6bad229a6f",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-10-22T01:43:36.855Z",
+    "timestamp": "2026-12-12T18:55:19.034Z",
     "lifecycles": [
       {
         "phase": "build"
@@ -36,7 +36,7 @@
         },
         {
           "name": "musclescout:package-lock:sha256",
-          "value": "cdd0f7991945234d59d82283f2a974b7e77efa6302aae60116d4066081cdb1aa"
+          "value": "80a963177db475e357b6d91e027662a95e7a45aacc749397a1040c7352f0231c"
         }
       ],
       "externalReferences": []
@@ -637,19 +637,19 @@
       ]
     },
     {
-      "bom-ref": "@img/sharp-darwin-arm64@0.35.4",
+      "bom-ref": "@img/sharp-darwin-arm64@0.35.6",
       "type": "library",
       "name": "@img/sharp-darwin-arm64",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "scope": "optional",
       "author": "Lovell Fuller <npm@lovell.info>",
       "description": "Prebuilt sharp for use with macOS 64-bit ARM",
-      "purl": "pkg:npm/%40img/sharp-darwin-arm64@0.35.4",
+      "purl": "pkg:npm/%40img/sharp-darwin-arm64@0.35.6",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.35.4.tgz"
+          "url": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.35.6.tgz"
         },
         {
           "type": "vcs",
@@ -663,7 +663,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "5217e5e15e2584fda76d4545f7e8721f5fa5ba3f3a7f581415ea3c00b63116850ba14f86f3b0f8dc17de30ff171ec93d6e8c409c263f6dfd841f0840eccb86b0"
+          "content": "29800349bee4fee101b07e2a44e4ededddcacb0ffa12127b53771f0274b794d2da85e94c5a92e408d92461011c0b47efa36079bf8cdb452fa236f70044a4b9ec"
         }
       ],
       "licenses": [
@@ -675,19 +675,19 @@
       ]
     },
     {
-      "bom-ref": "@img/sharp-libvips-darwin-arm64@1.3.3",
+      "bom-ref": "@img/sharp-libvips-darwin-arm64@1.3.5",
       "type": "library",
       "name": "@img/sharp-libvips-darwin-arm64",
-      "version": "1.3.3",
+      "version": "1.3.5",
       "scope": "optional",
       "author": "Lovell Fuller <npm@lovell.info>",
       "description": "Prebuilt libvips and dependencies for use with sharp on macOS 64-bit ARM",
-      "purl": "pkg:npm/%40img/sharp-libvips-darwin-arm64@1.3.3",
+      "purl": "pkg:npm/%40img/sharp-libvips-darwin-arm64@1.3.5",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.3.tgz"
+          "url": "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.5.tgz"
         },
         {
           "type": "vcs",
@@ -701,7 +701,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "b2e4c13d30c6ac8f56a1d71c683770648b5349a0580129419353527c49521eb51fceedeccc6ea5bc8179f3e5a216f9dfcee2bc641152e73134d0fc6ac674623e"
+          "content": "309886a46e9ccc378cccae94767aeb08b609128b86b4bb6caa26592bc30e9348be18fb8a43e95ca6dec7762dbc8794343cb1a98134a6d40756b40c529fa083f8"
         }
       ],
       "licenses": [
@@ -925,19 +925,19 @@
       ]
     },
     {
-      "bom-ref": "@next/env@16.3.4",
+      "bom-ref": "@next/env@16.5.1",
       "type": "library",
       "name": "@next/env",
-      "version": "16.3.4",
+      "version": "16.5.1",
       "scope": "required",
       "author": "Next.js Team <support@vercel.com>",
       "description": "Next.js dotenv file loading",
-      "purl": "pkg:npm/%40next/env@16.3.4",
+      "purl": "pkg:npm/%40next/env@16.5.1",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@next/env/-/env-16.3.4.tgz"
+          "url": "https://registry.npmjs.org/@next/env/-/env-16.5.1.tgz"
         },
         {
           "type": "vcs",
@@ -947,7 +947,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "7235999d451aea366ada415a35efd9c89759a27399fd0a0dd1991ada7cff14b3ab7f1d78a50b8cf5ce5169256458caa076de24b203c03163f21d2b3f0b2578f1"
+          "content": "0f59b77b2be710acfb8b61ed62b720869ac4bd1e5618b23501f55a591989cdd5b2da096a89ba7daf4dd41a176ac91e5754a98b56f9fb780048bc30deeb6d8280"
         }
       ],
       "licenses": [
@@ -959,17 +959,91 @@
       ]
     },
     {
-      "bom-ref": "@next/swc-darwin-arm64@16.3.4",
+      "bom-ref": "@next/safe-image-optimization@0.0.5",
+      "type": "library",
+      "name": "@next/safe-image-optimization",
+      "version": "0.0.5",
+      "scope": "required",
+      "description": "A safer image optimization library for Node.js, built on memory-safe Rust decoders",
+      "purl": "pkg:npm/%40next/safe-image-optimization@0.0.5",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@next/safe-image-optimization/-/safe-image-optimization-0.0.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/vercel-labs/next-safe-image-optimization.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/vercel-labs/next-safe-image-optimization#readme"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2a5625184628f0973cd27d3440df5dd9400b3b957ddac93cfdbee2475fc0160544b6653e8172b9396092048b7e6b7fa350f7b8725397122f0b690b9754a11b2f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@next/safe-image-optimization-darwin-arm64@0.0.5",
+      "type": "library",
+      "name": "@next/safe-image-optimization-darwin-arm64",
+      "version": "0.0.5",
+      "scope": "optional",
+      "description": "The darwin-arm64 worker binary for @next/safe-image-optimization.",
+      "purl": "pkg:npm/%40next/safe-image-optimization-darwin-arm64@0.0.5",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@next/safe-image-optimization-darwin-arm64/-/safe-image-optimization-darwin-arm64-0.0.5.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/vercel-labs/next-safe-image-optimization.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/vercel-labs/next-safe-image-optimization#readme"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "78b98da905176f5e7f47175ac7f549020ba6bad16a952b39a5c598158bffdf8517688f6e4da82e84170f0a44a5256ceba66b4b843591fe217ce9e7e699c82524"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@next/swc-darwin-arm64@16.5.1",
       "type": "library",
       "name": "@next/swc-darwin-arm64",
-      "version": "16.3.4",
+      "version": "16.5.1",
       "scope": "optional",
-      "purl": "pkg:npm/%40next/swc-darwin-arm64@16.3.4",
+      "purl": "pkg:npm/%40next/swc-darwin-arm64@16.5.1",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@next/swc-darwin-arm64/-/swc-darwin-arm64-16.3.4.tgz"
+          "url": "https://registry.npmjs.org/@next/swc-darwin-arm64/-/swc-darwin-arm64-16.5.1.tgz"
         },
         {
           "type": "vcs",
@@ -979,7 +1053,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "881af72392d9364e7f6e0979fff893803dad7329b5e0c5f45e8edf0fffeef5d6001201b3cdad72f68cb096e3ed7fbe189ceb3055d1f5f74f1a2bdc55cfbcd04f"
+          "content": "e85a9b6ac4f6fdedaca4d2ffe1a05ef4e91e293af2e8232a1d0e8816938b34fead642c58a29a40210a5768a6f6cf7e6da3e268b57877d76386e911ada742965f"
         }
       ],
       "licenses": [
@@ -991,14 +1065,14 @@
       ]
     },
     {
-      "bom-ref": "@oxc-project/types@0.148.0",
+      "bom-ref": "@oxc-project/types@0.161.0",
       "type": "library",
       "name": "@oxc-project/types",
-      "version": "0.148.0",
+      "version": "0.161.0",
       "scope": "required",
       "author": "Boshen and oxc contributors",
       "description": "Types for Oxc AST nodes",
-      "purl": "pkg:npm/%40oxc-project/types@0.148.0",
+      "purl": "pkg:npm/%40oxc-project/types@0.161.0",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1008,7 +1082,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@oxc-project/types/-/types-0.148.0.tgz"
+          "url": "https://registry.npmjs.org/@oxc-project/types/-/types-0.161.0.tgz"
         },
         {
           "type": "vcs",
@@ -1022,7 +1096,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "366e2cfe307ee05a45b0f8561840b887baf392c7ac9ad9cc5e89a8eab08c720fdbf332d0b8ece24609024b57f10c25ce94907fe90f28001399fce3fa4483e3f4"
+          "content": "f6f25dc1686696603f6eaca44b87dd44423b683bc28e862e717001f0046c2195852f1ff535e3578533e041a6fa66e0e9f7d7b1257065635998fe825feeb5d8aa"
         }
       ],
       "licenses": [
@@ -2763,13 +2837,13 @@
       ]
     },
     {
-      "bom-ref": "@rolldown/binding-darwin-arm64@1.2.7",
+      "bom-ref": "@rolldown/binding-darwin-arm64@1.4.0",
       "type": "library",
       "name": "@rolldown/binding-darwin-arm64",
-      "version": "1.2.7",
+      "version": "1.4.0",
       "scope": "optional",
       "description": "Fast JavaScript/TypeScript bundler in Rust with Rollup-compatible API.",
-      "purl": "pkg:npm/%40rolldown/binding-darwin-arm64@1.2.7",
+      "purl": "pkg:npm/%40rolldown/binding-darwin-arm64@1.4.0",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -2779,7 +2853,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.2.7.tgz"
+          "url": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.4.0.tgz"
         },
         {
           "type": "vcs",
@@ -2788,12 +2862,16 @@
         {
           "type": "website",
           "url": "https://rolldown.rs/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/rolldown/rolldown/issues"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "f040fc10b16f1d773a382113227e205ce6cf89a47a6dc90cfe2a57b5bce53d50d13017c41a308a80ef7417d62d7dda436ad571fd9430eda675bd431fffe4f733"
+          "content": "bd1386c4b6de870a442739f3a15980b7aba702bad10815535c06819e57711c20120e17a73142e83e3a99ce45b09d0dffdb40bfa44463fda7534ebf4f4329e5eb"
         }
       ],
       "licenses": [
@@ -2805,13 +2883,13 @@
       ]
     },
     {
-      "bom-ref": "@rolldown/pluginutils@1.0.1",
+      "bom-ref": "@rolldown/pluginutils@1.1.2",
       "type": "library",
       "name": "@rolldown/pluginutils",
-      "version": "1.0.1",
+      "version": "1.1.2",
       "scope": "required",
       "description": "Plugin utilities for Rolldown",
-      "purl": "pkg:npm/%40rolldown/pluginutils@1.0.1",
+      "purl": "pkg:npm/%40rolldown/pluginutils@1.1.2",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -2821,7 +2899,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.0.1.tgz"
+          "url": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.1.2.tgz"
         },
         {
           "type": "vcs",
@@ -2839,7 +2917,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "da3f5b1ade4987c863faf3ed8333ed97bda3d324711c0cae9a8a3a4cd7c08ec2c1d3852da52bcf6cf703701331cfb9fef42601d1cd46c501716118368e29aa1b"
+          "content": "f6bd5c0ed0f44f134117d955a16dd78f6f71cbe2beeb9f35c3848dfbec29a820e9f8f1bb8ba84bd6253a1f7a71cb450b900a402da867e2cf2ebcdfc0b0a00858"
         }
       ],
       "licenses": [
@@ -2889,19 +2967,19 @@
       ]
     },
     {
-      "bom-ref": "@swc/helpers@0.5.23",
+      "bom-ref": "@swc/helpers@0.5.24",
       "type": "library",
       "name": "@swc/helpers",
-      "version": "0.5.23",
+      "version": "0.5.24",
       "scope": "required",
       "author": "강동윤 <kdy1997.dev@gmail.com>",
       "description": "External helpers for the swc project.",
-      "purl": "pkg:npm/%40swc/helpers@0.5.23",
+      "purl": "pkg:npm/%40swc/helpers@0.5.24",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.23.tgz"
+          "url": "https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.24.tgz"
         },
         {
           "type": "vcs",
@@ -2919,7 +2997,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "e654ac30e4d751178f8250dfbee01052a9067a4f47836924b0e61acb69b4f9747ef9bd8d5982ffe2c5b2baf54122cf282a725ac64762f7085a2ffb2a375dda7f"
+          "content": "ead717a38900f078063bb01599ac01e7b4588bfa6204f6151d570ee9d5e35fe499c3c1a81e68b6eb6b29e2fd876b690d3fd0b1f38a9e8b6ef24fe7e34b597182"
         }
       ],
       "licenses": [
@@ -3556,13 +3634,13 @@
       ]
     },
     {
-      "bom-ref": "@types/estree@1.0.9",
+      "bom-ref": "@types/estree@1.0.11",
       "type": "library",
       "name": "@types/estree",
-      "version": "1.0.9",
+      "version": "1.0.11",
       "scope": "required",
       "description": "TypeScript definitions for estree",
-      "purl": "pkg:npm/%40types/estree@1.0.9",
+      "purl": "pkg:npm/%40types/estree@1.0.11",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -3572,7 +3650,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@types/estree/-/estree-1.0.9.tgz"
+          "url": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz"
         },
         {
           "type": "vcs",
@@ -3586,7 +3664,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "1a174f832d5e978fc898fd395f4e54c38730dbf33ddc10949a712f599352b650b310a304e05924f98a680393a21cd426a12ec269f6fc5dadcfc9af26d50af37a"
+          "content": "60174d7b925c8d8474b0f8495b54087910a6235d58858bda46e182b3df9609e4d36fe6216f6044d9731ee7fc00a85d7414ae60dfeab53c38500017d3eda5f482"
         }
       ],
       "licenses": [
@@ -4232,13 +4310,13 @@
       ]
     },
     {
-      "bom-ref": "@vitest/expect@4.1.11",
+      "bom-ref": "@vitest/expect@4.1.12",
       "type": "library",
       "name": "@vitest/expect",
-      "version": "4.1.11",
+      "version": "4.1.12",
       "scope": "required",
       "description": "Jest's expect matchers as a Chai plugin",
-      "purl": "pkg:npm/%40vitest/expect@4.1.11",
+      "purl": "pkg:npm/%40vitest/expect@4.1.12",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -4248,7 +4326,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.11.tgz"
+          "url": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.12.tgz"
         },
         {
           "type": "vcs",
@@ -4266,7 +4344,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "557db1e6f3495c44f8eca005cf011123e29132d4d30925937d230ab16ec9b14b17578a6cabef9edc3bd9a6e4c33a91dcc72b620ecea9da78556f6b550e289463"
+          "content": "bc5953b7e604bbd581a4d8dd19ac8d9a5315ceb58f8b5facbfce77ffbb76154ee1a4ee6000504a1f3426902ab95e3a6bf9ebde805dbdf782d04f7845de6465a9"
         }
       ],
       "licenses": [
@@ -4278,13 +4356,13 @@
       ]
     },
     {
-      "bom-ref": "@vitest/mocker@4.1.11",
+      "bom-ref": "@vitest/mocker@4.1.12",
       "type": "library",
       "name": "@vitest/mocker",
-      "version": "4.1.11",
+      "version": "4.1.12",
       "scope": "required",
       "description": "Vitest module mocker implementation",
-      "purl": "pkg:npm/%40vitest/mocker@4.1.11",
+      "purl": "pkg:npm/%40vitest/mocker@4.1.12",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -4294,7 +4372,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.11.tgz"
+          "url": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.12.tgz"
         },
         {
           "type": "vcs",
@@ -4312,7 +4390,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "d972550f9e5dd68e40668bace42086292ef883fae23a3f68744b766d0a4255979b947c8776731e165e239745e3536d6cb5fe266e35247b0d9e5d066deb983909"
+          "content": "7ca4a1369299ceea5666e634cfb7a0c9dbcbd2ca96e08344641104c4c04c01aea2ce510d1151f0a1781d69309a059e5fc25af8c5fda8d705c2f379fd4693be34"
         }
       ],
       "licenses": [
@@ -4324,13 +4402,13 @@
       ]
     },
     {
-      "bom-ref": "@vitest/pretty-format@4.1.11",
+      "bom-ref": "@vitest/pretty-format@4.1.12",
       "type": "library",
       "name": "@vitest/pretty-format",
-      "version": "4.1.11",
+      "version": "4.1.12",
       "scope": "required",
       "description": "Fork of pretty-format with support for ESM",
-      "purl": "pkg:npm/%40vitest/pretty-format@4.1.11",
+      "purl": "pkg:npm/%40vitest/pretty-format@4.1.12",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -4340,7 +4418,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.11.tgz"
+          "url": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.12.tgz"
         },
         {
           "type": "vcs",
@@ -4358,7 +4436,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "ca26733db1934bd4abfc9a4597ccc7adc2240287cd6c557a936d6f22040dfdc63fa3165e5e126fe6c73f3012798c5296996b3ea091f0d145cb66399ff77d7e57"
+          "content": "5d6f4ef3e331c785690ad91874c24b650430b15af23fdc24edc3ca0f1b5715fc126a4eb2461e7ed9f7a9fd8d1717f12506f247abc6dc61d8ba69eb9a8b4a2964"
         }
       ],
       "licenses": [
@@ -4370,13 +4448,13 @@
       ]
     },
     {
-      "bom-ref": "@vitest/runner@4.1.11",
+      "bom-ref": "@vitest/runner@4.1.12",
       "type": "library",
       "name": "@vitest/runner",
-      "version": "4.1.11",
+      "version": "4.1.12",
       "scope": "required",
       "description": "Vitest test runner",
-      "purl": "pkg:npm/%40vitest/runner@4.1.11",
+      "purl": "pkg:npm/%40vitest/runner@4.1.12",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -4386,7 +4464,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.11.tgz"
+          "url": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.12.tgz"
         },
         {
           "type": "vcs",
@@ -4404,7 +4482,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "2f3b6f52077030d24c2248f78509e7c620b65f2d73371abddbc5bfc618c22da342cea4d93ae763c1b41feaff489ed6463f0d77da2d8bab6ae04d16470f724737"
+          "content": "34a955282af942709ef238a374c9e69291c753e593aa22c547a1b4a478e2f6e4635caf71265d64d674f0e85de938e8f63c372c0edd86290308ef022c693e3dd7"
         }
       ],
       "licenses": [
@@ -4416,13 +4494,13 @@
       ]
     },
     {
-      "bom-ref": "@vitest/snapshot@4.1.11",
+      "bom-ref": "@vitest/snapshot@4.1.12",
       "type": "library",
       "name": "@vitest/snapshot",
-      "version": "4.1.11",
+      "version": "4.1.12",
       "scope": "required",
       "description": "Vitest snapshot manager",
-      "purl": "pkg:npm/%40vitest/snapshot@4.1.11",
+      "purl": "pkg:npm/%40vitest/snapshot@4.1.12",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -4432,7 +4510,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.11.tgz"
+          "url": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.12.tgz"
         },
         {
           "type": "vcs",
@@ -4450,7 +4528,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "a4dee2927d4e37b87c79ee20200a78033c8afb306d24fcd56ea3a0bb92c2121e1568955b3d072061060920c1903d755e249ab57e77dace2b3b6b9a4534f6a1a2"
+          "content": "928d72d5081bfec97343d9abf9bf3d0aeaae77c586d532adb0f0fcafb65405dbd5386b7ce407f61f00aa1ee8eb87026af7986cffd44cedf7003e0e7ba35be5cf"
         }
       ],
       "licenses": [
@@ -4462,13 +4540,13 @@
       ]
     },
     {
-      "bom-ref": "@vitest/spy@4.1.11",
+      "bom-ref": "@vitest/spy@4.1.12",
       "type": "library",
       "name": "@vitest/spy",
-      "version": "4.1.11",
+      "version": "4.1.12",
       "scope": "required",
       "description": "Lightweight Jest compatible spy implementation",
-      "purl": "pkg:npm/%40vitest/spy@4.1.11",
+      "purl": "pkg:npm/%40vitest/spy@4.1.12",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -4478,7 +4556,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@vitest/spy/-/spy-4.1.11.tgz"
+          "url": "https://registry.npmjs.org/@vitest/spy/-/spy-4.1.12.tgz"
         },
         {
           "type": "vcs",
@@ -4496,7 +4574,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "6a935afe9ad0cb6a827b2c219e2c4e1cf442806361be0ed3e036a97e5d466a12e9fd1fae8419b970fc85a0d572aac35dda1d672712fa06aa9d22388004beb460"
+          "content": "446abdc7824d18d4d91c4271bcdd284a2263792084c66d27da064a28964763d717e40540e8ced52482c14f7649fed27fd09f6e593edf11357dfdbb688bffef4a"
         }
       ],
       "licenses": [
@@ -4508,13 +4586,13 @@
       ]
     },
     {
-      "bom-ref": "@vitest/utils@4.1.11",
+      "bom-ref": "@vitest/utils@4.1.12",
       "type": "library",
       "name": "@vitest/utils",
-      "version": "4.1.11",
+      "version": "4.1.12",
       "scope": "required",
       "description": "Shared Vitest utility functions",
-      "purl": "pkg:npm/%40vitest/utils@4.1.11",
+      "purl": "pkg:npm/%40vitest/utils@4.1.12",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -4524,7 +4602,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@vitest/utils/-/utils-4.1.11.tgz"
+          "url": "https://registry.npmjs.org/@vitest/utils/-/utils-4.1.12.tgz"
         },
         {
           "type": "vcs",
@@ -4542,7 +4620,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "cd30951a9c85b0658186594ec8a953c3fbe7afa0fdab1b1f483c9f6f26664f28c7c3937f56ebf31e91e84239b6649ce7e11260c79c38afb5747abebd0a62e03d"
+          "content": "4376b05ebc0e7c457ea9cdd698ee4e372134c8eed0d6043dfe8c87c462d9fe997b37734efd9ceda90c0a2eec0c915f8203525848878ede09079d10c8a3801568"
         }
       ],
       "licenses": [
@@ -4707,19 +4785,19 @@
       ]
     },
     {
-      "bom-ref": "fast-uri@3.1.7",
+      "bom-ref": "fast-uri@3.1.9",
       "type": "library",
       "name": "fast-uri",
-      "version": "3.1.7",
+      "version": "3.1.9",
       "scope": "required",
       "author": "Vincent Le Goff <vince.legoff@gmail.com> (https://github.com/zekth)",
       "description": "Dependency-free RFC 3986 URI toolbox",
-      "purl": "pkg:npm/fast-uri@3.1.7",
+      "purl": "pkg:npm/fast-uri@3.1.9",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.7.tgz"
+          "url": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz"
         },
         {
           "type": "vcs",
@@ -4737,7 +4815,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "74ebd95738dd65dcfba6177dbfa8c26f0c6b056ddf2ba9fc45cd02b5d98ce1bba6ccc9f1cb005886ea61e89f35f51470fe4bbeacb6de9707ccba792dbb35551e"
+          "content": "852ff45addd86b4e37a0a5ecd2c231acca4a4084d784c2c8ad500a2978b8828cc60bdbfb6115959d7219ce334f4ced3633d05dc4b096a8ad7245780dce257225"
         }
       ],
       "licenses": [
@@ -5329,14 +5407,14 @@
       ]
     },
     {
-      "bom-ref": "chai@6.2.2",
+      "bom-ref": "chai@6.3.0",
       "type": "library",
       "name": "chai",
-      "version": "6.2.2",
+      "version": "6.3.0",
       "scope": "required",
       "author": "Jake Luer <jake@alogicalparadox.com>",
       "description": "BDD/TDD assertion library for node.js and the browser. Test framework agnostic.",
-      "purl": "pkg:npm/chai@6.2.2",
+      "purl": "pkg:npm/chai@6.3.0",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -5346,7 +5424,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/chai/-/chai-6.2.2.tgz"
+          "url": "https://registry.npmjs.org/chai/-/chai-6.3.0.tgz"
         },
         {
           "type": "vcs",
@@ -5364,7 +5442,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "3543d196e39f3a24ca04abd63ed483e0f845bd60aa3a2d01192b4d5ace7b5fd8eced7193a6b4a6168cf9174b56851e163e335e47d8d7a9d0bbfd4a522539e546"
+          "content": "5d602dc09e8e1cefad8f410a0acd18d946a69f23b1b1e65696d538c76536c21f20e008a0763c2fb548ef2cfdadaa403f6afc4712dcf135aa86abf6063707242a"
         }
       ],
       "licenses": [
@@ -5736,14 +5814,14 @@
       ]
     },
     {
-      "bom-ref": "cross-spawn@7.0.6",
+      "bom-ref": "cross-spawn@7.1.2",
       "type": "library",
       "name": "cross-spawn",
-      "version": "7.0.6",
+      "version": "7.1.2",
       "scope": "optional",
       "author": "André Cruz <andre@moxy.studio>",
       "description": "Cross platform child_process#spawn and child_process#spawnSync",
-      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "purl": "pkg:npm/cross-spawn@7.1.2",
       "properties": [
         {
           "name": "musclescout:original-vcs-reference",
@@ -5753,7 +5831,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz"
+          "url": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz"
         },
         {
           "type": "vcs",
@@ -5767,7 +5845,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "b95d903963f69d6ceccb668ca7c69189b862f5d9731791e0879487681f4e893184c834e2249cb1d2ecb9d505ddc966ed00736e6b85c9cd429c6b73b3294777bc"
+          "content": "f013cadabfac2960bcb038a74702f0ac532ada55d3041c33618101f4b882ce77ccbab3a2e053af41f96add738b186f873dd3125697be93fb3debe02d0c43a03e"
         }
       ],
       "licenses": [
@@ -5813,19 +5891,19 @@
       ]
     },
     {
-      "bom-ref": "css-what@6.2.2",
+      "bom-ref": "css-what@8.1.0",
       "type": "library",
       "name": "css-what",
-      "version": "6.2.2",
+      "version": "8.1.0",
       "scope": "required",
       "author": "Felix Böhm <me@feedic.com> (http://feedic.com)",
       "description": "a CSS selector parser",
-      "purl": "pkg:npm/css-what@6.2.2",
+      "purl": "pkg:npm/css-what@8.1.0",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/css-what/-/css-what-6.2.2.tgz"
+          "url": "https://registry.npmjs.org/css-what/-/css-what-8.1.0.tgz"
         },
         {
           "type": "vcs",
@@ -5835,7 +5913,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "bbf3b7bf06e9b7384cb372f57d013cd9948b1d041fb68e60c99cf0b5e54813279a63915ced1e1d6a917f06f46849815ea9f064e26d15d5569fab93e3bf6e70bc"
+          "content": "3fb54cab6eb937cf9081bf28e9d3e9c8682ae283daf242da2ca39a750bdae5393e2703c02d7461f5322a3775389a8c57248505acc15b82a83d0f9e05b96a4681"
         }
       ],
       "licenses": [
@@ -6823,18 +6901,18 @@
       ]
     },
     {
-      "bom-ref": "effect@3.20.0",
+      "bom-ref": "effect@3.22.6",
       "type": "library",
       "name": "effect",
-      "version": "3.20.0",
+      "version": "3.22.6",
       "scope": "optional",
       "description": "The missing standard library for TypeScript, for writing production-grade software.",
-      "purl": "pkg:npm/effect@3.20.0",
+      "purl": "pkg:npm/effect@3.22.6",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/effect/-/effect-3.20.0.tgz"
+          "url": "https://registry.npmjs.org/effect/-/effect-3.22.6.tgz"
         },
         {
           "type": "vcs",
@@ -6848,7 +6926,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "a8c2df0c9b1cacd1bca7f6b0f88913f56edf823e74678c06e5b2c1cb44f1b31cfc8941e30c890e80edd25745997e741b346d952586f46feac32ccae1338f8aaf"
+          "content": "f413d15289da2394177e6ec27bae17b8db4b1ae0a73a773fd56b4da21080ac83e6d8c588f41e17ec7e2b6dc175846c516fba42d25f7eeeaa1fb6439f5b4cdf7a"
         }
       ],
       "licenses": [
@@ -7577,19 +7655,19 @@
       ]
     },
     {
-      "bom-ref": "fast-uri@4.1.4",
+      "bom-ref": "fast-uri@4.2.4",
       "type": "library",
       "name": "fast-uri",
-      "version": "4.1.4",
+      "version": "4.2.4",
       "scope": "required",
       "author": "Vincent Le Goff <vince.legoff@gmail.com> (https://github.com/zekth)",
       "description": "Dependency-free RFC 3986 URI toolbox",
-      "purl": "pkg:npm/fast-uri@4.1.4",
+      "purl": "pkg:npm/fast-uri@4.2.4",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/fast-uri/-/fast-uri-4.1.4.tgz"
+          "url": "https://registry.npmjs.org/fast-uri/-/fast-uri-4.2.4.tgz"
         },
         {
           "type": "vcs",
@@ -7607,7 +7685,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "74e0d7ac8c654bd25276002784850a3a8b0a575a0cb54d95b55c3ced045a1f3ca5e63c4edbdd088b9b4465f09fcdf58d1e2de3296c0149d423d2a232b2175975"
+          "content": "011adcb6822689b586dbb8653ded0673dddde87c190588a9a9df508675f26334b5d35bca9aac7627fd51f24ce19e7613a61d2e9ad26abbdaea22e62d5436803a"
         }
       ],
       "licenses": [
@@ -7619,19 +7697,19 @@
       ]
     },
     {
-      "bom-ref": "fastify@5.12.3",
+      "bom-ref": "fastify@5.12.9",
       "type": "library",
       "name": "fastify",
-      "version": "5.12.3",
+      "version": "5.12.9",
       "scope": "required",
       "author": "Matteo Collina <hello@matteocollina.com>",
       "description": "Fast and low overhead web framework, for Node.js",
-      "purl": "pkg:npm/fastify@5.12.3",
+      "purl": "pkg:npm/fastify@5.12.9",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/fastify/-/fastify-5.12.3.tgz"
+          "url": "https://registry.npmjs.org/fastify/-/fastify-5.12.9.tgz"
         },
         {
           "type": "vcs",
@@ -7649,7 +7727,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "ade67cc1c7b954d09cb9f22df4056dcd96b72f8bb58fc7ac8a49fb38480758b5694692f947b636f97ce3ef439492fe730dfcd40315d94fa72ee11b74cebdc428"
+          "content": "c7245c9791d3139f0e86c888549bfab299625bcb52f1d464053aedcba0b7f5f173144db2c77861d4616511a8e605333323d18f68f470e4cda9ea22b2e1cf4f66"
         }
       ],
       "licenses": [
@@ -7834,19 +7912,19 @@
       ]
     },
     {
-      "bom-ref": "find-my-way@9.9.0",
+      "bom-ref": "find-my-way@9.10.2",
       "type": "library",
       "name": "find-my-way",
-      "version": "9.9.0",
+      "version": "9.10.2",
       "scope": "required",
       "author": "Tomas Della Vedova - @delvedor (http://delved.org)",
       "description": "Crazy fast http radix based router",
-      "purl": "pkg:npm/find-my-way@9.9.0",
+      "purl": "pkg:npm/find-my-way@9.10.2",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/find-my-way/-/find-my-way-9.9.0.tgz"
+          "url": "https://registry.npmjs.org/find-my-way/-/find-my-way-9.10.2.tgz"
         },
         {
           "type": "vcs",
@@ -7864,7 +7942,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "b09b20675b101f6503ba8c0fb8c2a0f1acfb41cf05d239e3f922a415653ff93d31705960579b2481738652a990cce7665ba00b03b021248356c77a850646cb1c"
+          "content": "81b2ccb939b6155e5089187f78cd2e84be27c8ebdb4aaa9ad8ade601202d908ab1bd8f199a82ce08b31ddacc8b593fd2ca1aef391ec63f138a8ff91c57aa3c6e"
         }
       ],
       "licenses": [
@@ -9353,25 +9431,25 @@
       ]
     },
     {
-      "bom-ref": "nanoid@3.3.18",
+      "bom-ref": "nanoid@3.3.20",
       "type": "library",
       "name": "nanoid",
-      "version": "3.3.18",
+      "version": "3.3.20",
       "scope": "required",
       "author": "Andrey Sitnik <andrey@sitnik.ru>",
       "description": "A tiny (116 bytes), secure URL-friendly unique string ID generator",
-      "purl": "pkg:npm/nanoid@3.3.18",
+      "purl": "pkg:npm/nanoid@3.3.20",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.18.tgz"
+          "url": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "0d38383096c631691f8ba55915d36ddbf71a31b432e0ebbe3a9fe1250bc611672755fa00d5003ec7344a033c3d8c3ebe19538e798aff98872e0d276e83a17afb"
+          "content": "b8a760d86dc63422909fd6f260ea716c6aab4f67c63b9291b7927ff1bde9a24f2b4faab119617a871332262118b407fe155c98b83f6145a0ea5f9b8f15827865"
         }
       ],
       "licenses": [
@@ -9464,18 +9542,22 @@
       ]
     },
     {
-      "bom-ref": "next@16.3.4",
+      "bom-ref": "next@16.5.1",
       "type": "library",
       "name": "next",
-      "version": "16.3.4",
+      "version": "16.5.1",
       "scope": "required",
       "description": "The React Framework",
-      "purl": "pkg:npm/next@16.3.4",
+      "purl": "pkg:npm/next@16.5.1",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/next/-/next-16.3.4.tgz"
+          "url": "https://registry.npmjs.org/next/-/next-16.5.1.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "vercel/next.js"
         },
         {
           "type": "website",
@@ -9485,7 +9567,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "fd9b5fe827911fe7a311752b62da88e20912eba785207b92c2a8bad1181ca562a8771159c76fdda9508c281c082df0075d0f85d5bd6f02e7608f79a7c6ab6820"
+          "content": "c46c5f3f3f7e6040a9fc273d6b229a218bc027d42fb0721c237108d9d7df5f47f85d137a2494ce1aecacef3655bd03df6020b9b6eadac30f6a7e9523ae11821f"
         }
       ],
       "licenses": [
@@ -9577,19 +9659,19 @@
       ]
     },
     {
-      "bom-ref": "nodemailer@10.0.1",
+      "bom-ref": "nodemailer@10.6.6",
       "type": "library",
       "name": "nodemailer",
-      "version": "10.0.1",
+      "version": "10.6.6",
       "scope": "required",
       "author": "Andris Reinman",
       "description": "Easy as cake e-mail sending from your Node.js applications",
-      "purl": "pkg:npm/nodemailer@10.0.1",
+      "purl": "pkg:npm/nodemailer@10.6.6",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/nodemailer/-/nodemailer-10.0.1.tgz"
+          "url": "https://registry.npmjs.org/nodemailer/-/nodemailer-10.6.6.tgz"
         },
         {
           "type": "vcs",
@@ -9607,7 +9689,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "73e814f5c2fd1cb0dac77be3c4bf3c916fba34e81db44516699f8052dc5d251e8b2e17f49067422c4c687fbca2296ef374ef447d70922209a11b216650cd2661"
+          "content": "1311ad812072688edcb15ea22cb972146311a3c73dc6f551fa9f33be782e238fe7763207a40892940de62bb1ba186ce5e8890252f76dda26d49dfe12043387a0"
         }
       ],
       "licenses": [
@@ -10389,19 +10471,19 @@
       ]
     },
     {
-      "bom-ref": "postcss@8.5.28",
+      "bom-ref": "postcss@8.5.35",
       "type": "library",
       "name": "postcss",
-      "version": "8.5.28",
+      "version": "8.5.35",
       "scope": "required",
       "author": "Andrey Sitnik <andrey@sitnik.es>",
       "description": "Tool for transforming styles with JS plugins",
-      "purl": "pkg:npm/postcss@8.5.28",
+      "purl": "pkg:npm/postcss@8.5.35",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/postcss/-/postcss-8.5.28.tgz"
+          "url": "https://registry.npmjs.org/postcss/-/postcss-8.5.35.tgz"
         },
         {
           "type": "website",
@@ -10415,7 +10497,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "451bb3a83b6de58f61deabb3e615a12be4cf9ec995b3a5b0494e8b90931e6381ecb54103b984c6f1425275ac0c4739b302d57e284a06f0ddd0836a8bcb9bccfc"
+          "content": "05c3b60084eb99c2cc4fd13a78f31e3c5d9bf3320eddb0d0af07288e7099167709d15e5c7484d2d3d4ce493ee68f5c26fe508230f9b0918517de4639cdd2e27c"
         }
       ],
       "licenses": [
@@ -11655,13 +11737,13 @@
       ]
     },
     {
-      "bom-ref": "rolldown@1.2.7",
+      "bom-ref": "rolldown@1.4.0",
       "type": "library",
       "name": "rolldown",
-      "version": "1.2.7",
+      "version": "1.4.0",
       "scope": "required",
       "description": "Fast JavaScript/TypeScript bundler in Rust with Rollup-compatible API.",
-      "purl": "pkg:npm/rolldown@1.2.7",
+      "purl": "pkg:npm/rolldown@1.4.0",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -11671,7 +11753,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/rolldown/-/rolldown-1.2.7.tgz"
+          "url": "https://registry.npmjs.org/rolldown/-/rolldown-1.4.0.tgz"
         },
         {
           "type": "vcs",
@@ -11680,12 +11762,16 @@
         {
           "type": "website",
           "url": "https://rolldown.rs/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/rolldown/rolldown/issues"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "83412d2ef0634d407b8e1c95d12fd30aea77bff5d2565e39bd42066ce194e103e2ca34de9c27b898ab85bd6f5f1206264b6168e36014b2c46636e33389776b8a"
+          "content": "4daf2c98b76d855a616fa666972bf8622b2a0e22180c46c1ab562b79d38a29e676062036d2240d7571f63b1ea4f32d20faca87dc93aee3aaef9da5363263bc9d"
         }
       ],
       "licenses": [
@@ -11991,19 +12077,19 @@
       ]
     },
     {
-      "bom-ref": "semver@7.8.5",
+      "bom-ref": "semver@7.8.6",
       "type": "library",
       "name": "semver",
-      "version": "7.8.5",
+      "version": "7.8.6",
       "scope": "required",
       "author": "GitHub Inc.",
       "description": "The semantic version parser used by npm.",
-      "purl": "pkg:npm/semver@7.8.5",
+      "purl": "pkg:npm/semver@7.8.6",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz"
+          "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz"
         },
         {
           "type": "vcs",
@@ -12013,7 +12099,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "63bfca0ec6fc2e3a28669c1aa86cae94ee8342592c8029dc7211c693eb19218e1206f52870c044147e54af57c8e1d57e26f974c3a723bee71a222e34a6e462a0"
+          "content": "f65a52494e0c972de6aedaeec0bb3578b2bafa0cdbcea78117044d8c88c4fbd2ee0e959d61cb6b4254377a3d489608bb8249e9b134673e82cff03a421ea1c827"
         }
       ],
       "licenses": [
@@ -12059,19 +12145,19 @@
       ]
     },
     {
-      "bom-ref": "sharp@0.35.4",
+      "bom-ref": "sharp@0.35.6",
       "type": "library",
       "name": "sharp",
-      "version": "0.35.4",
+      "version": "0.35.6",
       "scope": "optional",
       "author": "Lovell Fuller <npm@lovell.info>",
       "description": "High performance Node.js image processing, the fastest module to resize JPEG, PNG, WebP, GIF, AVIF and TIFF images",
-      "purl": "pkg:npm/sharp@0.35.4",
+      "purl": "pkg:npm/sharp@0.35.6",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/sharp/-/sharp-0.35.4.tgz"
+          "url": "https://registry.npmjs.org/sharp/-/sharp-0.35.6.tgz"
         },
         {
           "type": "vcs",
@@ -12085,7 +12171,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "9fefbc5d6723fa308eaf620e97b87c2db2a71810d8e1a3db9a9acc38d04d15d9f42265eaa4656fe739620ecd15f476e66c240ba5bba8d9e8fdac0a0e413bcc0c"
+          "content": "e8c4f1dbf0622ad288aa6606e3d468be36b0f694a4fc233cc380f2ea03023c52b0f99a4afe2730209427106964233091f874b86ab501cf134ceac13d0a037278"
         }
       ],
       "licenses": [
@@ -12411,19 +12497,19 @@
       ]
     },
     {
-      "bom-ref": "source-map-js@1.2.1",
+      "bom-ref": "source-map-js@1.3.0",
       "type": "library",
       "name": "source-map-js",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "scope": "required",
       "author": "Valentin 7rulnik Semirulnik <v7rulnik@gmail.com>",
       "description": "Generates and consumes source maps",
-      "purl": "pkg:npm/source-map-js@1.2.1",
+      "purl": "pkg:npm/source-map-js@1.3.0",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz"
+          "url": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz"
         },
         {
           "type": "website",
@@ -12433,7 +12519,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "51758c2a12cec1529bef6f0852d40f5f17d853ebac7726ed52b2bff2e184f0240cbeb84ea70bf30c1c23d108522fb31073bbc8b084811bc550f3e203431a5f40"
+          "content": "a5d5157c859c2b490280af37d626ea9190dc2fb23dce58e33aed134059c0f9f890eb2d4262a601ed19133871cee39146320e4ffccbe4ffee13a10ee001800be5"
         }
       ],
       "licenses": [
@@ -13055,13 +13141,13 @@
       ]
     },
     {
-      "bom-ref": "tinyrainbow@3.1.1",
+      "bom-ref": "tinyrainbow@3.2.1",
       "type": "library",
       "name": "tinyrainbow",
-      "version": "3.1.1",
+      "version": "3.2.1",
       "scope": "required",
       "description": "A small library to print colourful messages.",
-      "purl": "pkg:npm/tinyrainbow@3.1.1",
+      "purl": "pkg:npm/tinyrainbow@3.2.1",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -13071,7 +13157,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/tinyrainbow/-/tinyrainbow-3.1.1.tgz"
+          "url": "https://registry.npmjs.org/tinyrainbow/-/tinyrainbow-3.2.1.tgz"
         },
         {
           "type": "vcs",
@@ -13089,7 +13175,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "c9abbcc89753b7df3d326d0177fdb7e909f31223dfdb12cb4ea51945424ea3fdc2074efc2d2c337a2df8dc382d25599f24a244dd3308358d6ee36490b0fea65f"
+          "content": "af7c9497258ad98f78db118fc28ece39bd10b1bebf5ed15f7326716c26ef1e3860e41b328db5b069622bb9b9cea6bcd3db6689428e49802e02851960e80b1c80"
         }
       ],
       "licenses": [
@@ -13300,18 +13386,18 @@
       ]
     },
     {
-      "bom-ref": "undici@7.29.1",
+      "bom-ref": "undici@7.30.5",
       "type": "library",
       "name": "undici",
-      "version": "7.29.1",
+      "version": "7.30.5",
       "scope": "required",
       "description": "An HTTP/1.1 client, written from scratch for Node.js",
-      "purl": "pkg:npm/undici@7.29.1",
+      "purl": "pkg:npm/undici@7.30.5",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/undici/-/undici-7.29.1.tgz"
+          "url": "https://registry.npmjs.org/undici/-/undici-7.30.5.tgz"
         },
         {
           "type": "vcs",
@@ -13329,7 +13415,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "45838d5b631e69f81896454e2982a403f020ec1997aa021609af2dd66d09731ad083da48f6512a46100eaee38109b02884e6bf824085fa23e2f61ae0bd3ceee9"
+          "content": "8b743bcf2a95faa3b0552594b482ebd265d342dd2851ebc5a1b6f208a890d8c64a818b9f6de978f91b5d4dc7ef16df3d83490868b913cee62c35936b50d9f01c"
         }
       ],
       "licenses": [
@@ -13577,14 +13663,14 @@
       ]
     },
     {
-      "bom-ref": "vite@8.2.2",
+      "bom-ref": "vite@8.4.2",
       "type": "library",
       "name": "vite",
-      "version": "8.2.2",
+      "version": "8.4.2",
       "scope": "required",
       "author": "Evan You",
       "description": "Native-ESM powered web dev build tool",
-      "purl": "pkg:npm/vite@8.2.2",
+      "purl": "pkg:npm/vite@8.4.2",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -13594,7 +13680,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/vite/-/vite-8.2.2.tgz"
+          "url": "https://registry.npmjs.org/vite/-/vite-8.4.2.tgz"
         },
         {
           "type": "vcs",
@@ -13612,7 +13698,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "70528b57f3d18005252119b95a332327cea3adfb73a6a7201fe52cf834bc988dc20cd887df45a1af3f2e1cbdfe30e2cf020a9b30102a59d00702984e00cfb3fd"
+          "content": "7787421ef7f02022a020c86333fcfb8de0dc9346fc8bf5b1fa05d728d3de27f9168b0b2c77c6f47ae1d5495d405cf25f9d3fd671321ac6cb9e5817a67b1529cf"
         }
       ],
       "licenses": [
@@ -13700,14 +13786,14 @@
       ]
     },
     {
-      "bom-ref": "vitest@4.1.11",
+      "bom-ref": "vitest@4.1.12",
       "type": "library",
       "name": "vitest",
-      "version": "4.1.11",
+      "version": "4.1.12",
       "scope": "required",
       "author": "Anthony Fu <anthonyfu117@hotmail.com>",
       "description": "Next generation testing framework powered by Vite",
-      "purl": "pkg:npm/vitest@4.1.11",
+      "purl": "pkg:npm/vitest@4.1.12",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -13717,7 +13803,7 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/vitest/-/vitest-4.1.11.tgz"
+          "url": "https://registry.npmjs.org/vitest/-/vitest-4.1.12.tgz"
         },
         {
           "type": "vcs",
@@ -13735,7 +13821,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "7e1002acd5d489d21b19206be4595bb8190eed5582d59c8b9740cee025360eb42800fc57f3862cc6cf877864298a2e656565754388016534eee3d985f80e8477"
+          "content": "e5e59dcf6c9bdda8f1585dc2f02e138e45e5ec51a6de7d84fd595acc02eb407ccaee760c486167099b68d1b6cf365efb03090e6552e4d189c101e8d4bb436258"
         }
       ],
       "licenses": [
@@ -13993,19 +14079,19 @@
       ]
     },
     {
-      "bom-ref": "zod@4.5.4",
+      "bom-ref": "zod@4.6.7",
       "type": "library",
       "name": "zod",
-      "version": "4.5.4",
+      "version": "4.6.7",
       "scope": "required",
       "author": "Colin McDonnell <zod@colinhacks.com>",
       "description": "TypeScript-first schema declaration and validation library with static type inference",
-      "purl": "pkg:npm/zod@4.5.4",
+      "purl": "pkg:npm/zod@4.6.7",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/zod/-/zod-4.5.4.tgz"
+          "url": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz"
         },
         {
           "type": "vcs",
@@ -14023,7 +14109,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "b02f79b53e621c71fd82da63e80f35921f8d11a44050537eaa550f0d46d17ce32f35fe50081aac6f75a0be7a55b4ae58fb851f03a2aab9fa2db93bcc1a24e5b0"
+          "content": "83c5b60f6914e9af2e9ed734e777d7d6e5412b333bcaa0315bfdf3c24f37fba472176f9228eb95f9cd30043854c335753da19aa66647fab99c5333dffb7086c2"
         }
       ],
       "licenses": [
@@ -14048,16 +14134,16 @@
         "@tailwindcss/postcss@4.3.3",
         "cheerio@1.2.0",
         "dotenv@17.4.2",
-        "fastify@5.12.3",
+        "fastify@5.12.9",
         "leaflet@1.9.4",
         "lucide-react@0.577.0",
-        "next@16.3.4",
-        "nodemailer@10.0.1",
+        "next@16.5.1",
+        "nodemailer@10.6.6",
         "react@19.2.8",
         "react-dom@19.2.8",
         "robots-parser@3.0.1",
         "tailwindcss@4.3.3",
-        "zod@4.5.4",
+        "zod@4.6.7",
         "@playwright/test@1.63.0",
         "@types/leaflet@1.9.22",
         "@types/node@22.20.1",
@@ -14071,7 +14157,7 @@
         "prisma@7.10.0",
         "tsx@4.23.13",
         "typescript@5.9.3",
-        "vitest@4.1.11"
+        "vitest@4.1.12"
       ]
     },
     {
@@ -14103,7 +14189,7 @@
       "dependsOn": [
         "ajv@8.20.0",
         "ajv-formats@3.0.1",
-        "fast-uri@4.1.4"
+        "fast-uri@4.2.4"
       ]
     },
     {
@@ -14157,13 +14243,13 @@
       "dependsOn": []
     },
     {
-      "ref": "@img/sharp-darwin-arm64@0.35.4",
+      "ref": "@img/sharp-darwin-arm64@0.35.6",
       "dependsOn": [
-        "@img/sharp-libvips-darwin-arm64@1.3.3"
+        "@img/sharp-libvips-darwin-arm64@1.3.5"
       ]
     },
     {
-      "ref": "@img/sharp-libvips-darwin-arm64@1.3.3",
+      "ref": "@img/sharp-libvips-darwin-arm64@1.3.5",
       "dependsOn": []
     },
     {
@@ -14200,15 +14286,25 @@
       "dependsOn": []
     },
     {
-      "ref": "@next/env@16.3.4",
+      "ref": "@next/env@16.5.1",
       "dependsOn": []
     },
     {
-      "ref": "@next/swc-darwin-arm64@16.3.4",
+      "ref": "@next/safe-image-optimization@0.0.5",
+      "dependsOn": [
+        "@next/safe-image-optimization-darwin-arm64@0.0.5"
+      ]
+    },
+    {
+      "ref": "@next/safe-image-optimization-darwin-arm64@0.0.5",
       "dependsOn": []
     },
     {
-      "ref": "@oxc-project/types@0.148.0",
+      "ref": "@next/swc-darwin-arm64@16.5.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "@oxc-project/types@0.161.0",
       "dependsOn": []
     },
     {
@@ -14245,7 +14341,7 @@
       "dependsOn": [
         "c12@3.3.4",
         "deepmerge-ts@8.0.2",
-        "effect@3.20.0",
+        "effect@3.22.6",
         "empathic@2.0.0"
       ]
     },
@@ -14599,11 +14695,11 @@
       ]
     },
     {
-      "ref": "@rolldown/binding-darwin-arm64@1.2.7",
+      "ref": "@rolldown/binding-darwin-arm64@1.4.0",
       "dependsOn": []
     },
     {
-      "ref": "@rolldown/pluginutils@1.0.1",
+      "ref": "@rolldown/pluginutils@1.1.2",
       "dependsOn": []
     },
     {
@@ -14611,10 +14707,8 @@
       "dependsOn": []
     },
     {
-      "ref": "@swc/helpers@0.5.23",
-      "dependsOn": [
-        "tslib@2.8.1"
-      ]
+      "ref": "@swc/helpers@0.5.24",
+      "dependsOn": []
     },
     {
       "ref": "@tailwindcss/node@4.3.3",
@@ -14624,7 +14718,7 @@
         "jiti@2.7.0",
         "lightningcss@1.32.0",
         "magic-string@0.30.21",
-        "source-map-js@1.2.1",
+        "source-map-js@1.3.0",
         "tailwindcss@4.3.3"
       ]
     },
@@ -14642,7 +14736,7 @@
       "ref": "@tailwindcss/postcss@4.3.3",
       "dependsOn": [
         "@alloc/quick-lru@5.3.0",
-        "postcss@8.5.28",
+        "postcss@8.5.35",
         "@tailwindcss/node@4.3.3",
         "@tailwindcss/oxide@4.3.3",
         "tailwindcss@4.3.3"
@@ -14712,7 +14806,7 @@
       "dependsOn": []
     },
     {
-      "ref": "@types/estree@1.0.9",
+      "ref": "@types/estree@1.0.11",
       "dependsOn": []
     },
     {
@@ -14855,57 +14949,57 @@
       ]
     },
     {
-      "ref": "@vitest/expect@4.1.11",
+      "ref": "@vitest/expect@4.1.12",
       "dependsOn": [
         "@standard-schema/spec@1.1.0",
         "@types/chai@5.2.3",
-        "chai@6.2.2",
-        "tinyrainbow@3.1.1",
-        "@vitest/spy@4.1.11",
-        "@vitest/utils@4.1.11"
+        "chai@6.3.0",
+        "tinyrainbow@3.2.1",
+        "@vitest/spy@4.1.12",
+        "@vitest/utils@4.1.12"
       ]
     },
     {
-      "ref": "@vitest/mocker@4.1.11",
+      "ref": "@vitest/mocker@4.1.12",
       "dependsOn": [
-        "vite@8.2.2",
+        "vite@8.4.2",
         "estree-walker@3.0.3",
         "magic-string@0.30.21",
-        "@vitest/spy@4.1.11"
+        "@vitest/spy@4.1.12"
       ]
     },
     {
-      "ref": "@vitest/pretty-format@4.1.11",
+      "ref": "@vitest/pretty-format@4.1.12",
       "dependsOn": [
-        "tinyrainbow@3.1.1"
+        "tinyrainbow@3.2.1"
       ]
     },
     {
-      "ref": "@vitest/runner@4.1.11",
+      "ref": "@vitest/runner@4.1.12",
       "dependsOn": [
         "pathe@2.0.3",
-        "@vitest/utils@4.1.11"
+        "@vitest/utils@4.1.12"
       ]
     },
     {
-      "ref": "@vitest/snapshot@4.1.11",
+      "ref": "@vitest/snapshot@4.1.12",
       "dependsOn": [
         "magic-string@0.30.21",
         "pathe@2.0.3",
-        "@vitest/pretty-format@4.1.11",
-        "@vitest/utils@4.1.11"
+        "@vitest/pretty-format@4.1.12",
+        "@vitest/utils@4.1.12"
       ]
     },
     {
-      "ref": "@vitest/spy@4.1.11",
+      "ref": "@vitest/spy@4.1.12",
       "dependsOn": []
     },
     {
-      "ref": "@vitest/utils@4.1.11",
+      "ref": "@vitest/utils@4.1.12",
       "dependsOn": [
         "convert-source-map@2.0.0",
-        "tinyrainbow@3.1.1",
-        "@vitest/pretty-format@4.1.11"
+        "tinyrainbow@3.2.1",
+        "@vitest/pretty-format@4.1.12"
       ]
     },
     {
@@ -14916,7 +15010,7 @@
       "ref": "ajv@8.20.0",
       "dependsOn": [
         "fast-deep-equal@3.1.3",
-        "fast-uri@3.1.7",
+        "fast-uri@3.1.9",
         "json-schema-traverse@1.0.0",
         "require-from-string@2.0.2"
       ]
@@ -14938,7 +15032,7 @@
       ]
     },
     {
-      "ref": "fast-uri@3.1.7",
+      "ref": "fast-uri@3.1.9",
       "dependsOn": []
     },
     {
@@ -15032,7 +15126,7 @@
       "dependsOn": []
     },
     {
-      "ref": "chai@6.2.2",
+      "ref": "chai@6.3.0",
       "dependsOn": []
     },
     {
@@ -15047,7 +15141,7 @@
         "parse5@7.3.0",
         "parse5-htmlparser2-tree-adapter@7.1.0",
         "parse5-parser-stream@7.1.2",
-        "undici@7.29.1",
+        "undici@7.30.5",
         "whatwg-mimetype@4.0.0"
       ]
     },
@@ -15056,7 +15150,7 @@
       "dependsOn": [
         "boolbase@1.0.0",
         "css-select@5.2.2",
-        "css-what@6.2.2",
+        "css-what@8.1.0",
         "domelementtype@2.3.0",
         "domhandler@5.0.3",
         "domutils@3.2.2"
@@ -15097,7 +15191,7 @@
       "dependsOn": []
     },
     {
-      "ref": "cross-spawn@7.0.6",
+      "ref": "cross-spawn@7.1.2",
       "dependsOn": [
         "path-key@3.1.1",
         "shebang-command@2.0.0",
@@ -15108,14 +15202,14 @@
       "ref": "css-select@5.2.2",
       "dependsOn": [
         "boolbase@1.0.0",
-        "css-what@6.2.2",
+        "css-what@8.1.0",
         "domhandler@5.0.3",
         "domutils@3.2.2",
         "nth-check@2.1.1"
       ]
     },
     {
-      "ref": "css-what@6.2.2",
+      "ref": "css-what@8.1.0",
       "dependsOn": []
     },
     {
@@ -15261,7 +15355,7 @@
       "dependsOn": []
     },
     {
-      "ref": "effect@3.20.0",
+      "ref": "effect@3.22.6",
       "dependsOn": [
         "@standard-schema/spec@1.1.0",
         "fast-check@3.23.2"
@@ -15316,7 +15410,7 @@
     {
       "ref": "estree-walker@3.0.3",
       "dependsOn": [
-        "@types/estree@1.0.9"
+        "@types/estree@1.0.11"
       ]
     },
     {
@@ -15355,7 +15449,7 @@
         "@fastify/merge-json-schemas@0.2.1",
         "ajv@8.20.0",
         "ajv-formats@3.0.1",
-        "fast-uri@4.1.4",
+        "fast-uri@4.2.4",
         "json-schema-ref-resolver@3.0.0",
         "rfdc@1.4.1"
       ]
@@ -15367,11 +15461,11 @@
       ]
     },
     {
-      "ref": "fast-uri@4.1.4",
+      "ref": "fast-uri@4.2.4",
       "dependsOn": []
     },
     {
-      "ref": "fastify@5.12.3",
+      "ref": "fastify@5.12.9",
       "dependsOn": [
         "@fastify/ajv-compiler@4.0.6",
         "@fastify/error@4.2.0",
@@ -15380,13 +15474,13 @@
         "abstract-logging@2.0.1",
         "avvio@9.3.0",
         "fast-json-stringify@7.0.1",
-        "find-my-way@9.9.0",
+        "find-my-way@9.10.2",
         "light-my-request@6.6.0",
         "pino@10.3.1",
         "process-warning@5.1.0",
         "rfdc@1.4.1",
         "secure-json-parse@4.1.0",
-        "semver@7.8.5",
+        "semver@7.8.6",
         "toad-cache@3.7.4"
       ]
     },
@@ -15411,7 +15505,7 @@
       "dependsOn": []
     },
     {
-      "ref": "find-my-way@9.9.0",
+      "ref": "find-my-way@9.10.2",
       "dependsOn": [
         "fast-deep-equal@3.1.3",
         "fast-querystring@1.1.2",
@@ -15421,7 +15515,7 @@
     {
       "ref": "foreground-child@3.3.1",
       "dependsOn": [
-        "cross-spawn@7.0.6",
+        "cross-spawn@7.1.2",
         "signal-exit@4.1.0"
       ]
     },
@@ -15621,7 +15715,7 @@
       ]
     },
     {
-      "ref": "nanoid@3.3.18",
+      "ref": "nanoid@3.3.20",
       "dependsOn": []
     },
     {
@@ -15638,37 +15732,38 @@
       ]
     },
     {
-      "ref": "next@16.3.4",
+      "ref": "next@16.5.1",
       "dependsOn": [
         "react@19.2.8",
         "react-dom@19.2.8",
         "@playwright/test@1.63.0",
-        "@next/env@16.3.4",
-        "@swc/helpers@0.5.23",
+        "@next/env@16.5.1",
+        "@next/safe-image-optimization@0.0.5",
+        "@swc/helpers@0.5.24",
         "baseline-browser-mapping@2.11.21",
         "caniuse-lite@1.0.30001810",
         "postcss@8.5.23",
         "styled-jsx@5.1.6",
-        "sharp@0.35.4",
-        "@next/swc-darwin-arm64@16.3.4"
+        "sharp@0.35.6",
+        "@next/swc-darwin-arm64@16.5.1"
       ]
     },
     {
       "ref": "postcss@8.5.23",
       "dependsOn": [
-        "nanoid@3.3.18",
+        "nanoid@3.3.20",
         "picocolors@1.1.1",
-        "source-map-js@1.2.1"
+        "source-map-js@1.3.0"
       ]
     },
     {
       "ref": "node-abi@3.96.0",
       "dependsOn": [
-        "semver@7.8.5"
+        "semver@7.8.6"
       ]
     },
     {
-      "ref": "nodemailer@10.0.1",
+      "ref": "nodemailer@10.6.6",
       "dependsOn": []
     },
     {
@@ -15787,11 +15882,11 @@
       "dependsOn": []
     },
     {
-      "ref": "postcss@8.5.28",
+      "ref": "postcss@8.5.35",
       "dependsOn": [
-        "nanoid@3.3.18",
+        "nanoid@3.3.20",
         "picocolors@1.1.1",
-        "source-map-js@1.2.1"
+        "source-map-js@1.3.0"
       ]
     },
     {
@@ -15988,11 +16083,11 @@
       "dependsOn": []
     },
     {
-      "ref": "rolldown@1.2.7",
+      "ref": "rolldown@1.4.0",
       "dependsOn": [
-        "@oxc-project/types@0.148.0",
-        "@rolldown/pluginutils@1.0.1",
-        "@rolldown/binding-darwin-arm64@1.2.7"
+        "@oxc-project/types@0.161.0",
+        "@rolldown/pluginutils@1.1.2",
+        "@rolldown/binding-darwin-arm64@1.4.0"
       ]
     },
     {
@@ -16028,7 +16123,7 @@
       "dependsOn": []
     },
     {
-      "ref": "semver@7.8.5",
+      "ref": "semver@7.8.6",
       "dependsOn": []
     },
     {
@@ -16036,13 +16131,13 @@
       "dependsOn": []
     },
     {
-      "ref": "sharp@0.35.4",
+      "ref": "sharp@0.35.6",
       "dependsOn": [
         "@img/colour@1.1.0",
         "detect-libc@2.1.2",
-        "semver@7.8.5",
-        "@img/sharp-darwin-arm64@0.35.4",
-        "@img/sharp-libvips-darwin-arm64@1.3.3"
+        "semver@7.8.6",
+        "@img/sharp-darwin-arm64@0.35.6",
+        "@img/sharp-libvips-darwin-arm64@1.3.5"
       ]
     },
     {
@@ -16088,7 +16183,7 @@
       ]
     },
     {
-      "ref": "source-map-js@1.2.1",
+      "ref": "source-map-js@1.3.0",
       "dependsOn": []
     },
     {
@@ -16177,7 +16272,7 @@
       ]
     },
     {
-      "ref": "tinyrainbow@3.1.1",
+      "ref": "tinyrainbow@3.2.1",
       "dependsOn": []
     },
     {
@@ -16206,7 +16301,7 @@
       "dependsOn": []
     },
     {
-      "ref": "undici@7.29.1",
+      "ref": "undici@7.30.5",
       "dependsOn": []
     },
     {
@@ -16247,7 +16342,7 @@
       ]
     },
     {
-      "ref": "vite@8.2.2",
+      "ref": "vite@8.4.2",
       "dependsOn": [
         "@types/node@22.20.1",
         "esbuild@0.28.2",
@@ -16255,8 +16350,8 @@
         "tsx@4.23.13",
         "lightningcss@1.33.0",
         "picomatch@4.0.7",
-        "postcss@8.5.28",
-        "rolldown@1.2.7",
+        "postcss@8.5.35",
+        "rolldown@1.4.0",
         "tinyglobby@0.2.17",
         "fsevents@2.3.3"
       ]
@@ -16273,7 +16368,7 @@
       "dependsOn": []
     },
     {
-      "ref": "vitest@4.1.11",
+      "ref": "vitest@4.1.12",
       "dependsOn": [
         "@types/node@22.20.1",
         "es-module-lexer@2.3.2",
@@ -16286,16 +16381,16 @@
         "tinybench@2.9.0",
         "tinyexec@1.3.1",
         "tinyglobby@0.2.17",
-        "tinyrainbow@3.1.1",
-        "vite@8.2.2",
+        "tinyrainbow@3.2.1",
+        "vite@8.4.2",
         "why-is-node-running@2.3.0",
-        "@vitest/expect@4.1.11",
-        "@vitest/mocker@4.1.11",
-        "@vitest/pretty-format@4.1.11",
-        "@vitest/runner@4.1.11",
-        "@vitest/spy@4.1.11",
-        "@vitest/utils@4.1.11",
-        "@vitest/snapshot@4.1.11"
+        "@vitest/expect@4.1.12",
+        "@vitest/pretty-format@4.1.12",
+        "@vitest/mocker@4.1.12",
+        "@vitest/snapshot@4.1.12",
+        "@vitest/utils@4.1.12",
+        "@vitest/runner@4.1.12",
+        "@vitest/spy@4.1.12"
       ]
     },
     {
@@ -16337,7 +16432,7 @@
       ]
     },
     {
-      "ref": "zod@4.5.4",
+      "ref": "zod@4.6.7",
       "dependsOn": []
     }
   ]

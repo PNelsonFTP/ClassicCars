@@ -224,6 +224,8 @@ export const searchSchema = z.object({
       "identity-review",
       "specialty-review",
       "auctions",
+      "auction-review",
+      "shortlist",
     ])
     .default("everyday"),
   models: z.array(modelSchema).default(["Mustang", "Camaro", "Corvette"]),
@@ -233,10 +235,13 @@ export const searchSchema = z.object({
   variants: z.array(z.string()).default(["SVT/Cobra"]),
   specialtyMaxYear: z.number().int().min(1960).max(2100).default(2027),
   routeMaxAgeDays: z.number().min(1).default(30),
+  routeGap: z.enum(["all", "offsite", "city", "route"]).default("all"),
   maxMinutes: z.number().nonnegative().default(240),
   originKey: z.string().min(1).max(250).default(DEFAULT_ORIGIN),
   originLabel: z.string().max(200).default("Wheaton, IL"),
-  travelMode: z.enum(["approximate", "strict"]).default("approximate"),
+  travelMode: z
+    .enum(["approximate", "estimated", "strict"])
+    .default("approximate"),
   includeBorderline: z.boolean().default(true),
   allowAdvertisedLocation: z.boolean().default(true),
   planningBuffer: z.enum(["typical", "conservative"]).default("typical"),
@@ -247,18 +252,30 @@ export const searchSchema = z.object({
   minPrice: z.number().nonnegative().nullable().default(null),
   maxPrice: z.number().nonnegative().nullable().default(null),
   unknownPrice: z.boolean().default(true),
+  // Absent on older saved searches. Inherit their single missing-price switch.
+  priceOnRequest: z.boolean().optional(),
+  v8Only: z.boolean().default(false),
   states: z.array(z.string()).default([]),
   sources: z.array(z.string()).default([]),
   availability: z.array(z.string()).default(["active", "unknown", "pending"]),
   saleTypes: z.array(z.string()).default(["fixed", "negotiable", "unknown"]),
   rules: z.array(ruleSchema).default([]),
   sort: z
-    .enum(["nearest", "price-asc", "price-desc", "newest", "year", "deadline"])
+    .enum([
+      "nearest",
+      "price-asc",
+      "price-desc",
+      "newest",
+      "year",
+      "deadline",
+      "relevance",
+    ])
     .default("nearest"),
   grouped: z.boolean().default(true),
   favoritesOnly: z.boolean().default(false),
   alertPolicy: z.enum(["vehicle", "ad"]).default("vehicle"),
   crosspostAlerts: z.boolean().default(false),
+  routeOnlyAlerts: z.boolean().default(false),
   maxAgeDays: z.number().nonnegative().nullable().default(null),
 });
 export type Search = z.infer<typeof searchSchema>;

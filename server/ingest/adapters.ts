@@ -6,6 +6,13 @@ import { normalizeObserved } from "./normalize";
 import * as cheerio from "cheerio";
 import { listingSchema, type Listing } from "../../shared/schema";
 import { identify, generation } from "../../shared/search";
+import {
+  classicFeatures,
+  mergeSpecs,
+  observation,
+  vehicleClaims,
+  verifiedDealer,
+} from "./vehicle-claims";
 export type SourceConfig = {
   id: string;
   name: string;
@@ -59,6 +66,7 @@ const places: Record<string, [string, string]> = {
   nsclassics: ["Mundelein", "IL"],
   "500classic": ["Knightstown", "IN"],
   jws: ["Greendale", "WI"],
+  nextgen: ["Addison", "IL"],
 };
 function baseListing(
   source: SourceConfig,
@@ -156,9 +164,26 @@ export function parseInventory(
   $("br").replaceWith(" ");
   const rows: Listing[] = [];
   let discovered = 0;
-  const add = (l: Listing) => {
+  const add = (l: Listing, narrative = "") => {
     discovered++;
-    if (targetCandidate(l)) rows.push(l);
+    if (targetCandidate(l)) {
+      l.fieldEvidence.catalog = observation(
+        true,
+        l.url,
+        ctx.observedAt,
+        "catalog",
+        "parsed",
+      );
+      for (const spec of Object.values(l.specs)) {
+        spec.observedAt ??= ctx.observedAt;
+        spec.sourceUrl ??= l.url;
+      }
+      l.specs = mergeSpecs(
+        l.specs,
+        vehicleClaims(l, narrative, ctx.observedAt, "catalog"),
+      );
+      rows.push(l);
+    }
   };
   const photo = (
     c: cheerio.Cheerio<import("domhandler").AnyNode>,
@@ -173,7 +198,8 @@ export function parseInventory(
         a = c.find('a[href*="/listings/view/"]').first(),
         url = absolute(a.attr("href"), ctx.url),
         id = url?.match(/\/view\/(\d+)\//)?.[1];
-      if (!id || !url) return;
+      if (!id || !url || new URL(url).origin !== new URL(ctx.url).origin)
+        return;
       let structured: Record<string, unknown> = {};
       try {
         structured = JSON.parse(
@@ -185,37 +211,47 @@ export function parseInventory(
         p = clean(c.find(".mrg-b-sri-price").text()),
         img = photo(c);
       const location = (a.attr("aria-label") || "").split(" for sale in ")[1];
-      add(
-        baseListing(
-          source,
-          ctx,
-          `CC-${id}`,
-          title,
-          url,
-          parseAsk(p),
-          img ? [img] : [],
-          {
-            priceOnRequest:
-              /call|request/i.test(p) || /\$\s*0(?:\.0+)?(?:\s|$)/.test(p),
-            saleType: /auction/i.test(p)
-              ? "auction"
-              : /obo/i.test(p)
-                ? "negotiable"
-                : parseAsk(p) != null
-                  ? "fixed"
-                  : "unknown",
-            availability: "unknown",
-            seller: {
-              name: "Seller detail pending",
-              type: "unknown",
-              location: location ? parseLocation(location) : null,
-            },
-            flags: [
-              "Catalog observation; availability and actual vehicle location need detail review",
-            ],
+      const listing = baseListing(
+        source,
+        ctx,
+        `CC-${id}`,
+        title,
+        url,
+        parseAsk(p),
+        img ? [img] : [],
+        {
+          priceOnRequest:
+            /call|request/i.test(p) || /\$\s*0(?:\.0+)?(?:\s|$)/.test(p),
+          saleType: /auction/i.test(p)
+            ? "auction"
+            : /obo/i.test(p)
+              ? "negotiable"
+              : parseAsk(p) != null
+                ? "fixed"
+                : "unknown",
+          availability: "unknown",
+          seller: {
+            name: "Seller detail pending",
+            type: "unknown",
+            location: location ? parseLocation(location) : null,
           },
-        ),
+          flags: [
+            "Catalog observation; availability and actual vehicle location need detail review",
+          ],
+        },
       );
+      const narrative =
+        structured.sku === listing.sourceListingId
+          ? [
+              typeof structured.description === "string"
+                ? structured.description
+                : "",
+              clean(c.find(".h-sri-desc-text").first().text()),
+            ]
+              .filter(Boolean)
+              .join(". ")
+          : "";
+      add(listing, narrative);
     });
   else if (source.id === "volo")
     $(".volo-sales-list-grid-item").each((_, el) => {
@@ -410,7 +446,76 @@ export function parseInventory(
         ),
       );
     });
-  else if (source.id === "jws") {
+  else if (source.id === "nextgen") {
+    // Each dealer image is followed by a sibling caption. External image
+    // anchors are neither listing evidence nor permission to fetch details.
+    const current = $(".entry-content > h2#current-inventory");
+    if (
+      current.length !== 1 ||
+      !/^current inventory$/i.test(clean(current.text()))
+    )
+      throw Error("NextGen current inventory section missing or ambiguous.");
+    const seen = new Set<string>();
+    current
+      .nextUntil("h1,h2,h3")
+      .filter("p")
+      .each((_, el) => {
+        const caption = $(el),
+          title = clean(caption.text());
+        if (
+          !/^(?:19|20)\d{2}\s/.test(title) ||
+          /\b(?:coming soon|in prep|arriving|incoming)\b/i.test(title)
+        )
+          return;
+        const image = caption.prev(".wp-block-image").find("img");
+        const id = image.attr("class")?.match(/\bwp-image-(\d+)\b/)?.[1];
+        if (!id || image.length !== 1) return;
+        if (seen.has(id)) throw Error("Ambiguous NextGen inventory image ID.");
+        seen.add(id);
+        const availability = /\bsold\b/i.test(title)
+          ? "sold"
+          : /\b(?:pending|on hold)\b/i.test(title)
+            ? "pending"
+            : "unknown";
+        const identity = identify(title);
+        // Keep only safe identity fields in display text. Extract supported
+        // vehicle claims privately, without publishing the full caption.
+        const label = identity.model
+          ? [
+              identity.year,
+              identity.model === "Mustang" ? "Ford" : "Chevrolet",
+              identity.model,
+            ].join(" ")
+          : "Other vehicle";
+        const ad = baseListing(
+          source,
+          ctx,
+          "media-" + id,
+          label,
+          ctx.url + "#current-inventory",
+          null,
+          [],
+          {
+            availability,
+            saleType: "unknown",
+            originalSellerText: title,
+            statusEvidence: "Dealer current inventory caption",
+            flags: [
+              "Dealer catalog only. Confirm status, price and location with the seller.",
+            ],
+          },
+        );
+        if (availability !== "unknown")
+          ad.fieldEvidence.availability = observation(
+            availability,
+            ad.url,
+            ctx.observedAt,
+            "catalog",
+            "seller-claimed",
+          );
+        add(ad, title);
+      });
+  } else if (source.id === "jws") {
     // The headings, not a whole-page "sold" search, establish card state.
     // Only the site's observed legacy HTTP links are upgraded to HTTPS.
     const sections = $("section").filter((_, el) =>
@@ -758,6 +863,7 @@ export function parseDetail(
   $("br").replaceWith(" ");
   const values: Record<string, string> = {};
   let description = "";
+  let dealer: string | undefined;
   if (l.sourceId === "classiccars") {
     $(".vehicle-details li").each((_, el) => {
       const spans = $(el).children("span");
@@ -770,6 +876,12 @@ export function parseDetail(
       throw new Error(
         "ClassicCars detail identity does not match the requested ad.",
       );
+    const link = $('a[href^="/listings/dealer/"]');
+    if (link.length === 1 && clean(link.text()) === "View Our Listings") {
+      const name = link.parent().parent().children("div.b.mrg-b-md");
+      if (name.length === 1)
+        dealer = verifiedDealer(clean(name.text()), link.attr("href")!, l.url);
+    }
     description = clean(
       $(
         '.p-description,#description,.vehicle-description,[itemprop="description"]',
@@ -897,6 +1009,7 @@ export function parseDetail(
     );
   const rawLocation = l.sourceId === "grauto" ? undefined : values.Location;
   let location = l.vehicleLocation;
+  let reportedLocation = Boolean(rawLocation) || l.sourceId === "midwest";
   if (offsite) location = null;
   else if (rawLocation)
     location = parseLocation(
@@ -916,7 +1029,10 @@ export function parseDetail(
       "Traverse City": "Traverse City, MI",
       Indianapolis: "Plainfield, IN",
     };
-    if (branch && places[branch]) location = parseLocation(places[branch]);
+    if (branch && places[branch]) {
+      location = parseLocation(places[branch]);
+      reportedLocation = true;
+    }
   }
   const isAuction =
     l.sourceId === "classiccars" &&
@@ -936,6 +1052,7 @@ export function parseDetail(
           : l.askingPrice;
   let photos = l.photos,
     availability = l.sourceAvailability || l.availability;
+  let statusObserved = admSold;
   if (admSold) availability = "sold";
   if (l.sourceId === "jsmotors") {
     let matchedProduct = false;
@@ -949,6 +1066,7 @@ export function parseDetail(
           matchedProduct = true;
           const offer = Array.isArray(j.offers) ? j.offers[0] : j.offers;
           if (offer) {
+            statusObserved = true;
             values.Price = `$${offer.price}`;
             availability = /InStock/.test(offer.availability)
               ? "active"
@@ -967,8 +1085,10 @@ export function parseDetail(
   if (l.sourceId === "classiccars") {
     const og = absolute($('meta[property="og:image"]').attr("content"), l.url);
     if (og) photos = [og, ...photos.filter((p) => p !== og)];
-    if (/^For Sale:/i.test($("h1").text()))
-      availability = /auction/i.test(values.Price || "") ? "unknown" : "active";
+    if (/^For Sale:/i.test($("h1").text())) {
+      statusObserved = true;
+      availability = isAuction ? "unknown" : "active";
+    }
   }
   if (l.sourceId === "nsclassics") {
     const detailPhotos = $(`img[src*="/imagetag/${l.sourceListingId}/"]`)
@@ -982,15 +1102,52 @@ export function parseDetail(
     v.sourceUrl = l.url;
     v.observedAt = ctx.observedAt;
   }
-  // Retained fields were not reobserved merely because this detail page was fetched.
-  const specs = { ...l.specs, ...observedSpecs };
+  if (l.sourceId === "classiccars")
+    Object.assign(
+      observedSpecs,
+      classicFeatures(values, l.url, ctx.observedAt),
+    );
+  // Only fields observed on this page receive a new evidence timestamp.
+  const direct = mergeSpecs(l.specs, observedSpecs);
+  const claims = vehicleClaims(
+    { ...l, specs: direct },
+    description,
+    ctx.observedAt,
+    "detail",
+  );
+  const specs = mergeSpecs(direct, claims);
+  const askingPrice =
+    l.sourceId === "jsmotors" && values.Price ? parseAsk(values.Price) : ask;
+  const fieldEvidence = { ...l.fieldEvidence };
+  if (statusObserved)
+    fieldEvidence.availability = observation(
+      availability,
+      l.url,
+      ctx.observedAt,
+      "detail",
+    );
+  if (values.Price || admPrice)
+    fieldEvidence.askingPrice = observation(
+      askingPrice,
+      l.url,
+      ctx.observedAt,
+      "detail",
+    );
+  if (dealer)
+    fieldEvidence.dealer = observation(dealer, l.url, ctx.observedAt, "detail");
+  const stock = values["Stock Number"] || values["Stock#"] || values.Stock;
+  if (stock)
+    fieldEvidence.stockNumber = observation(
+      stock,
+      l.url,
+      ctx.observedAt,
+      "detail",
+    );
   return listingSchema.parse({
     ...l,
+    seller: dealer ? { ...l.seller, name: dealer, type: "dealer" } : l.seller,
     saleType: isAuction ? "auction" : l.saleType,
-    askingPrice:
-      l.sourceId === "jsmotors" && values.Price
-        ? parseAsk(values.Price) || null
-        : ask,
+    askingPrice,
     priceOnRequest:
       values.Price || admPrice
         ? /call|contact|inquire|poa/i.test(String(values.Price || admPrice)) &&
@@ -1002,22 +1159,12 @@ export function parseDetail(
     statusEvidence: admSold
       ? "Seller marks this ad SOLD in its detail price field."
       : l.statusEvidence,
-    fieldEvidence: admSold
-      ? {
-          ...l.fieldEvidence,
-          availability: {
-            value: "sold",
-            basis: "seller-claimed",
-            sourceUrl: l.url,
-            observedAt: ctx.observedAt,
-          },
-        }
-      : l.fieldEvidence,
+    fieldEvidence,
     photos: photos.slice(0, 100),
     vehicleLocation: location,
     locationDisclosure: offsite
       ? { status: "offsite", observedAt: ctx.observedAt, sourceUrl: l.url }
-      : location
+      : location && reportedLocation
         ? {
             status: "reported-vehicle",
             observedAt: ctx.observedAt,
@@ -1031,11 +1178,7 @@ export function parseDetail(
         ? "Actual location is seller-claimed; driving route is not yet established."
         : "Actual vehicle location needs review; dealer location is not proof.",
     identifier: values.VIN || values.Vin || l.identifier,
-    stockNumber:
-      values["Stock Number"] ||
-      values["Stock#"] ||
-      values.Stock ||
-      l.stockNumber,
+    stockNumber: stock || l.stockNumber,
     specs,
     flags: l.flags
       .filter(

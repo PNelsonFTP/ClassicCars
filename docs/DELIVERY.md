@@ -1,5 +1,9 @@
 # MuscleScout 1.1.0 delivery
 
+## December 12 repository update
+
+The [search revision](SEARCH_AND_INVENTORY_2026-12-12.md) passed local production validation at both root and project paths. A normal push triggers CI. Pages deployment remains manual. The latest verified public deployment is recorded below.
+
 ## December 11 inventory refresh
 
 Collection recorded four network failures (three timeouts and one ADM connection reset). GR Auto and North Shore recovered under normal cooldown/cache/budget rules. ADM stopped after its bounded recovery failed again, leaving 23 eligible ads with older details. No sale/removal is inferred from these gaps. The targeted GR failed-run counters were corrected from retained evidence: 12 requests, 11 successes and one failure; original error/stats and correction receipt remain private. Four cached successful checks are counted separately from 322 distinct fresh detail ads.

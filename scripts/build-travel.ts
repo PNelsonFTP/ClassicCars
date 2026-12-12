@@ -9,7 +9,12 @@ import {
   type RoadEstimate,
   type TravelAtlas,
 } from "../shared/travel-contract";
-import { createPlaceIndex, resolvePlace, isOffsite } from "../shared/travel";
+import {
+  createPlaceIndex,
+  resolvePlace,
+  isOffsite,
+  routeFailureKey,
+} from "../shared/travel";
 const arg = (key: string) =>
   process.argv.find((a) => a.startsWith(`--${key}=`))?.slice(key.length + 3);
 const places = [];
@@ -66,27 +71,61 @@ const matchesDestination = (e: RoadEstimate) => {
     !!p && p.lon === e.destinationPoint[0] && p.lat === e.destinationPoint[1]
   );
 };
-const originKey = placeKey(origin),
-  estimates: RoadEstimate[] = (old?.estimates || []).filter(
-    (e) =>
-      e.graphVersion === graph.version &&
-      matchesDestination(e) &&
-      e.originKey !== originKey,
-  );
-const unresolved: Record<string, string> = {};
-if (offline) {
-  estimates.push(
-    ...old!.estimates.filter(
-      (e) =>
-        e.originKey === originKey &&
-        matchesDestination(e) &&
-        e.originPoint[0] === origin.lon &&
-        e.originPoint[1] === origin.lat,
-    ),
-  );
-  for (const [id, reason] of Object.entries(old!.unresolved))
-    if (destinations.has(id)) unresolved[id] = reason;
-} else {
+const originKey = placeKey(origin);
+const observed = Date.now();
+const sameGraph =
+  old?.graph.version === graph.version &&
+  old.graph.observedAt === graph.observedAt &&
+  old.graph.profile === graph.profile;
+const estimates: RoadEstimate[] = [],
+  unresolved: Record<string, string> = {};
+const reusable = new Set<string>();
+const fresh = (stamp: string) =>
+  Date.parse(stamp) <= observed && observed - Date.parse(stamp) <= 180 * 864e5;
+if (old && sameGraph) {
+  for (const e of old.estimates) {
+    if (!matchesDestination(e)) continue;
+    if (e.originKey === originKey) {
+      if (e.originPoint[0] !== origin.lon || e.originPoint[1] !== origin.lat)
+        continue;
+      if (
+        !offline &&
+        (process.argv.includes("--force") ||
+          !fresh(e.computedAt) ||
+          !fresh(e.graphObservedAt) ||
+          Math.max(e.originSnapMeters, e.destinationSnapMeters) > 2500)
+      )
+        continue;
+      reusable.add(e.destinationId);
+    }
+    estimates.push(e);
+  }
+  for (const [key, reason] of Object.entries(old.unresolved)) {
+    // Older single-origin atlases used a bare destination id.
+    const pair = key.startsWith("[")
+      ? JSON.parse(key)
+      : old.origins.length === 1
+        ? [placeKey(old.origins[0]), key]
+        : null;
+    if (!Array.isArray(pair) || pair.length !== 2) continue;
+    const [from, id] = pair;
+    const prev = old.places.find((p) => p.id === id),
+      next = destinations.get(id);
+    if (
+      prev &&
+      next &&
+      prev.lat === next.lat &&
+      prev.lon === next.lon &&
+      (from !== originKey || offline)
+    )
+      unresolved[routeFailureKey(from, id)] = reason;
+  }
+}
+if (!offline) {
+  if (!fresh(graph.observedAt))
+    throw Error(
+      "Road graph is expired or future dated. Rebuild roads before computing estimates.",
+    );
   const base = new URL(arg("endpoint") || "http://127.0.0.1:5015");
   if (
     base.protocol !== "http:" ||
@@ -101,6 +140,7 @@ if (offline) {
       "Local OSRM must use an explicitly configured loopback HTTP origin.",
     );
   for (const destination of destinations.values()) {
+    if (reusable.has(destination.id)) continue;
     const coords = `${origin.lon},${origin.lat};${destination.lon},${destination.lat}`;
     const url = new URL(`/route/v1/driving/${coords}`, base);
     url.searchParams.set("exclude", "ferry");
@@ -113,7 +153,7 @@ if (offline) {
     });
     const result = await response.json();
     if (!response.ok || result.code !== "Ok" || !result.routes?.[0]) {
-      unresolved[destination.id] =
+      unresolved[routeFailureKey(originKey, destination.id)] =
         `No road route in ${graph.region}; ${result.code || response.status}`;
       continue;
     }
@@ -138,7 +178,8 @@ if (offline) {
       !Number.isFinite(e.minutes) ||
       Math.max(e.originSnapMeters, e.destinationSnapMeters) > 2500
     )
-      unresolved[destination.id] = "City point too far from an accessible road";
+      unresolved[routeFailureKey(originKey, destination.id)] =
+        "City point too far from an accessible road";
     else estimates.push(e);
   }
 }
@@ -168,6 +209,7 @@ console.log(
   JSON.stringify({
     origin: originText,
     destinations: destinations.size,
+    reused: reusable.size,
     routes: estimates.filter((e) => e.originKey === originKey).length,
     unresolved: Object.keys(unresolved).length,
     artifactSha256: createHash("sha256")

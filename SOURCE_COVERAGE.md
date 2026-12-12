@@ -1,5 +1,11 @@
 # Source coverage
 
+## December 12, 2026
+
+The source ledger has 27 entries and 11 enabled adapters. Runtime settings, pauses and budgets can further limit collection. The new [NextGen catalog](https://nextgenclassiccars.com/inventory/) contributed three Illinois ads. The adapter only reads the dealer's current inventory captions and associates them with dealer media IDs. It skips preparation announcements, keeps explicit pending or sold evidence, and leaves unstated prices and availability unknown. Addison is an advertised city. The dealer's external links are never requested.
+
+The new Source coverage table compares nearby groups, overlap, reported vehicle cities, known asks and stale ads. It uses everyday defaults at the current origin and time limit. Five of 503 nearby groups at Wheaton had qualifying ads on multiple sources. Unlinked cross-listings can inflate the exclusive count. See [results](docs/SEARCH_AND_INVENTORY_2026-12-12.md) and the [collector runbook](docs/COLLECTION.md).
+
 ## October 19 inventory refresh
 
 The October 19 refresh retains **4,578 ads / 4,552 groups**, including **4,559 public ads / 4,539 public groups**. It added **25 ads**, recorded **14 numeric asking-price changes** (11 decreases, 3 increases), and refreshed details for **281 distinct ads**. No previously tracked ads changed to seller-reported sold.

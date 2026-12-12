@@ -1,9 +1,19 @@
+import {
+  ClassicCatalog,
+  coordinateSources,
+  writeQueue,
+  type PairedBaseline,
+  type RegionalCoverage,
+} from "./collection-plan";
+import { travelEligible } from "../../shared/travel";
+import { defaultSearch } from "../../shared/schema";
 import { enrichTravel } from "../travel";
 import { placeKey } from "../../shared/travel-contract";
 import { prioritizeDetails, catalogDetailSignature } from "./detail-priority";
 import {
   configuredCatalogUrls,
   paginationScopeIssue,
+  inspectScopeConfiguration,
 } from "./scope-validation";
 import { readFile } from "node:fs/promises";
 import { db } from "../db";
@@ -15,7 +25,7 @@ import {
   upsertListing,
   exportSnapshot,
 } from "../store";
-import { cachedPage } from "../safe-fetch";
+import { cachedPage, type FetchPhase } from "../safe-fetch";
 import { reserveServiceRequest } from "../service-budget";
 import {
   parseInventory,
@@ -34,12 +44,17 @@ export type CollectionCaps = {
   jobId?: string;
   smoke?: boolean;
   fresh?: boolean;
+  full?: boolean;
+  paired?: boolean;
 };
 export async function collect(
   scope: Scope = "regional",
   only?: string,
   caps: CollectionCaps = {},
 ) {
+  if (caps.full && caps.smoke)
+    throw Error("Smoke validation must run independently.");
+  if (caps.full) scope = "nationwide";
   let job: CollectionJob | null = caps.jobId
     ? await operations.job(caps.jobId)
     : await operations.enqueue({
@@ -48,7 +63,9 @@ export async function collect(
         pageCap: caps.pageCap,
         detailCap: caps.detailCap,
         smoke: caps.smoke,
-        fresh: caps.fresh,
+        fresh: caps.full || caps.fresh,
+        full: caps.full,
+        paired: caps.paired,
       });
   if (!job) throw new Error("Unknown collection job.");
   if (job.status !== "running") job = await operations.claim(job.id);
@@ -57,7 +74,12 @@ export async function collect(
       status: "not-ready",
       reason: "Job is cancelled, already running, or not yet due.",
     };
-  const jobId = job.id;
+  const jobId = job.id,
+    attempts = job.attempts,
+    full = !!job.full,
+    forcePair = !!job.paired;
+  if (full) scope = "nationwide";
+  const save = writeQueue();
   const lease = await acquireLease("musclescout-collection");
   if (!lease) {
     await operations.finish(
@@ -73,6 +95,7 @@ export async function collect(
         "Another collection holds a renewable database lease; this job remains queued.",
     };
   }
+  const collectionLease = lease;
   let leaseLost = false;
   const timer = setInterval(
     () =>
@@ -117,12 +140,45 @@ export async function collect(
       throw new Error(
         "No enabled source matches the requested collection scope.",
       );
-    for (const source of selected) {
+    async function runSource(
+      source: SourceConfig,
+      scope: Scope,
+      paired = false,
+    ): Promise<
+      { proof: ClassicCatalog; checkpoint: CatalogCheckpoint } | undefined
+    > {
+      const detailLimit = paired ? 0 : detailCap;
+      const classicScan = full && source.id === "classiccars" && pageCap > 0;
+      const proof = classicScan ? new ClassicCatalog() : undefined;
+      const timingMs: Partial<
+        Record<
+          FetchPhase | "parse" | "storage" | "elapsed" | "maxTimerDrift",
+          number
+        >
+      > = {};
+      const begin = performance.now();
+      const timing = (phase: FetchPhase | "parse" | "storage", ms: number) => {
+        timingMs[phase] = Math.round((timingMs[phase] || 0) + ms);
+      };
+      async function persist<T>(fn: () => Promise<T>) {
+        const started = performance.now();
+        try {
+          return await save(fn);
+        } finally {
+          timing("storage", performance.now() - started);
+        }
+      }
+      const scopedListings = async () =>
+        new Map(
+          (await allListings(Date.now(), source.id))
+            .filter((l) => l.sourceId === source.id)
+            .map((l) => [l.id, l]),
+        );
       if (await stopping()) {
         interrupted = true;
-        break;
+        return;
       }
-      await lease.renew();
+      await collectionLease.renew();
       // Existing denied observations establish a review pause on upgrade, not another automatic probe.
       if (!(await operations.read("health:" + source.id))) {
         const prior = await db.ingestRun.findFirst({
@@ -143,31 +199,44 @@ export async function collect(
         source.id,
         scope,
         urls,
-        caps.smoke || (caps.fresh && pageCap > 0 && job.attempts <= 1)
+        caps.smoke || ((full || caps.fresh) && pageCap > 0 && attempts <= 1)
           ? 0
-          : settings.cacheHours * 36e5,
+          : pageCap === 0
+            ? Infinity
+            : settings.cacheHours * 36e5,
       );
-      const existing = new Map(
-        (await allListings())
-          .filter((l) => l.sourceId === source.id)
-          .map((l) => [l.id, l]),
-      );
-      // Bootstrap previous observations once without pretending they were rediscovered in this query.
+      const catalogOnly = source.detailMode === "catalog-only";
+      // Historical queues remain untouched while the source does not permit
+      // detail collection. Re-enabling it later resumes ordinary bootstrap.
+      let existing = catalogOnly
+        ? new Map<string, Listing>()
+        : await scopedListings();
+      // Only source observations carry a catalog signature. A hydrated ad
+      // may have richer fields from detail, review or a different scope.
       const bootstrap = [...existing.values()].filter((l) => l.scope === scope);
-      await operations.discoverDetails(
-        source.id,
-        scope,
-        "legacy-observation",
-        bootstrap.map((l) => ({
-          ...l,
-          catalogSignature: catalogDetailSignature(l),
-        })),
-      );
+      if (bootstrap.length)
+        await persist(() =>
+          operations.discoverDetails(
+            source.id,
+            scope,
+            "legacy-observation",
+            bootstrap,
+          ),
+        );
       const run = await db.ingestRun.create({
         data: { sourceId: source.id, scope, status: "running" },
       });
       const ids = new Set<string>();
       const stats = {
+        timingMs,
+        regionalCoverage: undefined as RegionalCoverage | undefined,
+        detailYield: {
+          firstChecks: 0,
+          newVehicleCities: 0,
+          offsiteCorrections: 0,
+          newSpecAds: 0,
+          active: 0,
+        },
         jobId,
         checkpointId: checkpoint.id,
         catalogCycle: checkpoint.cycle,
@@ -180,7 +249,8 @@ export async function collect(
         freshDetailsSkipped: 0,
         failedInventoryPages: 0,
         failedDetails: 0,
-        detailCollectionDisabled: source.detailMode === "catalog-only",
+        detailCollectionDisabled:
+          paired || source.detailMode === "catalog-only",
         cacheHits: 0,
         discoveredCandidates: 0,
         uniqueAds: 0,
@@ -196,16 +266,24 @@ export async function collect(
         currentScopeBlockedDetails: 0,
         failedPages: [] as string[],
         pageCap,
-        detailCap,
+        detailCap: detailLimit,
         note: "",
         accessHealth: await operations.health(source.id),
       };
       let paused = !(await operations.allowed(source.id, caps.smoke));
       let liveCatalog = false,
         liveDetail = false;
-      const pageOptions = (hours: number) => ({
+      const pageOptions = (
+        hours: number,
+        lane: "catalog" | "detail",
+        changed = false,
+      ) => ({
+        timing,
         origins: source.origins || [new URL(source.url).origin],
-        cacheHours: caps.smoke || caps.fresh ? 0 : hours,
+        cacheHours:
+          caps.smoke || changed || (full ? lane === "catalog" : caps.fresh)
+            ? 0
+            : hours,
         delayMs: source.delayMs || 10000,
         beforeRequest: async (url: string, delayMs: number) => {
           if (await stopping())
@@ -219,8 +297,22 @@ export async function collect(
               (source as SourceConfig & { dailyRequestLimit?: number })
                 .dailyRequestLimit || 1000,
           });
+          if (await stopping())
+            throw new FetchFailure(
+              "Collection cancellation requested.",
+              "cancelled",
+            );
         },
       });
+      let lastTick = performance.now();
+      const monitor = setInterval(() => {
+        const tick = performance.now();
+        timingMs.maxTimerDrift = Math.max(
+          timingMs.maxTimerDrift || 0,
+          Math.round(tick - lastTick - 1000),
+        );
+        lastTick = tick;
+      }, 1000);
       try {
         // The FIFO survives the process and is shared across all configured query starts.
         while (!paused && stats.pagesFetched < pageCap) {
@@ -233,49 +325,64 @@ export async function collect(
           try {
             const page = await cachedPage(
               task.url,
-              pageOptions(settings.cacheHours),
+              pageOptions(settings.cacheHours, "catalog"),
             );
             stats.pagesFetched++;
             if (page.cacheHit) stats.cacheHits++;
+            const parsing = performance.now();
             const parsed = parseInventory(page.html, source, {
               ...page,
               scope,
             });
+            const terminal =
+              source.id === "classiccars"
+                ? (proof ?? new ClassicCatalog()).observe(
+                    task.url,
+                    page.html,
+                    parsed.listings,
+                  )
+                : parsed.next.length === 0;
+            timing("parse", performance.now() - parsing);
             for (const next of parsed.next) {
               const issue = paginationScopeIssue(source, scope, task.url, next);
               if (issue) throw new FetchFailure(issue, "layout");
             }
             stats.discoveredCandidates += parsed.discovered;
-            for (const listing of parsed.listings) {
-              if (ids.has(listing.id)) stats.duplicateIds++;
-              ids.add(listing.id);
-              const saved = await upsertListing(listing);
-              existing.set(saved.id, saved);
-            }
-            // Save ads and their independent detail queue before acknowledging this page.
-            await operations.discoverDetails(
-              source.id,
-              scope,
-              task.queryId,
-              parsed.listings.map((l) => {
-                const saved = existing.get(l.id) || l;
-                return {
-                  ...saved,
-                  catalogSignature: catalogDetailSignature(saved),
-                };
-              }),
-            );
-            checkpoint = await operations.completePage(
-              checkpoint.id,
-              task,
-              parsed.next,
-              {
-                observedAt: page.observedAt,
-                evidenceHash: page.hash,
-                cacheHit: page.cacheHit,
-                parserVersion: `${source.id}-v1`,
-              },
-            );
+            const observations = catalogOnly
+              ? []
+              : parsed.listings.map((l) => ({
+                  id: l.id,
+                  catalogSignature: catalogDetailSignature(l),
+                  catalogObservedAt: page.observedAt,
+                }));
+            await persist(async () => {
+              for (const listing of parsed.listings) {
+                if (ids.has(listing.id)) stats.duplicateIds++;
+                ids.add(listing.id);
+                const saved = await upsertListing(listing);
+                existing.set(saved.id, saved);
+              }
+              // Save ads and their independent detail queue before acknowledging this page.
+              if (!catalogOnly)
+                await operations.discoverDetails(
+                  source.id,
+                  scope,
+                  task.queryId,
+                  observations.map((o) => ({ ...existing.get(o.id)!, ...o })),
+                );
+              checkpoint = await operations.completePage(
+                checkpoint.id,
+                task,
+                parsed.next,
+                {
+                  observedAt: page.observedAt,
+                  evidenceHash: page.hash,
+                  cacheHit: page.cacheHit,
+                  parserVersion: `${source.id}-v1`,
+                  terminal,
+                },
+              );
+            });
             liveCatalog ||= !page.cacheHit;
             await operations.success(source.id, !page.cacheHit);
           } catch (error) {
@@ -290,32 +397,134 @@ export async function collect(
             paused = true;
           }
         }
+        const originKey = placeKey(settings.home);
+        const shopping = { ...defaultSearch(), originKey };
+        if (proof && !paired && !interrupted) {
+          const regionalURLs = configuredCatalogUrls(
+            source,
+            "regional",
+            settings,
+          );
+          const regionalCheckpointId = operations.checkpointId(
+            source.id,
+            "regional",
+            regionalURLs,
+          );
+          const pairKey = "pair:" + checkpoint.id + ":" + regionalCheckpointId;
+          const prior = await operations.read<PairedBaseline>(pairKey);
+          if (
+            inspectScopeConfiguration(source, "nationwide", settings).issues
+              .length
+          )
+            proof.valid = false;
+          const decision = proof.plan(checkpoint, prior, forcePair);
+          decision.regionalCheckpointId = regionalCheckpointId;
+          stats.regionalCoverage = decision;
+          if (paused || !(await operations.allowed(source.id))) {
+            decision.method = "deferred";
+            decision.reason =
+              "Regional comparison deferred while source health is paused.";
+          } else if (decision.method === "derived" && prior) {
+            // Preserve nationwide provenance. Regional eligibility comes from
+            // the configured home, travel policy and actual road estimates.
+            const regional = await enrichTravel(
+              [...ids].map((id) => existing.get(id)!),
+            );
+            const clock = Date.now();
+            decision.candidates = regional.filter((l) =>
+              travelEligible(l, shopping, clock),
+            ).length;
+            await operations.mutate(
+              pairKey,
+              () => prior,
+              (p) => ({ ...p, derivedScans: p.derivedScans + 1 }),
+            );
+          } else {
+            const local = await runSource(source, "regional", true);
+            if (local) {
+              Object.assign(decision, proof.compare(local.proof));
+              decision.pairedAt = new Date().toISOString();
+              decision.equivalent =
+                proof.verified(checkpoint) &&
+                local.proof.verified(local.checkpoint) &&
+                !decision.regionalOnly &&
+                !decision.changed;
+              const baseline: PairedBaseline = {
+                equivalent: decision.equivalent,
+                checkedAt: decision.pairedAt,
+                counts: proof.counts,
+                derivedScans: 0,
+              };
+              await operations.mutate(
+                pairKey,
+                () => baseline,
+                () => baseline,
+              );
+            } else {
+              decision.method = "deferred";
+              decision.reason =
+                "Regional comparison interrupted. A new paired check is required.";
+              if (prior)
+                await operations.mutate(
+                  pairKey,
+                  () => prior,
+                  (p) => ({ ...p, equivalent: false }),
+                );
+            }
+            paused = !(await operations.allowed(source.id));
+            existing = await scopedListings();
+          }
+        }
         const maxAge = (id: string) =>
           caps.smoke
             ? 0
             : (existing.get(id)?.saleType === "auction"
                 ? Math.min(settings.cacheHours, 1)
                 : settings.cacheHours) * 36e5;
-        const candidates = await operations.detailTasks(
-          source.id,
-          scope,
-          maxAge,
-        );
-        const priorityListings = new Map(
-          (await enrichTravel([...existing.values()])).map((l) => [l.id, l]),
-        );
-        const prioritized = prioritizeDetails(
-          candidates,
-          priorityListings,
-          (await getWorkspace()).workspace.favorites,
-          placeKey(settings.home),
-        );
+        const detailScope =
+          full && source.id === "classiccars" && !paired ? "both" : scope;
+        const prioritized: import("./operations").DetailTask[] = [];
+        if (
+          !paused &&
+          !interrupted &&
+          source.detailMode !== "catalog-only" &&
+          detailLimit > 0
+        ) {
+          const candidates = await operations.detailTasks(
+            source.id,
+            detailScope,
+            maxAge,
+          );
+          if (candidates.length) {
+            const priorityListings = new Map(
+              (
+                await enrichTravel(
+                  candidates.flatMap((t) => existing.get(t.listingId) || []),
+                )
+              ).map((l) => [l.id, l]),
+            );
+            const { workspace } = await getWorkspace();
+            prioritized.push(
+              ...prioritizeDetails(
+                candidates,
+                priorityListings,
+                workspace.favorites,
+                originKey,
+                {
+                  workspace,
+                  limit: detailLimit,
+                  staleDays: settings.staleDays,
+                },
+              ),
+            );
+          }
+        }
         for (const task of prioritized) {
           if (
             paused ||
             interrupted ||
             source.detailMode === "catalog-only" ||
-            stats.detailRequests >= detailCap
+            stats.detailRequests >= detailLimit
           )
             break;
           if (await stopping()) {
@@ -351,23 +560,55 @@ export async function collect(
           try {
             stats.detailRequests++;
             listing.lastDetailAttemptAt = new Date().toISOString();
-            await upsertListing(listing);
+            // A network attempt is not a new observation. In particular,
+            // don't feed projected freshness or an old group back to merge.
+            const changed = await persist(
+              () =>
+                db.$executeRaw`UPDATE "Listing"
+                SET payload=json_set(payload, '$.lastDetailAttemptAt', ${listing.lastDetailAttemptAt})
+                WHERE id=${listing.id}`,
+            );
+            if (changed !== 1)
+              throw Error("Missing listing for scheduled detail check.");
             const page = await cachedPage(
               detailUrl(listing),
-              pageOptions(maxAge(listing.id) / 36e5),
+              pageOptions(
+                maxAge(listing.id) / 36e5,
+                "detail",
+                !!task.catalogChangedAt,
+              ),
             );
             if (page.cacheHit) stats.cacheHits++;
+            const parsing = performance.now();
             const enriched = parseDetail(page.html, listing, {
               ...page,
               scope,
             });
-            await upsertListing(enriched);
-            await operations.completeDetail(
-              source.id,
-              listing.id,
-              page.observedAt,
-            );
+            timing("parse", performance.now() - parsing);
+            await persist(async () => {
+              await upsertListing(enriched);
+              await operations.completeDetail(
+                source.id,
+                listing.id,
+                page.observedAt,
+              );
+            });
             stats.detailsSucceeded++;
+            if (!page.cacheHit) {
+              if (!listing.lastDetailObservedAt)
+                stats.detailYield.firstChecks++;
+              if (!listing.vehicleLocation && enriched.vehicleLocation)
+                stats.detailYield.newVehicleCities++;
+              if (
+                listing.locationDisclosure?.status !== "offsite" &&
+                enriched.locationDisclosure?.status === "offsite"
+              )
+                stats.detailYield.offsiteCorrections++;
+              if (Object.keys(enriched.specs).some((k) => !listing.specs[k]))
+                stats.detailYield.newSpecAds++;
+              if (enriched.availability === "active")
+                stats.detailYield.active++;
+            }
             liveDetail ||= !page.cacheHit;
             await operations.success(source.id, !page.cacheHit);
           } catch (error) {
@@ -398,10 +639,12 @@ export async function collect(
         checkpoint = (await operations.read<CatalogCheckpoint>(
           "catalog:" + checkpoint.id,
         ))!;
-        const details = Object.values(
-          (await operations.details(source.id)).items,
-        );
-        const due = await operations.detailTasks(source.id, scope, maxAge);
+        const details = catalogOnly
+          ? []
+          : Object.values((await operations.details(source.id)).items);
+        const due = operations.dueTasks(details, detailScope, maxAge);
+        const inScope = (t: (typeof details)[number]) =>
+          detailScope === "both" || t.scopes.includes(detailScope);
         stats.uniqueAds = ids.size;
         stats.skippedCandidates = Math.max(
           0,
@@ -425,20 +668,17 @@ export async function collect(
             Date.now() - Date.parse(t.completedAt) >= maxAge(t.listingId),
         ).length;
         stats.currentScopeBlockedDetails = details.filter(
-          (t) => t.scopes.includes(scope) && t.status === "blocked",
+          (t) => inScope(t) && t.status === "blocked",
         ).length;
         stats.currentScopeDetailBacklog = details.filter(
-          (t) => t.scopes.includes(scope) && t.status !== "complete",
+          (t) => inScope(t) && t.status !== "complete",
         ).length;
         stats.remainingEnrichment =
           due.length +
-          details.filter(
-            (t) => t.scopes.includes(scope) && t.status === "blocked",
-          ).length;
+          details.filter((t) => inScope(t) && t.status === "blocked").length;
         stats.freshDetailsSkipped =
-          details.filter(
-            (t) => t.scopes.includes(scope) && t.status === "complete",
-          ).length - due.filter((t) => t.status === "complete").length;
+          details.filter((t) => inScope(t) && t.status === "complete").length -
+          due.filter((t) => t.status === "complete").length;
         stats.accessHealth = await operations.health(source.id);
         const status = interrupted
           ? "interrupted"
@@ -461,10 +701,15 @@ export async function collect(
             : stats.catalogBacklog
               ? "Catalog cap reached; the next run resumes queued pages."
               : source.detailMode === "catalog-only"
-                ? "Catalog collected; detail collection is disabled for this source's broken detail endpoint. Prices and pending detail evidence remain unknown."
+                ? source.id === "jws"
+                  ? "Catalog collected. Detail collection is disabled for this source's broken detail endpoint. Unpublished prices and vehicle facts remain unknown."
+                  : "Catalog collected. This source is configured for catalog evidence only."
                 : stats.remainingEnrichment
                   ? "Catalog checkpoint retained; independent detail enrichment remains."
                   : "Configured scope exhausted; this does not establish full nationwide coverage.";
+        if (stats.regionalCoverage)
+          stats.note += " " + stats.regionalCoverage.reason;
+        timingMs.elapsed = Math.round(performance.now() - begin);
         await db.ingestRun.update({
           where: { id: run.id },
           data: {
@@ -479,7 +724,8 @@ export async function collect(
               null,
           },
         });
-        summaries.push({ source: source.id, status, ...stats });
+        summaries.push({ source: source.id, scope, status, ...stats });
+        return proof ? { proof, checkpoint } : undefined;
       } catch (error) {
         await db.ingestRun.update({
           where: { id: run.id },
@@ -492,18 +738,35 @@ export async function collect(
         });
         summaries.push({
           source: source.id,
+          scope,
           status: "failed",
           error: (error as Error).message,
         });
+      } finally {
+        clearInterval(monitor);
       }
     }
+    if (full)
+      await coordinateSources(selected, async (source) => {
+        if (!interrupted)
+          await runSource(
+            source,
+            source.id === "classiccars" ? "nationwide" : "regional",
+          );
+      });
+    else
+      for (const source of selected) {
+        if (interrupted) break;
+        await runSource(source, scope);
+      }
     await exportSnapshot();
     const pending = summaries.some((s) => s.status !== "complete");
     const resumable = summaries.some(
       (s) =>
         s.status === "partial" &&
         ((pageCap > 0 && (s.catalogBacklog as number) > 0) ||
-          (detailCap > 0 &&
+          (!full &&
+            detailCap > 0 &&
             !s.detailCollectionDisabled &&
             (s.remainingEnrichment as number) >
               (s.currentScopeBlockedDetails as number))),
@@ -528,6 +791,7 @@ export async function collect(
       status: interrupted ? "interrupted" : pending ? "partial" : "finished",
       jobId,
       scope,
+      full,
       sources: summaries,
     };
     await operations.finish(

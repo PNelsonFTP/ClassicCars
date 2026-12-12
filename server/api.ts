@@ -18,6 +18,7 @@ import {
   upsertListing,
   snapshot,
 } from "./store";
+import { searchSignature } from "../shared/alert-policy";
 import { searchListings } from "../shared/search";
 import {
   searchSchema,
@@ -208,7 +209,10 @@ export async function buildApi() {
             delivery: s.delivery,
             bidAlerts: s.bidAlerts,
             deadlineAlerts: s.deadlineAlerts,
-            ...(existing && existing.filters !== filters
+            ...(existing &&
+            searchSignature(
+              searchSchema.parse(JSON.parse(existing.filters)),
+            ) !== searchSignature(s.filters)
               ? { baseline: null, evaluatedAt: null }
               : {}),
           },

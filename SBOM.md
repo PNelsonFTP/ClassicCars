@@ -1,28 +1,28 @@
 # Software bill of materials
 
-September 12 source-access update: no dependency or lockfile changes. The diagnostic browser uses the existing development Playwright package; the normal collector and GitHub Pages do not require a browser runtime. SBOM provenance is regenerated because package.json now includes diagnostic commands; dependency versions and the lockfile are unchanged.
+The December 12, 2026 inventory covers **musclescout@1.1.0** on macOS arm64, Node 26.7.0 and npm 11.19.0. The project declares no distribution license (`NOASSERTION`). The [manifest](docs/sbom/manifest.json) identifies the inputs and reports by digest. Target reports from earlier releases retain their original scope and dates.
 
-The current host graph and native/WASM artifact inventory were regenerated October 21, 2026 for **musclescout@1.1.0** after adding geographic/publication commands. Package dependencies and the lockfile are unchanged. The manifest now hashes all seven graph/license/target/bundled reports. The application has no declared distribution license (`NOASSERTION`). Generation date, platform and input/output hashes are recorded per target; a refreshed SBOM is not a new vulnerability query.
+A fresh registry audit initially reported 19 affected dependency entries (two critical, nine high, eight moderate). The refreshed lockfile includes Next 16.5.1, Fastify 5.12.9, Zod 4.6.7, Nodemailer 10.6.6, Vitest 4.1.12 and updated transitive packages. Two new overrides select `effect@3.22.6` under Prisma and `css-what@8.1.0` under Cheerio. Revisit those overrides when upstream ranges include patched versions. Check the selector parser on all supported Node versions when changing them.
 
-The [September 10 inventory refresh](docs/validation/refresh-2026-09-10-comparison.md) includes parser corrections but no dependency or lockfile changes. The current host inventories were regenerated October 21; historical target folders and the advisory query retain their own timestamps. Refreshing vehicle inventory is not a new vulnerability audit. The retained September 8 Docker image also contains its original build-time snapshot until rebuilt.
+After a clean `npm ci`, the December 12 registry audit reported **zero known vulnerabilities**. This is a point-in-time package check. It does not assess system libraries, the local routing tools or runtime configuration. The comparison to the October host inventory found 20 added, zero removed and 82 changed lock locations. All three schemas, input hashes and seven report hashes passed validation.
 
 ## Delivered inventories
 
 | Artifact | Scope and observed count |
 |---|---|
-| [Full CycloneDX 1.5](docs/sbom/musclescout.cdx.json) | macOS arm64 Node 26.7.0 installed graph: 368 dependency components plus the application. |
-| [Runtime CycloneDX](docs/sbom/musclescout-runtime.cdx.json) | npm `--omit=dev` graph: 128 dependency components plus the application. |
-| [SPDX 2.3](docs/sbom/musclescout.spdx.json) | 369 packages including the application; 644 relationships in the current host manifest. |
-| [Complete lock inventory](docs/sbom/lockfile-inventory.json) | All 471 resolved installation locations, including optional platforms; 369 installed locations on the host. |
+| [Full CycloneDX 1.5](docs/sbom/musclescout.cdx.json) | macOS arm64 Node 26.7.0 installed graph: 370 dependency components plus the application. |
+| [Runtime CycloneDX](docs/sbom/musclescout-runtime.cdx.json) | npm `--omit=dev` graph: 130 dependency components plus the application. |
+| [SPDX 2.3](docs/sbom/musclescout.spdx.json) | 371 packages including the application and 645 relationships in the current host manifest. |
+| [Complete lock inventory](docs/sbom/lockfile-inventory.json) | All 491 resolved installation locations, including optional platforms and 371 installed locations on the host. |
 | [Declared licenses](docs/sbom/LICENSE_INVENTORY.md) | Direct requirements and every lock entry's declared license expression. |
 | [Host artifact inventory](docs/sbom/target-artifacts.json) | 31 observed native/WASM files, owning package versions, byte sizes and SHA-256 hashes. |
 | [Bundled archive inspection](docs/sbom/bundled-artifacts.json) | Seven directly inspected package manifests; all four formerly unresolved bundled package versions observed. |
 | [Manifest](docs/sbom/manifest.json) | Current host manifest hashes seven dependency/license/target/bundled reports, package/lock inputs and the separate dated advisory report. |
-| [npm audit](docs/sbom/npm-audit.json) | Fresh full registry query on September 8, 2026, approximately 17:09 UTC: zero reported vulnerabilities. |
+| [npm audit](docs/sbom/npm-audit.json) | December 12, 2026 registry query, zero reported vulnerabilities. |
 
 Counts differ because npm merges repeated package/version identities, the root is additional, and the lock contains optional packages for other targets. Runtime classification is not an inventory of code that survives browser bundling. Licenses are declared package metadata, not a file-by-file legal review.
 
-The exact current lockfile SHA-256 is `cdd0f7991945234d59d82283f2a974b7e77efa6302aae60116d4066081cdb1aa`.
+The exact current lockfile SHA-256 is `80a963177db475e357b6d91e027662a95e7a45aacc749397a1040c7352f0231c`.
 
 ## October 21 manifest-chain repair
 
@@ -43,7 +43,7 @@ The original npm lock-only exporter returned `ESBOMPROBLEMS` for bundled depende
 
 The historical exporter limitation remains documented, but these exact package versions are no longer guessed or unknown. Archive contents are separate evidence from packages installed on a particular host. Embedded Rust/native components are not inferred from the nearest npm package version. See [inspection details](docs/BUNDLED_WASM_REVIEW.md).
 
-## Platform and container evidence
+## Earlier platform and container evidence
 
 A fresh official Node 24.20.0 macOS arm64 installation passed clean `npm ci`, repeated setup, migration/native SQLite, backup/restore, API startup/shutdown and schema validation; see [Node 24 evidence](docs/NODE24_VALIDATION.md). The pinned Linux arm64 Node 24 image also built and passed the isolated release smoke. Its installed dependency and native/dpkg inventories are captured in the [Linux target manifest](docs/sbom/targets/linux-arm64-node24/manifest.json) and [release evidence](docs/RELEASE_VALIDATION.md), rather than being substituted for the macOS host reports.
 

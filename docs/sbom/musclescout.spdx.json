@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "musclescout@1.1.0",
-  "documentNamespace": "http://spdx.org/spdxdocs/musclescout-1.1.0-8f9879fa-709d-40df-b7d9-dce0be685af3",
+  "documentNamespace": "http://spdx.org/spdxdocs/musclescout-1.1.0-cf4df3c4-183c-406b-8b2e-87d9921e79fb",
   "creationInfo": {
-    "created": "2026-10-22T01:43:37.350Z",
+    "created": "2026-12-12T18:55:19.510Z",
     "creators": [
       "Tool: npm/cli-11.19.0"
     ]
@@ -394,11 +394,11 @@
     },
     {
       "name": "@img/sharp-darwin-arm64",
-      "SPDXID": "SPDXRef-Package-img.sharp-darwin-arm64-0.35.4",
-      "versionInfo": "0.35.4",
+      "SPDXID": "SPDXRef-Package-img.sharp-darwin-arm64-0.35.6",
+      "versionInfo": "0.35.6",
       "packageFileName": "node_modules/@img/sharp-darwin-arm64",
       "description": "Prebuilt sharp for use with macOS 64-bit ARM",
-      "downloadLocation": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.35.4.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.35.6.tgz",
       "filesAnalyzed": false,
       "homepage": "https://sharp.pixelplumbing.com",
       "licenseDeclared": "Apache-2.0",
@@ -406,23 +406,23 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40img/sharp-darwin-arm64@0.35.4"
+          "referenceLocator": "pkg:npm/%40img/sharp-darwin-arm64@0.35.6"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "5217e5e15e2584fda76d4545f7e8721f5fa5ba3f3a7f581415ea3c00b63116850ba14f86f3b0f8dc17de30ff171ec93d6e8c409c263f6dfd841f0840eccb86b0"
+          "checksumValue": "29800349bee4fee101b07e2a44e4ededddcacb0ffa12127b53771f0274b794d2da85e94c5a92e408d92461011c0b47efa36079bf8cdb452fa236f70044a4b9ec"
         }
       ]
     },
     {
       "name": "@img/sharp-libvips-darwin-arm64",
-      "SPDXID": "SPDXRef-Package-img.sharp-libvips-darwin-arm64-1.3.3",
-      "versionInfo": "1.3.3",
+      "SPDXID": "SPDXRef-Package-img.sharp-libvips-darwin-arm64-1.3.5",
+      "versionInfo": "1.3.5",
       "packageFileName": "node_modules/@img/sharp-libvips-darwin-arm64",
       "description": "Prebuilt libvips and dependencies for use with sharp on macOS 64-bit ARM",
-      "downloadLocation": "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.3.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.5.tgz",
       "filesAnalyzed": false,
       "homepage": "https://sharp.pixelplumbing.com",
       "licenseDeclared": "LGPL-3.0-or-later",
@@ -430,13 +430,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40img/sharp-libvips-darwin-arm64@1.3.3"
+          "referenceLocator": "pkg:npm/%40img/sharp-libvips-darwin-arm64@1.3.5"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "b2e4c13d30c6ac8f56a1d71c683770648b5349a0580129419353527c49521eb51fceedeccc6ea5bc8179f3e5a216f9dfcee2bc641152e73134d0fc6ac674623e"
+          "checksumValue": "309886a46e9ccc378cccae94767aeb08b609128b86b4bb6caa26592bc30e9348be18fb8a43e95ca6dec7762dbc8794343cb1a98134a6d40756b40c529fa083f8"
         }
       ]
     },
@@ -586,11 +586,11 @@
     },
     {
       "name": "@next/env",
-      "SPDXID": "SPDXRef-Package-next.env-16.3.4",
-      "versionInfo": "16.3.4",
+      "SPDXID": "SPDXRef-Package-next.env-16.5.1",
+      "versionInfo": "16.5.1",
       "packageFileName": "node_modules/@next/env",
       "description": "Next.js dotenv file loading",
-      "downloadLocation": "https://registry.npmjs.org/@next/env/-/env-16.3.4.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@next/env/-/env-16.5.1.tgz",
       "filesAnalyzed": false,
       "homepage": "NOASSERTION",
       "licenseDeclared": "MIT",
@@ -598,22 +598,70 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40next/env@16.3.4"
+          "referenceLocator": "pkg:npm/%40next/env@16.5.1"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "7235999d451aea366ada415a35efd9c89759a27399fd0a0dd1991ada7cff14b3ab7f1d78a50b8cf5ce5169256458caa076de24b203c03163f21d2b3f0b2578f1"
+          "checksumValue": "0f59b77b2be710acfb8b61ed62b720869ac4bd1e5618b23501f55a591989cdd5b2da096a89ba7daf4dd41a176ac91e5754a98b56f9fb780048bc30deeb6d8280"
+        }
+      ]
+    },
+    {
+      "name": "@next/safe-image-optimization",
+      "SPDXID": "SPDXRef-Package-next.safe-image-optimization-0.0.5",
+      "versionInfo": "0.0.5",
+      "packageFileName": "node_modules/@next/safe-image-optimization",
+      "description": "A safer image optimization library for Node.js, built on memory-safe Rust decoders",
+      "downloadLocation": "https://registry.npmjs.org/@next/safe-image-optimization/-/safe-image-optimization-0.0.5.tgz",
+      "filesAnalyzed": false,
+      "homepage": "https://github.com/vercel-labs/next-safe-image-optimization#readme",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40next/safe-image-optimization@0.0.5"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "2a5625184628f0973cd27d3440df5dd9400b3b957ddac93cfdbee2475fc0160544b6653e8172b9396092048b7e6b7fa350f7b8725397122f0b690b9754a11b2f"
+        }
+      ]
+    },
+    {
+      "name": "@next/safe-image-optimization-darwin-arm64",
+      "SPDXID": "SPDXRef-Package-next.safe-image-optimization-darwin-arm64-0.0.5",
+      "versionInfo": "0.0.5",
+      "packageFileName": "node_modules/@next/safe-image-optimization-darwin-arm64",
+      "description": "The darwin-arm64 worker binary for @next/safe-image-optimization.",
+      "downloadLocation": "https://registry.npmjs.org/@next/safe-image-optimization-darwin-arm64/-/safe-image-optimization-darwin-arm64-0.0.5.tgz",
+      "filesAnalyzed": false,
+      "homepage": "https://github.com/vercel-labs/next-safe-image-optimization#readme",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40next/safe-image-optimization-darwin-arm64@0.0.5"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "78b98da905176f5e7f47175ac7f549020ba6bad16a952b39a5c598158bffdf8517688f6e4da82e84170f0a44a5256ceba66b4b843591fe217ce9e7e699c82524"
         }
       ]
     },
     {
       "name": "@next/swc-darwin-arm64",
-      "SPDXID": "SPDXRef-Package-next.swc-darwin-arm64-16.3.4",
-      "versionInfo": "16.3.4",
+      "SPDXID": "SPDXRef-Package-next.swc-darwin-arm64-16.5.1",
+      "versionInfo": "16.5.1",
       "packageFileName": "node_modules/@next/swc-darwin-arm64",
-      "downloadLocation": "https://registry.npmjs.org/@next/swc-darwin-arm64/-/swc-darwin-arm64-16.3.4.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@next/swc-darwin-arm64/-/swc-darwin-arm64-16.5.1.tgz",
       "filesAnalyzed": false,
       "homepage": "NOASSERTION",
       "licenseDeclared": "MIT",
@@ -621,23 +669,23 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40next/swc-darwin-arm64@16.3.4"
+          "referenceLocator": "pkg:npm/%40next/swc-darwin-arm64@16.5.1"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "881af72392d9364e7f6e0979fff893803dad7329b5e0c5f45e8edf0fffeef5d6001201b3cdad72f68cb096e3ed7fbe189ceb3055d1f5f74f1a2bdc55cfbcd04f"
+          "checksumValue": "e85a9b6ac4f6fdedaca4d2ffe1a05ef4e91e293af2e8232a1d0e8816938b34fead642c58a29a40210a5768a6f6cf7e6da3e268b57877d76386e911ada742965f"
         }
       ]
     },
     {
       "name": "@oxc-project/types",
-      "SPDXID": "SPDXRef-Package-oxc-project.types-0.148.0",
-      "versionInfo": "0.148.0",
+      "SPDXID": "SPDXRef-Package-oxc-project.types-0.161.0",
+      "versionInfo": "0.161.0",
       "packageFileName": "node_modules/@oxc-project/types",
       "description": "Types for Oxc AST nodes",
-      "downloadLocation": "https://registry.npmjs.org/@oxc-project/types/-/types-0.148.0.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@oxc-project/types/-/types-0.161.0.tgz",
       "filesAnalyzed": false,
       "homepage": "https://oxc.rs",
       "licenseDeclared": "MIT",
@@ -645,13 +693,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40oxc-project/types@0.148.0"
+          "referenceLocator": "pkg:npm/%40oxc-project/types@0.161.0"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "366e2cfe307ee05a45b0f8561840b887baf392c7ac9ad9cc5e89a8eab08c720fdbf332d0b8ece24609024b57f10c25ce94907fe90f28001399fce3fa4483e3f4"
+          "checksumValue": "f6f25dc1686696603f6eaca44b87dd44423b683bc28e862e717001f0046c2195852f1ff535e3578533e041a6fa66e0e9f7d7b1257065635998fe825feeb5d8aa"
         }
       ]
     },
@@ -1710,11 +1758,11 @@
     },
     {
       "name": "@rolldown/binding-darwin-arm64",
-      "SPDXID": "SPDXRef-Package-rolldown.binding-darwin-arm64-1.2.7",
-      "versionInfo": "1.2.7",
+      "SPDXID": "SPDXRef-Package-rolldown.binding-darwin-arm64-1.4.0",
+      "versionInfo": "1.4.0",
       "packageFileName": "node_modules/@rolldown/binding-darwin-arm64",
       "description": "Fast JavaScript/TypeScript bundler in Rust with Rollup-compatible API.",
-      "downloadLocation": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.2.7.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.4.0.tgz",
       "filesAnalyzed": false,
       "homepage": "https://rolldown.rs/",
       "licenseDeclared": "MIT",
@@ -1722,23 +1770,23 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40rolldown/binding-darwin-arm64@1.2.7"
+          "referenceLocator": "pkg:npm/%40rolldown/binding-darwin-arm64@1.4.0"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "f040fc10b16f1d773a382113227e205ce6cf89a47a6dc90cfe2a57b5bce53d50d13017c41a308a80ef7417d62d7dda436ad571fd9430eda675bd431fffe4f733"
+          "checksumValue": "bd1386c4b6de870a442739f3a15980b7aba702bad10815535c06819e57711c20120e17a73142e83e3a99ce45b09d0dffdb40bfa44463fda7534ebf4f4329e5eb"
         }
       ]
     },
     {
       "name": "@rolldown/pluginutils",
-      "SPDXID": "SPDXRef-Package-rolldown.pluginutils-1.0.1",
-      "versionInfo": "1.0.1",
+      "SPDXID": "SPDXRef-Package-rolldown.pluginutils-1.1.2",
+      "versionInfo": "1.1.2",
       "packageFileName": "node_modules/@rolldown/pluginutils",
       "description": "Plugin utilities for Rolldown",
-      "downloadLocation": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.0.1.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.1.2.tgz",
       "filesAnalyzed": false,
       "homepage": "https://github.com/rolldown/plugins/tree/main/packages/pluginutils#readme",
       "licenseDeclared": "MIT",
@@ -1746,13 +1794,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40rolldown/pluginutils@1.0.1"
+          "referenceLocator": "pkg:npm/%40rolldown/pluginutils@1.1.2"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "da3f5b1ade4987c863faf3ed8333ed97bda3d324711c0cae9a8a3a4cd7c08ec2c1d3852da52bcf6cf703701331cfb9fef42601d1cd46c501716118368e29aa1b"
+          "checksumValue": "f6bd5c0ed0f44f134117d955a16dd78f6f71cbe2beeb9f35c3848dfbec29a820e9f8f1bb8ba84bd6253a1f7a71cb450b900a402da867e2cf2ebcdfc0b0a00858"
         }
       ]
     },
@@ -1782,11 +1830,11 @@
     },
     {
       "name": "@swc/helpers",
-      "SPDXID": "SPDXRef-Package-swc.helpers-0.5.23",
-      "versionInfo": "0.5.23",
+      "SPDXID": "SPDXRef-Package-swc.helpers-0.5.24",
+      "versionInfo": "0.5.24",
       "packageFileName": "node_modules/@swc/helpers",
       "description": "External helpers for the swc project.",
-      "downloadLocation": "https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.23.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.24.tgz",
       "filesAnalyzed": false,
       "homepage": "https://swc.rs",
       "licenseDeclared": "Apache-2.0",
@@ -1794,13 +1842,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40swc/helpers@0.5.23"
+          "referenceLocator": "pkg:npm/%40swc/helpers@0.5.24"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "e654ac30e4d751178f8250dfbee01052a9067a4f47836924b0e61acb69b4f9747ef9bd8d5982ffe2c5b2baf54122cf282a725ac64762f7085a2ffb2a375dda7f"
+          "checksumValue": "ead717a38900f078063bb01599ac01e7b4588bfa6204f6151d570ee9d5e35fe499c3c1a81e68b6eb6b29e2fd876b690d3fd0b1f38a9e8b6ef24fe7e34b597182"
         }
       ]
     },
@@ -2212,11 +2260,11 @@
     },
     {
       "name": "@types/estree",
-      "SPDXID": "SPDXRef-Package-types.estree-1.0.9",
-      "versionInfo": "1.0.9",
+      "SPDXID": "SPDXRef-Package-types.estree-1.0.11",
+      "versionInfo": "1.0.11",
       "packageFileName": "node_modules/@types/estree",
       "description": "TypeScript definitions for estree",
-      "downloadLocation": "https://registry.npmjs.org/@types/estree/-/estree-1.0.9.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
       "filesAnalyzed": false,
       "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree",
       "licenseDeclared": "MIT",
@@ -2224,13 +2272,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40types/estree@1.0.9"
+          "referenceLocator": "pkg:npm/%40types/estree@1.0.11"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "1a174f832d5e978fc898fd395f4e54c38730dbf33ddc10949a712f599352b650b310a304e05924f98a680393a21cd426a12ec269f6fc5dadcfc9af26d50af37a"
+          "checksumValue": "60174d7b925c8d8474b0f8495b54087910a6235d58858bda46e182b3df9609e4d36fe6216f6044d9731ee7fc00a85d7414ae60dfeab53c38500017d3eda5f482"
         }
       ]
     },
@@ -2644,11 +2692,11 @@
     },
     {
       "name": "@vitest/expect",
-      "SPDXID": "SPDXRef-Package-vitest.expect-4.1.11",
-      "versionInfo": "4.1.11",
+      "SPDXID": "SPDXRef-Package-vitest.expect-4.1.12",
+      "versionInfo": "4.1.12",
       "packageFileName": "node_modules/@vitest/expect",
       "description": "Jest's expect matchers as a Chai plugin",
-      "downloadLocation": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.11.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.12.tgz",
       "filesAnalyzed": false,
       "homepage": "https://vitest.dev/api/expect",
       "licenseDeclared": "MIT",
@@ -2656,23 +2704,23 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40vitest/expect@4.1.11"
+          "referenceLocator": "pkg:npm/%40vitest/expect@4.1.12"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "557db1e6f3495c44f8eca005cf011123e29132d4d30925937d230ab16ec9b14b17578a6cabef9edc3bd9a6e4c33a91dcc72b620ecea9da78556f6b550e289463"
+          "checksumValue": "bc5953b7e604bbd581a4d8dd19ac8d9a5315ceb58f8b5facbfce77ffbb76154ee1a4ee6000504a1f3426902ab95e3a6bf9ebde805dbdf782d04f7845de6465a9"
         }
       ]
     },
     {
       "name": "@vitest/mocker",
-      "SPDXID": "SPDXRef-Package-vitest.mocker-4.1.11",
-      "versionInfo": "4.1.11",
+      "SPDXID": "SPDXRef-Package-vitest.mocker-4.1.12",
+      "versionInfo": "4.1.12",
       "packageFileName": "node_modules/@vitest/mocker",
       "description": "Vitest module mocker implementation",
-      "downloadLocation": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.11.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.12.tgz",
       "filesAnalyzed": false,
       "homepage": "https://github.com/vitest-dev/vitest/tree/main/packages/mocker",
       "licenseDeclared": "MIT",
@@ -2680,23 +2728,23 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40vitest/mocker@4.1.11"
+          "referenceLocator": "pkg:npm/%40vitest/mocker@4.1.12"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "d972550f9e5dd68e40668bace42086292ef883fae23a3f68744b766d0a4255979b947c8776731e165e239745e3536d6cb5fe266e35247b0d9e5d066deb983909"
+          "checksumValue": "7ca4a1369299ceea5666e634cfb7a0c9dbcbd2ca96e08344641104c4c04c01aea2ce510d1151f0a1781d69309a059e5fc25af8c5fda8d705c2f379fd4693be34"
         }
       ]
     },
     {
       "name": "@vitest/pretty-format",
-      "SPDXID": "SPDXRef-Package-vitest.pretty-format-4.1.11",
-      "versionInfo": "4.1.11",
+      "SPDXID": "SPDXRef-Package-vitest.pretty-format-4.1.12",
+      "versionInfo": "4.1.12",
       "packageFileName": "node_modules/@vitest/pretty-format",
       "description": "Fork of pretty-format with support for ESM",
-      "downloadLocation": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.11.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.12.tgz",
       "filesAnalyzed": false,
       "homepage": "https://github.com/vitest-dev/vitest/tree/main/packages/pretty-format",
       "licenseDeclared": "MIT",
@@ -2704,23 +2752,23 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40vitest/pretty-format@4.1.11"
+          "referenceLocator": "pkg:npm/%40vitest/pretty-format@4.1.12"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "ca26733db1934bd4abfc9a4597ccc7adc2240287cd6c557a936d6f22040dfdc63fa3165e5e126fe6c73f3012798c5296996b3ea091f0d145cb66399ff77d7e57"
+          "checksumValue": "5d6f4ef3e331c785690ad91874c24b650430b15af23fdc24edc3ca0f1b5715fc126a4eb2461e7ed9f7a9fd8d1717f12506f247abc6dc61d8ba69eb9a8b4a2964"
         }
       ]
     },
     {
       "name": "@vitest/runner",
-      "SPDXID": "SPDXRef-Package-vitest.runner-4.1.11",
-      "versionInfo": "4.1.11",
+      "SPDXID": "SPDXRef-Package-vitest.runner-4.1.12",
+      "versionInfo": "4.1.12",
       "packageFileName": "node_modules/@vitest/runner",
       "description": "Vitest test runner",
-      "downloadLocation": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.11.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.12.tgz",
       "filesAnalyzed": false,
       "homepage": "https://vitest.dev/api/advanced/runner",
       "licenseDeclared": "MIT",
@@ -2728,23 +2776,23 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40vitest/runner@4.1.11"
+          "referenceLocator": "pkg:npm/%40vitest/runner@4.1.12"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "2f3b6f52077030d24c2248f78509e7c620b65f2d73371abddbc5bfc618c22da342cea4d93ae763c1b41feaff489ed6463f0d77da2d8bab6ae04d16470f724737"
+          "checksumValue": "34a955282af942709ef238a374c9e69291c753e593aa22c547a1b4a478e2f6e4635caf71265d64d674f0e85de938e8f63c372c0edd86290308ef022c693e3dd7"
         }
       ]
     },
     {
       "name": "@vitest/snapshot",
-      "SPDXID": "SPDXRef-Package-vitest.snapshot-4.1.11",
-      "versionInfo": "4.1.11",
+      "SPDXID": "SPDXRef-Package-vitest.snapshot-4.1.12",
+      "versionInfo": "4.1.12",
       "packageFileName": "node_modules/@vitest/snapshot",
       "description": "Vitest snapshot manager",
-      "downloadLocation": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.11.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.12.tgz",
       "filesAnalyzed": false,
       "homepage": "https://vitest.dev/guide/snapshot",
       "licenseDeclared": "MIT",
@@ -2752,23 +2800,23 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40vitest/snapshot@4.1.11"
+          "referenceLocator": "pkg:npm/%40vitest/snapshot@4.1.12"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "a4dee2927d4e37b87c79ee20200a78033c8afb306d24fcd56ea3a0bb92c2121e1568955b3d072061060920c1903d755e249ab57e77dace2b3b6b9a4534f6a1a2"
+          "checksumValue": "928d72d5081bfec97343d9abf9bf3d0aeaae77c586d532adb0f0fcafb65405dbd5386b7ce407f61f00aa1ee8eb87026af7986cffd44cedf7003e0e7ba35be5cf"
         }
       ]
     },
     {
       "name": "@vitest/spy",
-      "SPDXID": "SPDXRef-Package-vitest.spy-4.1.11",
-      "versionInfo": "4.1.11",
+      "SPDXID": "SPDXRef-Package-vitest.spy-4.1.12",
+      "versionInfo": "4.1.12",
       "packageFileName": "node_modules/@vitest/spy",
       "description": "Lightweight Jest compatible spy implementation",
-      "downloadLocation": "https://registry.npmjs.org/@vitest/spy/-/spy-4.1.11.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@vitest/spy/-/spy-4.1.12.tgz",
       "filesAnalyzed": false,
       "homepage": "https://vitest.dev/api/mock",
       "licenseDeclared": "MIT",
@@ -2776,23 +2824,23 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40vitest/spy@4.1.11"
+          "referenceLocator": "pkg:npm/%40vitest/spy@4.1.12"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "6a935afe9ad0cb6a827b2c219e2c4e1cf442806361be0ed3e036a97e5d466a12e9fd1fae8419b970fc85a0d572aac35dda1d672712fa06aa9d22388004beb460"
+          "checksumValue": "446abdc7824d18d4d91c4271bcdd284a2263792084c66d27da064a28964763d717e40540e8ced52482c14f7649fed27fd09f6e593edf11357dfdbb688bffef4a"
         }
       ]
     },
     {
       "name": "@vitest/utils",
-      "SPDXID": "SPDXRef-Package-vitest.utils-4.1.11",
-      "versionInfo": "4.1.11",
+      "SPDXID": "SPDXRef-Package-vitest.utils-4.1.12",
+      "versionInfo": "4.1.12",
       "packageFileName": "node_modules/@vitest/utils",
       "description": "Shared Vitest utility functions",
-      "downloadLocation": "https://registry.npmjs.org/@vitest/utils/-/utils-4.1.11.tgz",
+      "downloadLocation": "https://registry.npmjs.org/@vitest/utils/-/utils-4.1.12.tgz",
       "filesAnalyzed": false,
       "homepage": "https://github.com/vitest-dev/vitest/tree/main/packages/utils",
       "licenseDeclared": "MIT",
@@ -2800,13 +2848,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40vitest/utils@4.1.11"
+          "referenceLocator": "pkg:npm/%40vitest/utils@4.1.12"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "cd30951a9c85b0658186594ec8a953c3fbe7afa0fdab1b1f483c9f6f26664f28c7c3937f56ebf31e91e84239b6649ce7e11260c79c38afb5747abebd0a62e03d"
+          "checksumValue": "4376b05ebc0e7c457ea9cdd698ee4e372134c8eed0d6043dfe8c87c462d9fe997b37734efd9ceda90c0a2eec0c915f8203525848878ede09079d10c8a3801568"
         }
       ]
     },
@@ -2908,11 +2956,11 @@
     },
     {
       "name": "fast-uri",
-      "SPDXID": "SPDXRef-Package-fast-uri-3.1.7",
-      "versionInfo": "3.1.7",
+      "SPDXID": "SPDXRef-Package-fast-uri-3.1.9",
+      "versionInfo": "3.1.9",
       "packageFileName": "node_modules/ajv/node_modules/fast-uri",
       "description": "Dependency-free RFC 3986 URI toolbox",
-      "downloadLocation": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.7.tgz",
+      "downloadLocation": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz",
       "filesAnalyzed": false,
       "homepage": "https://github.com/fastify/fast-uri",
       "licenseDeclared": "BSD-3-Clause",
@@ -2920,13 +2968,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/fast-uri@3.1.7"
+          "referenceLocator": "pkg:npm/fast-uri@3.1.9"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "74ebd95738dd65dcfba6177dbfa8c26f0c6b056ddf2ba9fc45cd02b5d98ce1bba6ccc9f1cb005886ea61e89f35f51470fe4bbeacb6de9707ccba792dbb35551e"
+          "checksumValue": "852ff45addd86b4e37a0a5ecd2c231acca4a4084d784c2c8ad500a2978b8828cc60bdbfb6115959d7219ce334f4ced3633d05dc4b096a8ad7245780dce257225"
         }
       ]
     },
@@ -3292,11 +3340,11 @@
     },
     {
       "name": "chai",
-      "SPDXID": "SPDXRef-Package-chai-6.2.2",
-      "versionInfo": "6.2.2",
+      "SPDXID": "SPDXRef-Package-chai-6.3.0",
+      "versionInfo": "6.3.0",
       "packageFileName": "node_modules/chai",
       "description": "BDD/TDD assertion library for node.js and the browser. Test framework agnostic.",
-      "downloadLocation": "https://registry.npmjs.org/chai/-/chai-6.2.2.tgz",
+      "downloadLocation": "https://registry.npmjs.org/chai/-/chai-6.3.0.tgz",
       "filesAnalyzed": false,
       "homepage": "http://chaijs.com",
       "licenseDeclared": "MIT",
@@ -3304,13 +3352,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/chai@6.2.2"
+          "referenceLocator": "pkg:npm/chai@6.3.0"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "3543d196e39f3a24ca04abd63ed483e0f845bd60aa3a2d01192b4d5ace7b5fd8eced7193a6b4a6168cf9174b56851e163e335e47d8d7a9d0bbfd4a522539e546"
+          "checksumValue": "5d602dc09e8e1cefad8f410a0acd18d946a69f23b1b1e65696d538c76536c21f20e008a0763c2fb548ef2cfdadaa403f6afc4712dcf135aa86abf6063707242a"
         }
       ]
     },
@@ -3556,11 +3604,11 @@
     },
     {
       "name": "cross-spawn",
-      "SPDXID": "SPDXRef-Package-cross-spawn-7.0.6",
-      "versionInfo": "7.0.6",
+      "SPDXID": "SPDXRef-Package-cross-spawn-7.1.2",
+      "versionInfo": "7.1.2",
       "packageFileName": "node_modules/cross-spawn",
       "description": "Cross platform child_process#spawn and child_process#spawnSync",
-      "downloadLocation": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+      "downloadLocation": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
       "filesAnalyzed": false,
       "homepage": "https://github.com/moxystudio/node-cross-spawn",
       "licenseDeclared": "MIT",
@@ -3568,13 +3616,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/cross-spawn@7.0.6"
+          "referenceLocator": "pkg:npm/cross-spawn@7.1.2"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "b95d903963f69d6ceccb668ca7c69189b862f5d9731791e0879487681f4e893184c834e2249cb1d2ecb9d505ddc966ed00736e6b85c9cd429c6b73b3294777bc"
+          "checksumValue": "f013cadabfac2960bcb038a74702f0ac532ada55d3041c33618101f4b882ce77ccbab3a2e053af41f96add738b186f873dd3125697be93fb3debe02d0c43a03e"
         }
       ]
     },
@@ -3604,11 +3652,11 @@
     },
     {
       "name": "css-what",
-      "SPDXID": "SPDXRef-Package-css-what-6.2.2",
-      "versionInfo": "6.2.2",
+      "SPDXID": "SPDXRef-Package-css-what-8.1.0",
+      "versionInfo": "8.1.0",
       "packageFileName": "node_modules/css-what",
       "description": "a CSS selector parser",
-      "downloadLocation": "https://registry.npmjs.org/css-what/-/css-what-6.2.2.tgz",
+      "downloadLocation": "https://registry.npmjs.org/css-what/-/css-what-8.1.0.tgz",
       "filesAnalyzed": false,
       "homepage": "NOASSERTION",
       "licenseDeclared": "BSD-2-Clause",
@@ -3616,13 +3664,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/css-what@6.2.2"
+          "referenceLocator": "pkg:npm/css-what@8.1.0"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "bbf3b7bf06e9b7384cb372f57d013cd9948b1d041fb68e60c99cf0b5e54813279a63915ced1e1d6a917f06f46849815ea9f064e26d15d5569fab93e3bf6e70bc"
+          "checksumValue": "3fb54cab6eb937cf9081bf28e9d3e9c8682ae283daf242da2ca39a750bdae5393e2703c02d7461f5322a3775389a8c57248505acc15b82a83d0f9e05b96a4681"
         }
       ]
     },
@@ -4276,11 +4324,11 @@
     },
     {
       "name": "effect",
-      "SPDXID": "SPDXRef-Package-effect-3.20.0",
-      "versionInfo": "3.20.0",
+      "SPDXID": "SPDXRef-Package-effect-3.22.6",
+      "versionInfo": "3.22.6",
       "packageFileName": "node_modules/effect",
       "description": "The missing standard library for TypeScript, for writing production-grade software.",
-      "downloadLocation": "https://registry.npmjs.org/effect/-/effect-3.20.0.tgz",
+      "downloadLocation": "https://registry.npmjs.org/effect/-/effect-3.22.6.tgz",
       "filesAnalyzed": false,
       "homepage": "https://effect.website",
       "licenseDeclared": "MIT",
@@ -4288,13 +4336,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/effect@3.20.0"
+          "referenceLocator": "pkg:npm/effect@3.22.6"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "a8c2df0c9b1cacd1bca7f6b0f88913f56edf823e74678c06e5b2c1cb44f1b31cfc8941e30c890e80edd25745997e741b346d952586f46feac32ccae1338f8aaf"
+          "checksumValue": "f413d15289da2394177e6ec27bae17b8db4b1ae0a73a773fd56b4da21080ac83e6d8c588f41e17ec7e2b6dc175846c516fba42d25f7eeeaa1fb6439f5b4cdf7a"
         }
       ]
     },
@@ -4755,11 +4803,11 @@
     },
     {
       "name": "fast-uri",
-      "SPDXID": "SPDXRef-Package-fast-uri-4.1.4",
-      "versionInfo": "4.1.4",
+      "SPDXID": "SPDXRef-Package-fast-uri-4.2.4",
+      "versionInfo": "4.2.4",
       "packageFileName": "node_modules/fast-uri",
       "description": "Dependency-free RFC 3986 URI toolbox",
-      "downloadLocation": "https://registry.npmjs.org/fast-uri/-/fast-uri-4.1.4.tgz",
+      "downloadLocation": "https://registry.npmjs.org/fast-uri/-/fast-uri-4.2.4.tgz",
       "filesAnalyzed": false,
       "homepage": "https://github.com/fastify/fast-uri",
       "licenseDeclared": "BSD-3-Clause",
@@ -4767,23 +4815,23 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/fast-uri@4.1.4"
+          "referenceLocator": "pkg:npm/fast-uri@4.2.4"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "74e0d7ac8c654bd25276002784850a3a8b0a575a0cb54d95b55c3ced045a1f3ca5e63c4edbdd088b9b4465f09fcdf58d1e2de3296c0149d423d2a232b2175975"
+          "checksumValue": "011adcb6822689b586dbb8653ded0673dddde87c190588a9a9df508675f26334b5d35bca9aac7627fd51f24ce19e7613a61d2e9ad26abbdaea22e62d5436803a"
         }
       ]
     },
     {
       "name": "fastify",
-      "SPDXID": "SPDXRef-Package-fastify-5.12.3",
-      "versionInfo": "5.12.3",
+      "SPDXID": "SPDXRef-Package-fastify-5.12.9",
+      "versionInfo": "5.12.9",
       "packageFileName": "node_modules/fastify",
       "description": "Fast and low overhead web framework, for Node.js",
-      "downloadLocation": "https://registry.npmjs.org/fastify/-/fastify-5.12.3.tgz",
+      "downloadLocation": "https://registry.npmjs.org/fastify/-/fastify-5.12.9.tgz",
       "filesAnalyzed": false,
       "homepage": "https://fastify.dev/",
       "licenseDeclared": "MIT",
@@ -4791,13 +4839,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/fastify@5.12.3"
+          "referenceLocator": "pkg:npm/fastify@5.12.9"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "ade67cc1c7b954d09cb9f22df4056dcd96b72f8bb58fc7ac8a49fb38480758b5694692f947b636f97ce3ef439492fe730dfcd40315d94fa72ee11b74cebdc428"
+          "checksumValue": "c7245c9791d3139f0e86c888549bfab299625bcb52f1d464053aedcba0b7f5f173144db2c77861d4616511a8e605333323d18f68f470e4cda9ea22b2e1cf4f66"
         }
       ]
     },
@@ -4899,11 +4947,11 @@
     },
     {
       "name": "find-my-way",
-      "SPDXID": "SPDXRef-Package-find-my-way-9.9.0",
-      "versionInfo": "9.9.0",
+      "SPDXID": "SPDXRef-Package-find-my-way-9.10.2",
+      "versionInfo": "9.10.2",
       "packageFileName": "node_modules/find-my-way",
       "description": "Crazy fast http radix based router",
-      "downloadLocation": "https://registry.npmjs.org/find-my-way/-/find-my-way-9.9.0.tgz",
+      "downloadLocation": "https://registry.npmjs.org/find-my-way/-/find-my-way-9.10.2.tgz",
       "filesAnalyzed": false,
       "homepage": "https://github.com/delvedor/find-my-way#readme",
       "licenseDeclared": "MIT",
@@ -4911,13 +4959,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/find-my-way@9.9.0"
+          "referenceLocator": "pkg:npm/find-my-way@9.10.2"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "b09b20675b101f6503ba8c0fb8c2a0f1acfb41cf05d239e3f922a415653ff93d31705960579b2481738652a990cce7665ba00b03b021248356c77a850646cb1c"
+          "checksumValue": "81b2ccb939b6155e5089187f78cd2e84be27c8ebdb4aaa9ad8ade601202d908ab1bd8f199a82ce08b31ddacc8b593fd2ca1aef391ec63f138a8ff91c57aa3c6e"
         }
       ]
     },
@@ -5907,11 +5955,11 @@
     },
     {
       "name": "nanoid",
-      "SPDXID": "SPDXRef-Package-nanoid-3.3.18",
-      "versionInfo": "3.3.18",
+      "SPDXID": "SPDXRef-Package-nanoid-3.3.20",
+      "versionInfo": "3.3.20",
       "packageFileName": "node_modules/nanoid",
       "description": "A tiny (116 bytes), secure URL-friendly unique string ID generator",
-      "downloadLocation": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.18.tgz",
+      "downloadLocation": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz",
       "filesAnalyzed": false,
       "homepage": "NOASSERTION",
       "licenseDeclared": "MIT",
@@ -5919,13 +5967,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/nanoid@3.3.18"
+          "referenceLocator": "pkg:npm/nanoid@3.3.20"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "0d38383096c631691f8ba55915d36ddbf71a31b432e0ebbe3a9fe1250bc611672755fa00d5003ec7344a033c3d8c3ebe19538e798aff98872e0d276e83a17afb"
+          "checksumValue": "b8a760d86dc63422909fd6f260ea716c6aab4f67c63b9291b7927ff1bde9a24f2b4faab119617a871332262118b407fe155c98b83f6145a0ea5f9b8f15827865"
         }
       ]
     },
@@ -5979,11 +6027,11 @@
     },
     {
       "name": "next",
-      "SPDXID": "SPDXRef-Package-next-16.3.4",
-      "versionInfo": "16.3.4",
+      "SPDXID": "SPDXRef-Package-next-16.5.1",
+      "versionInfo": "16.5.1",
       "packageFileName": "node_modules/next",
       "description": "The React Framework",
-      "downloadLocation": "https://registry.npmjs.org/next/-/next-16.3.4.tgz",
+      "downloadLocation": "https://registry.npmjs.org/next/-/next-16.5.1.tgz",
       "filesAnalyzed": false,
       "homepage": "https://nextjs.org",
       "licenseDeclared": "MIT",
@@ -5991,13 +6039,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/next@16.3.4"
+          "referenceLocator": "pkg:npm/next@16.5.1"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "fd9b5fe827911fe7a311752b62da88e20912eba785207b92c2a8bad1181ca562a8771159c76fdda9508c281c082df0075d0f85d5bd6f02e7608f79a7c6ab6820"
+          "checksumValue": "c46c5f3f3f7e6040a9fc273d6b229a218bc027d42fb0721c237108d9d7df5f47f85d137a2494ce1aecacef3655bd03df6020b9b6eadac30f6a7e9523ae11821f"
         }
       ]
     },
@@ -6051,11 +6099,11 @@
     },
     {
       "name": "nodemailer",
-      "SPDXID": "SPDXRef-Package-nodemailer-10.0.1",
-      "versionInfo": "10.0.1",
+      "SPDXID": "SPDXRef-Package-nodemailer-10.6.6",
+      "versionInfo": "10.6.6",
       "packageFileName": "node_modules/nodemailer",
       "description": "Easy as cake e-mail sending from your Node.js applications",
-      "downloadLocation": "https://registry.npmjs.org/nodemailer/-/nodemailer-10.0.1.tgz",
+      "downloadLocation": "https://registry.npmjs.org/nodemailer/-/nodemailer-10.6.6.tgz",
       "filesAnalyzed": false,
       "homepage": "https://nodemailer.com/",
       "licenseDeclared": "MIT-0",
@@ -6063,13 +6111,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/nodemailer@10.0.1"
+          "referenceLocator": "pkg:npm/nodemailer@10.6.6"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "73e814f5c2fd1cb0dac77be3c4bf3c916fba34e81db44516699f8052dc5d251e8b2e17f49067422c4c687fbca2296ef374ef447d70922209a11b216650cd2661"
+          "checksumValue": "1311ad812072688edcb15ea22cb972146311a3c73dc6f551fa9f33be782e238fe7763207a40892940de62bb1ba186ce5e8890252f76dda26d49dfe12043387a0"
         }
       ]
     },
@@ -6578,11 +6626,11 @@
     },
     {
       "name": "postcss",
-      "SPDXID": "SPDXRef-Package-postcss-8.5.28",
-      "versionInfo": "8.5.28",
+      "SPDXID": "SPDXRef-Package-postcss-8.5.35",
+      "versionInfo": "8.5.35",
       "packageFileName": "node_modules/postcss",
       "description": "Tool for transforming styles with JS plugins",
-      "downloadLocation": "https://registry.npmjs.org/postcss/-/postcss-8.5.28.tgz",
+      "downloadLocation": "https://registry.npmjs.org/postcss/-/postcss-8.5.35.tgz",
       "filesAnalyzed": false,
       "homepage": "https://postcss.org/",
       "licenseDeclared": "MIT",
@@ -6590,13 +6638,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/postcss@8.5.28"
+          "referenceLocator": "pkg:npm/postcss@8.5.35"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "451bb3a83b6de58f61deabb3e615a12be4cf9ec995b3a5b0494e8b90931e6381ecb54103b984c6f1425275ac0c4739b302d57e284a06f0ddd0836a8bcb9bccfc"
+          "checksumValue": "05c3b60084eb99c2cc4fd13a78f31e3c5d9bf3320eddb0d0af07288e7099167709d15e5c7484d2d3d4ce493ee68f5c26fe508230f9b0918517de4639cdd2e27c"
         }
       ]
     },
@@ -7370,11 +7418,11 @@
     },
     {
       "name": "rolldown",
-      "SPDXID": "SPDXRef-Package-rolldown-1.2.7",
-      "versionInfo": "1.2.7",
+      "SPDXID": "SPDXRef-Package-rolldown-1.4.0",
+      "versionInfo": "1.4.0",
       "packageFileName": "node_modules/rolldown",
       "description": "Fast JavaScript/TypeScript bundler in Rust with Rollup-compatible API.",
-      "downloadLocation": "https://registry.npmjs.org/rolldown/-/rolldown-1.2.7.tgz",
+      "downloadLocation": "https://registry.npmjs.org/rolldown/-/rolldown-1.4.0.tgz",
       "filesAnalyzed": false,
       "homepage": "https://rolldown.rs/",
       "licenseDeclared": "MIT",
@@ -7382,13 +7430,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/rolldown@1.2.7"
+          "referenceLocator": "pkg:npm/rolldown@1.4.0"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "83412d2ef0634d407b8e1c95d12fd30aea77bff5d2565e39bd42066ce194e103e2ca34de9c27b898ab85bd6f5f1206264b6168e36014b2c46636e33389776b8a"
+          "checksumValue": "4daf2c98b76d855a616fa666972bf8622b2a0e22180c46c1ab562b79d38a29e676062036d2240d7571f63b1ea4f32d20faca87dc93aee3aaef9da5363263bc9d"
         }
       ]
     },
@@ -7562,11 +7610,11 @@
     },
     {
       "name": "semver",
-      "SPDXID": "SPDXRef-Package-semver-7.8.5",
-      "versionInfo": "7.8.5",
+      "SPDXID": "SPDXRef-Package-semver-7.8.6",
+      "versionInfo": "7.8.6",
       "packageFileName": "node_modules/semver",
       "description": "The semantic version parser used by npm.",
-      "downloadLocation": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
+      "downloadLocation": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
       "filesAnalyzed": false,
       "homepage": "NOASSERTION",
       "licenseDeclared": "ISC",
@@ -7574,13 +7622,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/semver@7.8.5"
+          "referenceLocator": "pkg:npm/semver@7.8.6"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "63bfca0ec6fc2e3a28669c1aa86cae94ee8342592c8029dc7211c693eb19218e1206f52870c044147e54af57c8e1d57e26f974c3a723bee71a222e34a6e462a0"
+          "checksumValue": "f65a52494e0c972de6aedaeec0bb3578b2bafa0cdbcea78117044d8c88c4fbd2ee0e959d61cb6b4254377a3d489608bb8249e9b134673e82cff03a421ea1c827"
         }
       ]
     },
@@ -7610,11 +7658,11 @@
     },
     {
       "name": "sharp",
-      "SPDXID": "SPDXRef-Package-sharp-0.35.4",
-      "versionInfo": "0.35.4",
+      "SPDXID": "SPDXRef-Package-sharp-0.35.6",
+      "versionInfo": "0.35.6",
       "packageFileName": "node_modules/sharp",
       "description": "High performance Node.js image processing, the fastest module to resize JPEG, PNG, WebP, GIF, AVIF and TIFF images",
-      "downloadLocation": "https://registry.npmjs.org/sharp/-/sharp-0.35.4.tgz",
+      "downloadLocation": "https://registry.npmjs.org/sharp/-/sharp-0.35.6.tgz",
       "filesAnalyzed": false,
       "homepage": "https://sharp.pixelplumbing.com",
       "licenseDeclared": "Apache-2.0",
@@ -7622,13 +7670,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/sharp@0.35.4"
+          "referenceLocator": "pkg:npm/sharp@0.35.6"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "9fefbc5d6723fa308eaf620e97b87c2db2a71810d8e1a3db9a9acc38d04d15d9f42265eaa4656fe739620ecd15f476e66c240ba5bba8d9e8fdac0a0e413bcc0c"
+          "checksumValue": "e8c4f1dbf0622ad288aa6606e3d468be36b0f694a4fc233cc380f2ea03023c52b0f99a4afe2730209427106964233091f874b86ab501cf134ceac13d0a037278"
         }
       ]
     },
@@ -7826,11 +7874,11 @@
     },
     {
       "name": "source-map-js",
-      "SPDXID": "SPDXRef-Package-source-map-js-1.2.1",
-      "versionInfo": "1.2.1",
+      "SPDXID": "SPDXRef-Package-source-map-js-1.3.0",
+      "versionInfo": "1.3.0",
       "packageFileName": "node_modules/source-map-js",
       "description": "Generates and consumes source maps",
-      "downloadLocation": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz",
+      "downloadLocation": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz",
       "filesAnalyzed": false,
       "homepage": "https://github.com/7rulnik/source-map-js",
       "licenseDeclared": "BSD-3-Clause",
@@ -7838,13 +7886,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/source-map-js@1.2.1"
+          "referenceLocator": "pkg:npm/source-map-js@1.3.0"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "51758c2a12cec1529bef6f0852d40f5f17d853ebac7726ed52b2bff2e184f0240cbeb84ea70bf30c1c23d108522fb31073bbc8b084811bc550f3e203431a5f40"
+          "checksumValue": "a5d5157c859c2b490280af37d626ea9190dc2fb23dce58e33aed134059c0f9f890eb2d4262a601ed19133871cee39146320e4ffccbe4ffee13a10ee001800be5"
         }
       ]
     },
@@ -8233,11 +8281,11 @@
     },
     {
       "name": "tinyrainbow",
-      "SPDXID": "SPDXRef-Package-tinyrainbow-3.1.1",
-      "versionInfo": "3.1.1",
+      "SPDXID": "SPDXRef-Package-tinyrainbow-3.2.1",
+      "versionInfo": "3.2.1",
       "packageFileName": "node_modules/tinyrainbow",
       "description": "A small library to print colourful messages.",
-      "downloadLocation": "https://registry.npmjs.org/tinyrainbow/-/tinyrainbow-3.1.1.tgz",
+      "downloadLocation": "https://registry.npmjs.org/tinyrainbow/-/tinyrainbow-3.2.1.tgz",
       "filesAnalyzed": false,
       "homepage": "https://github.com/tinylibs/tinyrainbow#readme",
       "licenseDeclared": "MIT",
@@ -8245,13 +8293,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/tinyrainbow@3.1.1"
+          "referenceLocator": "pkg:npm/tinyrainbow@3.2.1"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "c9abbcc89753b7df3d326d0177fdb7e909f31223dfdb12cb4ea51945424ea3fdc2074efc2d2c337a2df8dc382d25599f24a244dd3308358d6ee36490b0fea65f"
+          "checksumValue": "af7c9497258ad98f78db118fc28ece39bd10b1bebf5ed15f7326716c26ef1e3860e41b328db5b069622bb9b9cea6bcd3db6689428e49802e02851960e80b1c80"
         }
       ]
     },
@@ -8377,11 +8425,11 @@
     },
     {
       "name": "undici",
-      "SPDXID": "SPDXRef-Package-undici-7.29.1",
-      "versionInfo": "7.29.1",
+      "SPDXID": "SPDXRef-Package-undici-7.30.5",
+      "versionInfo": "7.30.5",
       "packageFileName": "node_modules/undici",
       "description": "An HTTP/1.1 client, written from scratch for Node.js",
-      "downloadLocation": "https://registry.npmjs.org/undici/-/undici-7.29.1.tgz",
+      "downloadLocation": "https://registry.npmjs.org/undici/-/undici-7.30.5.tgz",
       "filesAnalyzed": false,
       "homepage": "https://undici.nodejs.org",
       "licenseDeclared": "MIT",
@@ -8389,13 +8437,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/undici@7.29.1"
+          "referenceLocator": "pkg:npm/undici@7.30.5"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "45838d5b631e69f81896454e2982a403f020ec1997aa021609af2dd66d09731ad083da48f6512a46100eaee38109b02884e6bf824085fa23e2f61ae0bd3ceee9"
+          "checksumValue": "8b743bcf2a95faa3b0552594b482ebd265d342dd2851ebc5a1b6f208a890d8c64a818b9f6de978f91b5d4dc7ef16df3d83490868b913cee62c35936b50d9f01c"
         }
       ]
     },
@@ -8545,11 +8593,11 @@
     },
     {
       "name": "vite",
-      "SPDXID": "SPDXRef-Package-vite-8.2.2",
-      "versionInfo": "8.2.2",
+      "SPDXID": "SPDXRef-Package-vite-8.4.2",
+      "versionInfo": "8.4.2",
       "packageFileName": "node_modules/vite",
       "description": "Native-ESM powered web dev build tool",
-      "downloadLocation": "https://registry.npmjs.org/vite/-/vite-8.2.2.tgz",
+      "downloadLocation": "https://registry.npmjs.org/vite/-/vite-8.4.2.tgz",
       "filesAnalyzed": false,
       "homepage": "https://vite.dev",
       "licenseDeclared": "MIT",
@@ -8557,13 +8605,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/vite@8.2.2"
+          "referenceLocator": "pkg:npm/vite@8.4.2"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "70528b57f3d18005252119b95a332327cea3adfb73a6a7201fe52cf834bc988dc20cd887df45a1af3f2e1cbdfe30e2cf020a9b30102a59d00702984e00cfb3fd"
+          "checksumValue": "7787421ef7f02022a020c86333fcfb8de0dc9346fc8bf5b1fa05d728d3de27f9168b0b2c77c6f47ae1d5495d405cf25f9d3fd671321ac6cb9e5817a67b1529cf"
         }
       ]
     },
@@ -8617,11 +8665,11 @@
     },
     {
       "name": "vitest",
-      "SPDXID": "SPDXRef-Package-vitest-4.1.11",
-      "versionInfo": "4.1.11",
+      "SPDXID": "SPDXRef-Package-vitest-4.1.12",
+      "versionInfo": "4.1.12",
       "packageFileName": "node_modules/vitest",
       "description": "Next generation testing framework powered by Vite",
-      "downloadLocation": "https://registry.npmjs.org/vitest/-/vitest-4.1.11.tgz",
+      "downloadLocation": "https://registry.npmjs.org/vitest/-/vitest-4.1.12.tgz",
       "filesAnalyzed": false,
       "homepage": "https://vitest.dev",
       "licenseDeclared": "MIT",
@@ -8629,13 +8677,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/vitest@4.1.11"
+          "referenceLocator": "pkg:npm/vitest@4.1.12"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "7e1002acd5d489d21b19206be4595bb8190eed5582d59c8b9740cee025360eb42800fc57f3862cc6cf877864298a2e656565754388016534eee3d985f80e8477"
+          "checksumValue": "e5e59dcf6c9bdda8f1585dc2f02e138e45e5ec51a6de7d84fd595acc02eb407ccaee760c486167099b68d1b6cf365efb03090e6552e4d189c101e8d4bb436258"
         }
       ]
     },
@@ -8809,11 +8857,11 @@
     },
     {
       "name": "zod",
-      "SPDXID": "SPDXRef-Package-zod-4.5.4",
-      "versionInfo": "4.5.4",
+      "SPDXID": "SPDXRef-Package-zod-4.6.7",
+      "versionInfo": "4.6.7",
       "packageFileName": "node_modules/zod",
       "description": "TypeScript-first schema declaration and validation library with static type inference",
-      "downloadLocation": "https://registry.npmjs.org/zod/-/zod-4.5.4.tgz",
+      "downloadLocation": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
       "filesAnalyzed": false,
       "homepage": "https://zod.dev",
       "licenseDeclared": "MIT",
@@ -8821,13 +8869,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/zod@4.5.4"
+          "referenceLocator": "pkg:npm/zod@4.6.7"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "b02f79b53e621c71fd82da63e80f35921f8d11a44050537eaa550f0d46d17ce32f35fe50081aac6f75a0be7a55b4ae58fb851f03a2aab9fa2db93bcc1a24e5b0"
+          "checksumValue": "83c5b60f6914e9af2e9ed734e777d7d6e5412b333bcaa0315bfdf3c24f37fba472176f9228eb95f9cd30043854c335753da19aa66647fab99c5333dffb7086c2"
         }
       ]
     }
@@ -8884,7 +8932,7 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-fastify-5.12.3",
+      "spdxElementId": "SPDXRef-Package-fastify-5.12.9",
       "relatedSpdxElement": "SPDXRef-Package-musclescout-1.1.0",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -8899,12 +8947,12 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-next-16.3.4",
+      "spdxElementId": "SPDXRef-Package-next-16.5.1",
       "relatedSpdxElement": "SPDXRef-Package-musclescout-1.1.0",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-nodemailer-10.0.1",
+      "spdxElementId": "SPDXRef-Package-nodemailer-10.6.6",
       "relatedSpdxElement": "SPDXRef-Package-musclescout-1.1.0",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -8929,7 +8977,7 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-zod-4.5.4",
+      "spdxElementId": "SPDXRef-Package-zod-4.6.7",
       "relatedSpdxElement": "SPDXRef-Package-musclescout-1.1.0",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -8999,7 +9047,7 @@
       "relationshipType": "DEV_DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vitest-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vitest-4.1.12",
       "relatedSpdxElement": "SPDXRef-Package-musclescout-1.1.0",
       "relationshipType": "DEV_DEPENDENCY_OF"
     },
@@ -9024,7 +9072,7 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-fast-uri-4.1.4",
+      "spdxElementId": "SPDXRef-Package-fast-uri-4.2.4",
       "relatedSpdxElement": "SPDXRef-Package-fastify.ajv-compiler-4.0.6",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -9074,8 +9122,8 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-img.sharp-libvips-darwin-arm64-1.3.3",
-      "relatedSpdxElement": "SPDXRef-Package-img.sharp-darwin-arm64-0.35.4",
+      "spdxElementId": "SPDXRef-Package-img.sharp-libvips-darwin-arm64-1.3.5",
+      "relatedSpdxElement": "SPDXRef-Package-img.sharp-darwin-arm64-0.35.6",
       "relationshipType": "OPTIONAL_DEPENDENCY_OF"
     },
     {
@@ -9107,6 +9155,11 @@
       "spdxElementId": "SPDXRef-Package-jridgewell.sourcemap-codec-1.6.0",
       "relatedSpdxElement": "SPDXRef-Package-jridgewell.trace-mapping-0.3.31",
       "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-next.safe-image-optimization-darwin-arm64-0.0.5",
+      "relatedSpdxElement": "SPDXRef-Package-next.safe-image-optimization-0.0.5",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-playwright-1.63.0",
@@ -9149,7 +9202,7 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-effect-3.20.0",
+      "spdxElementId": "SPDXRef-Package-effect-3.22.6",
       "relatedSpdxElement": "SPDXRef-Package-prisma.config-7.10.0",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -9959,11 +10012,6 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tslib-2.8.1",
-      "relatedSpdxElement": "SPDXRef-Package-swc.helpers-0.5.23",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-jridgewell.remapping-2.3.5",
       "relatedSpdxElement": "SPDXRef-Package-tailwindcss.node-4.3.3",
       "relationshipType": "DEPENDENCY_OF"
@@ -9989,7 +10037,7 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-source-map-js-1.2.1",
+      "spdxElementId": "SPDXRef-Package-source-map-js-1.3.0",
       "relatedSpdxElement": "SPDXRef-Package-tailwindcss.node-4.3.3",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -10009,7 +10057,7 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-postcss-8.5.28",
+      "spdxElementId": "SPDXRef-Package-postcss-8.5.35",
       "relatedSpdxElement": "SPDXRef-Package-tailwindcss.postcss-4.3.3",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -10345,102 +10393,102 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-standard-schema.spec-1.1.0",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.expect-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.expect-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-types.chai-5.2.3",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.expect-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.expect-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-chai-6.2.2",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.expect-4.1.11",
+      "spdxElementId": "SPDXRef-Package-chai-6.3.0",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.expect-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tinyrainbow-3.1.1",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.expect-4.1.11",
+      "spdxElementId": "SPDXRef-Package-tinyrainbow-3.2.1",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.expect-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vitest.spy-4.1.11",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.expect-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vitest.spy-4.1.12",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.expect-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vitest.utils-4.1.11",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.expect-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vitest.utils-4.1.12",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.expect-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vite-8.2.2",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.mocker-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vite-8.4.2",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.mocker-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-estree-walker-3.0.3",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.mocker-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.mocker-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-magic-string-0.30.21",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.mocker-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.mocker-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vitest.spy-4.1.11",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.mocker-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vitest.spy-4.1.12",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.mocker-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tinyrainbow-3.1.1",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.pretty-format-4.1.11",
+      "spdxElementId": "SPDXRef-Package-tinyrainbow-3.2.1",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.pretty-format-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-pathe-2.0.3",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.runner-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.runner-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vitest.utils-4.1.11",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.runner-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vitest.utils-4.1.12",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.runner-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-magic-string-0.30.21",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.snapshot-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.snapshot-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-pathe-2.0.3",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.snapshot-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.snapshot-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vitest.pretty-format-4.1.11",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.snapshot-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vitest.pretty-format-4.1.12",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.snapshot-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vitest.utils-4.1.11",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.snapshot-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vitest.utils-4.1.12",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.snapshot-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-convert-source-map-2.0.0",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.utils-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.utils-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tinyrainbow-3.1.1",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.utils-4.1.11",
+      "spdxElementId": "SPDXRef-Package-tinyrainbow-3.2.1",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.utils-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vitest.pretty-format-4.1.11",
-      "relatedSpdxElement": "SPDXRef-Package-vitest.utils-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vitest.pretty-format-4.1.12",
+      "relatedSpdxElement": "SPDXRef-Package-vitest.utils-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
@@ -10449,7 +10497,7 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-fast-uri-3.1.7",
+      "spdxElementId": "SPDXRef-Package-fast-uri-3.1.9",
       "relatedSpdxElement": "SPDXRef-Package-ajv-8.20.0",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -10654,7 +10702,7 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-undici-7.29.1",
+      "spdxElementId": "SPDXRef-Package-undici-7.30.5",
       "relatedSpdxElement": "SPDXRef-Package-cheerio-1.2.0",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -10674,7 +10722,7 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-css-what-6.2.2",
+      "spdxElementId": "SPDXRef-Package-css-what-8.1.0",
       "relatedSpdxElement": "SPDXRef-Package-cheerio-select-2.1.0",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -10700,17 +10748,17 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-path-key-3.1.1",
-      "relatedSpdxElement": "SPDXRef-Package-cross-spawn-7.0.6",
+      "relatedSpdxElement": "SPDXRef-Package-cross-spawn-7.1.2",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-shebang-command-2.0.0",
-      "relatedSpdxElement": "SPDXRef-Package-cross-spawn-7.0.6",
+      "relatedSpdxElement": "SPDXRef-Package-cross-spawn-7.1.2",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-which-2.0.2",
-      "relatedSpdxElement": "SPDXRef-Package-cross-spawn-7.0.6",
+      "relatedSpdxElement": "SPDXRef-Package-cross-spawn-7.1.2",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
@@ -10719,7 +10767,7 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-css-what-6.2.2",
+      "spdxElementId": "SPDXRef-Package-css-what-8.1.0",
       "relatedSpdxElement": "SPDXRef-Package-css-select-5.2.2",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -10845,12 +10893,12 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-standard-schema.spec-1.1.0",
-      "relatedSpdxElement": "SPDXRef-Package-effect-3.20.0",
+      "relatedSpdxElement": "SPDXRef-Package-effect-3.22.6",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-fast-check-3.23.2",
-      "relatedSpdxElement": "SPDXRef-Package-effect-3.20.0",
+      "relatedSpdxElement": "SPDXRef-Package-effect-3.22.6",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
@@ -10884,7 +10932,7 @@
       "relationshipType": "OPTIONAL_DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-types.estree-1.0.9",
+      "spdxElementId": "SPDXRef-Package-types.estree-1.0.11",
       "relatedSpdxElement": "SPDXRef-Package-estree-walker-3.0.3",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -10909,7 +10957,7 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-fast-uri-4.1.4",
+      "spdxElementId": "SPDXRef-Package-fast-uri-4.2.4",
       "relatedSpdxElement": "SPDXRef-Package-fast-json-stringify-7.0.1",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -10930,77 +10978,77 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-fastify.ajv-compiler-4.0.6",
-      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.3",
+      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.9",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-fastify.error-4.2.0",
-      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.3",
+      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.9",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-fastify.fast-json-stringify-compiler-5.1.0",
-      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.3",
+      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.9",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-fastify.proxy-addr-5.1.0",
-      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.3",
+      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.9",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-abstract-logging-2.0.1",
-      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.3",
+      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.9",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-avvio-9.3.0",
-      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.3",
+      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.9",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-fast-json-stringify-7.0.1",
-      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.3",
+      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.9",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-find-my-way-9.9.0",
-      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.3",
+      "spdxElementId": "SPDXRef-Package-find-my-way-9.10.2",
+      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.9",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-light-my-request-6.6.0",
-      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.3",
+      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.9",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-pino-10.3.1",
-      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.3",
+      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.9",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-process-warning-5.1.0",
-      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.3",
+      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.9",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-rfdc-1.4.1",
-      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.3",
+      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.9",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-secure-json-parse-4.1.0",
-      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.3",
+      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.9",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-semver-7.8.5",
-      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.3",
+      "spdxElementId": "SPDXRef-Package-semver-7.8.6",
+      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.9",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-toad-cache-3.7.4",
-      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.3",
+      "relatedSpdxElement": "SPDXRef-Package-fastify-5.12.9",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
@@ -11015,21 +11063,21 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-fast-deep-equal-3.1.3",
-      "relatedSpdxElement": "SPDXRef-Package-find-my-way-9.9.0",
+      "relatedSpdxElement": "SPDXRef-Package-find-my-way-9.10.2",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-fast-querystring-1.1.2",
-      "relatedSpdxElement": "SPDXRef-Package-find-my-way-9.9.0",
+      "relatedSpdxElement": "SPDXRef-Package-find-my-way-9.10.2",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-safe-regex2-5.1.1",
-      "relatedSpdxElement": "SPDXRef-Package-find-my-way-9.9.0",
+      "relatedSpdxElement": "SPDXRef-Package-find-my-way-9.10.2",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cross-spawn-7.0.6",
+      "spdxElementId": "SPDXRef-Package-cross-spawn-7.1.2",
       "relatedSpdxElement": "SPDXRef-Package-foreground-child-3.3.1",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -11180,61 +11228,66 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-react-19.2.8",
-      "relatedSpdxElement": "SPDXRef-Package-next-16.3.4",
+      "relatedSpdxElement": "SPDXRef-Package-next-16.5.1",
       "relationshipType": "PREREQUISITE_FOR"
     },
     {
       "spdxElementId": "SPDXRef-Package-react-dom-19.2.8",
-      "relatedSpdxElement": "SPDXRef-Package-next-16.3.4",
+      "relatedSpdxElement": "SPDXRef-Package-next-16.5.1",
       "relationshipType": "PREREQUISITE_FOR"
     },
     {
       "spdxElementId": "SPDXRef-Package-playwright.test-1.63.0",
-      "relatedSpdxElement": "SPDXRef-Package-next-16.3.4",
+      "relatedSpdxElement": "SPDXRef-Package-next-16.5.1",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-next.env-16.3.4",
-      "relatedSpdxElement": "SPDXRef-Package-next-16.3.4",
+      "spdxElementId": "SPDXRef-Package-next.env-16.5.1",
+      "relatedSpdxElement": "SPDXRef-Package-next-16.5.1",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-swc.helpers-0.5.23",
-      "relatedSpdxElement": "SPDXRef-Package-next-16.3.4",
+      "spdxElementId": "SPDXRef-Package-next.safe-image-optimization-0.0.5",
+      "relatedSpdxElement": "SPDXRef-Package-next-16.5.1",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-swc.helpers-0.5.24",
+      "relatedSpdxElement": "SPDXRef-Package-next-16.5.1",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-baseline-browser-mapping-2.11.21",
-      "relatedSpdxElement": "SPDXRef-Package-next-16.3.4",
+      "relatedSpdxElement": "SPDXRef-Package-next-16.5.1",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-caniuse-lite-1.0.30001810",
-      "relatedSpdxElement": "SPDXRef-Package-next-16.3.4",
+      "relatedSpdxElement": "SPDXRef-Package-next-16.5.1",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-postcss-8.5.23",
-      "relatedSpdxElement": "SPDXRef-Package-next-16.3.4",
+      "relatedSpdxElement": "SPDXRef-Package-next-16.5.1",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-styled-jsx-5.1.6",
-      "relatedSpdxElement": "SPDXRef-Package-next-16.3.4",
+      "relatedSpdxElement": "SPDXRef-Package-next-16.5.1",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-sharp-0.35.4",
-      "relatedSpdxElement": "SPDXRef-Package-next-16.3.4",
+      "spdxElementId": "SPDXRef-Package-sharp-0.35.6",
+      "relatedSpdxElement": "SPDXRef-Package-next-16.5.1",
       "relationshipType": "OPTIONAL_DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-next.swc-darwin-arm64-16.3.4",
-      "relatedSpdxElement": "SPDXRef-Package-next-16.3.4",
+      "spdxElementId": "SPDXRef-Package-next.swc-darwin-arm64-16.5.1",
+      "relatedSpdxElement": "SPDXRef-Package-next-16.5.1",
       "relationshipType": "OPTIONAL_DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-nanoid-3.3.18",
+      "spdxElementId": "SPDXRef-Package-nanoid-3.3.20",
       "relatedSpdxElement": "SPDXRef-Package-postcss-8.5.23",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -11244,12 +11297,12 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-source-map-js-1.2.1",
+      "spdxElementId": "SPDXRef-Package-source-map-js-1.3.0",
       "relatedSpdxElement": "SPDXRef-Package-postcss-8.5.23",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-semver-7.8.5",
+      "spdxElementId": "SPDXRef-Package-semver-7.8.6",
       "relatedSpdxElement": "SPDXRef-Package-node-abi-3.96.0",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -11364,18 +11417,18 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-nanoid-3.3.18",
-      "relatedSpdxElement": "SPDXRef-Package-postcss-8.5.28",
+      "spdxElementId": "SPDXRef-Package-nanoid-3.3.20",
+      "relatedSpdxElement": "SPDXRef-Package-postcss-8.5.35",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-picocolors-1.1.1",
-      "relatedSpdxElement": "SPDXRef-Package-postcss-8.5.28",
+      "relatedSpdxElement": "SPDXRef-Package-postcss-8.5.35",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-source-map-js-1.2.1",
-      "relatedSpdxElement": "SPDXRef-Package-postcss-8.5.28",
+      "spdxElementId": "SPDXRef-Package-source-map-js-1.3.0",
+      "relatedSpdxElement": "SPDXRef-Package-postcss-8.5.35",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
@@ -11644,18 +11697,18 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-oxc-project.types-0.148.0",
-      "relatedSpdxElement": "SPDXRef-Package-rolldown-1.2.7",
+      "spdxElementId": "SPDXRef-Package-oxc-project.types-0.161.0",
+      "relatedSpdxElement": "SPDXRef-Package-rolldown-1.4.0",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-rolldown.pluginutils-1.0.1",
-      "relatedSpdxElement": "SPDXRef-Package-rolldown-1.2.7",
+      "spdxElementId": "SPDXRef-Package-rolldown.pluginutils-1.1.2",
+      "relatedSpdxElement": "SPDXRef-Package-rolldown-1.4.0",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-rolldown.binding-darwin-arm64-1.2.7",
-      "relatedSpdxElement": "SPDXRef-Package-rolldown-1.2.7",
+      "spdxElementId": "SPDXRef-Package-rolldown.binding-darwin-arm64-1.4.0",
+      "relatedSpdxElement": "SPDXRef-Package-rolldown-1.4.0",
       "relationshipType": "OPTIONAL_DEPENDENCY_OF"
     },
     {
@@ -11670,27 +11723,27 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-img.colour-1.1.0",
-      "relatedSpdxElement": "SPDXRef-Package-sharp-0.35.4",
+      "relatedSpdxElement": "SPDXRef-Package-sharp-0.35.6",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-detect-libc-2.1.2",
-      "relatedSpdxElement": "SPDXRef-Package-sharp-0.35.4",
+      "relatedSpdxElement": "SPDXRef-Package-sharp-0.35.6",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-semver-7.8.5",
-      "relatedSpdxElement": "SPDXRef-Package-sharp-0.35.4",
+      "spdxElementId": "SPDXRef-Package-semver-7.8.6",
+      "relatedSpdxElement": "SPDXRef-Package-sharp-0.35.6",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-img.sharp-darwin-arm64-0.35.4",
-      "relatedSpdxElement": "SPDXRef-Package-sharp-0.35.4",
+      "spdxElementId": "SPDXRef-Package-img.sharp-darwin-arm64-0.35.6",
+      "relatedSpdxElement": "SPDXRef-Package-sharp-0.35.6",
       "relationshipType": "OPTIONAL_DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-img.sharp-libvips-darwin-arm64-1.3.3",
-      "relatedSpdxElement": "SPDXRef-Package-sharp-0.35.4",
+      "spdxElementId": "SPDXRef-Package-img.sharp-libvips-darwin-arm64-1.3.5",
+      "relatedSpdxElement": "SPDXRef-Package-sharp-0.35.6",
       "relationshipType": "OPTIONAL_DEPENDENCY_OF"
     },
     {
@@ -11860,52 +11913,52 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-types.node-22.20.1",
-      "relatedSpdxElement": "SPDXRef-Package-vite-8.2.2",
+      "relatedSpdxElement": "SPDXRef-Package-vite-8.4.2",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-esbuild-0.28.2",
-      "relatedSpdxElement": "SPDXRef-Package-vite-8.2.2",
+      "relatedSpdxElement": "SPDXRef-Package-vite-8.4.2",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-jiti-2.7.0",
-      "relatedSpdxElement": "SPDXRef-Package-vite-8.2.2",
+      "relatedSpdxElement": "SPDXRef-Package-vite-8.4.2",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-tsx-4.23.13",
-      "relatedSpdxElement": "SPDXRef-Package-vite-8.2.2",
+      "relatedSpdxElement": "SPDXRef-Package-vite-8.4.2",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-lightningcss-1.33.0",
-      "relatedSpdxElement": "SPDXRef-Package-vite-8.2.2",
+      "relatedSpdxElement": "SPDXRef-Package-vite-8.4.2",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-picomatch-4.0.7",
-      "relatedSpdxElement": "SPDXRef-Package-vite-8.2.2",
+      "relatedSpdxElement": "SPDXRef-Package-vite-8.4.2",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-postcss-8.5.28",
-      "relatedSpdxElement": "SPDXRef-Package-vite-8.2.2",
+      "spdxElementId": "SPDXRef-Package-postcss-8.5.35",
+      "relatedSpdxElement": "SPDXRef-Package-vite-8.4.2",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-rolldown-1.2.7",
-      "relatedSpdxElement": "SPDXRef-Package-vite-8.2.2",
+      "spdxElementId": "SPDXRef-Package-rolldown-1.4.0",
+      "relatedSpdxElement": "SPDXRef-Package-vite-8.4.2",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-tinyglobby-0.2.17",
-      "relatedSpdxElement": "SPDXRef-Package-vite-8.2.2",
+      "relatedSpdxElement": "SPDXRef-Package-vite-8.4.2",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-fsevents-2.3.3",
-      "relatedSpdxElement": "SPDXRef-Package-vite-8.2.2",
+      "relatedSpdxElement": "SPDXRef-Package-vite-8.4.2",
       "relationshipType": "OPTIONAL_DEPENDENCY_OF"
     },
     {
@@ -11920,107 +11973,107 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-types.node-22.20.1",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-es-module-lexer-2.3.2",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-expect-type-1.4.0",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-magic-string-0.30.21",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-obug-2.1.4",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-pathe-2.0.3",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-picomatch-4.0.7",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-std-env-4.2.0",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-tinybench-2.9.0",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-tinyexec-1.3.1",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-tinyglobby-0.2.17",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tinyrainbow-3.1.1",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "spdxElementId": "SPDXRef-Package-tinyrainbow-3.2.1",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vite-8.2.2",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vite-8.4.2",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-why-is-node-running-2.3.0",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vitest.expect-4.1.11",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vitest.expect-4.1.12",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vitest.mocker-4.1.11",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vitest.pretty-format-4.1.12",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vitest.pretty-format-4.1.11",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vitest.mocker-4.1.12",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vitest.runner-4.1.11",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vitest.snapshot-4.1.12",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vitest.spy-4.1.11",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vitest.utils-4.1.12",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vitest.utils-4.1.11",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vitest.runner-4.1.12",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-vitest.snapshot-4.1.11",
-      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.11",
+      "spdxElementId": "SPDXRef-Package-vitest.spy-4.1.12",
+      "relatedSpdxElement": "SPDXRef-Package-vitest-4.1.12",
       "relationshipType": "DEPENDENCY_OF"
     },
     {

@@ -2450,3 +2450,21 @@ td strong {
     width: 100%;
   }
 }
+
+.match-note,
+.offer-list {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  margin-block: 0.45rem;
+  overflow-wrap: anywhere;
+}
+.offer-list > a {
+  display: block;
+  margin-top: 0.45rem;
+  text-decoration: underline;
+}
+.offer-list summary {
+  cursor: pointer;
+  font-weight: 600;
+}

@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import SourceCoverage from "./SourceCoverage";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Switch from "@radix-ui/react-switch";
 import {
@@ -37,6 +38,7 @@ import {
   Menu,
 } from "lucide-react";
 import {
+  DEFAULTS_VERSION,
   defaultSearch,
   emptyWorkspace,
   listingSchema,
@@ -49,8 +51,7 @@ import {
 } from "@/shared/schema";
 import {
   money,
-  matches,
-  searchListings,
+  prepareSearch,
   quickSearch,
   storageKey,
   specFields,
@@ -62,14 +63,22 @@ import { OperationsPanel } from "./OperationsPanel";
 import Photo from "./ListingPhoto";
 import EvidenceTimeline from "./EvidenceTimeline";
 import { webMcpPatchSchema } from "../shared/webmcp";
-import { unpackCatalog } from "../shared/catalog";
-import { projectSnapshot } from "../shared/freshness";
+import { loadPublished, loadDetailPage } from "../shared/published";
+import {
+  projectSnapshot,
+  freshnessProjection,
+  sellerStatusAt,
+} from "../shared/freshness";
 import { apiRequest } from "../shared/api-client";
 import { workspaceSaveQueue } from "../shared/workspace-save";
 import ListingMap from "./ListingMap";
 import TravelControls from "./TravelControls";
-import { travelAtlasSchema } from "../shared/travel-contract";
-import { travelResult, tripDestination, placeKey } from "../shared/travel";
+import {
+  projectTravel,
+  travelQuality,
+  tripDestination,
+  placeKey,
+} from "../shared/travel";
 import { ManualEntry, ReviewedData } from "./WorkspaceTools";
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const empty: Snapshot = {
@@ -96,6 +105,8 @@ const modeNames: Record<Search["mode"], string> = {
   "identity-review": "Identity review",
   "specialty-review": "Specialty claims · review",
   auctions: "Upcoming & live auctions",
+  "auction-review": "Unverified auctions · review",
+  shortlist: "All shortlisted ads",
 };
 const fmtDate = (s: string | null) =>
   s
@@ -197,9 +208,18 @@ export default function MuscleScout() {
     [settings, setSettings] = useState<Record<string, unknown>>({}),
     [busy, setBusy] = useState(false);
   const [viewTime, setViewTime] = useState(Date.now());
+  const routed = useMemo(
+    () => projectTravel(rawData.listings, rawData.travelAtlas),
+    [rawData.listings, rawData.travelAtlas],
+  );
+  // Recheck auction/status boundaries on the viewing clock without re-resolving cities.
+  const project = useMemo(
+    () => freshnessProjection(routed, rawData.freshnessPolicy),
+    [routed, rawData.freshnessPolicy],
+  );
   const data = useMemo(
-    () => projectSnapshot(rawData, viewTime),
-    [rawData, viewTime],
+    () => ({ ...rawData, listings: project(viewTime) }),
+    [project, rawData, viewTime],
   );
   const detail = useMemo(
     () =>
@@ -303,10 +323,24 @@ export default function MuscleScout() {
   async function refresh() {
     if (mode === "connected") {
       const connection = connectionRef.current;
-      const result = await api("/api/snapshot");
-      const nextSettings = await api("/api/settings");
-      const a = await api("/api/alerts");
-      const attempts = await api("/api/delivery-attempts");
+      const secondary = Promise.all([
+        api("/api/alerts"),
+        api("/api/delivery-attempts"),
+      ])
+        .then(([a, d]) => {
+          if (connectionRef.current === connection) {
+            setAlerts(a);
+            setDeliveries(d);
+          }
+        })
+        .catch(() => {
+          if (connectionRef.current === connection)
+            inform("Could not refresh alerts or delivery history.");
+        });
+      const [result, nextSettings] = await Promise.all([
+        api("/api/snapshot"),
+        api("/api/settings"),
+      ]);
       if (connectionRef.current !== connection) return;
       setSettings(nextSettings);
       const configuredHome = nextSettings.home as
@@ -318,8 +352,7 @@ export default function MuscleScout() {
           originLabel: `${configuredHome.city}, ${configuredHome.state}`,
         }));
       setData(result);
-      setAlerts(a);
-      setDeliveries(attempts);
+      await secondary;
     } else if (mode === "sample" && process.env.NODE_ENV === "development") {
       const { sampleListings } = await import("@/shared/sample");
       setData({
@@ -331,18 +364,7 @@ export default function MuscleScout() {
         ],
       });
     } else {
-      let response = await fetch(`${base}/data/catalog.json`, {
-        cache: "no-store",
-      });
-      if (response.status === 404)
-        response = await fetch(`${base}/data/snapshot.json`, {
-          cache: "no-store",
-        });
-      if (!response.ok)
-        throw new Error("Published snapshot could not be loaded.");
-      const result = unpackCatalog<Snapshot>(await response.json());
-      if (result.travelAtlas)
-        result.travelAtlas = travelAtlasSchema.parse(result.travelAtlas);
+      const result = await loadPublished(base);
       if (modeRef.current !== mode) return;
       let manual: Listing[] = [];
       try {
@@ -352,18 +374,13 @@ export default function MuscleScout() {
           .map((l: unknown) => listingSchema.parse(l))
           .filter((l: Listing) => mode === "sample" || !l.isSample);
       } catch {}
-      const observed = result.listings.map((l: unknown) =>
-        listingSchema.parse(l),
-      );
+      const observed = result.listings;
+      const ids = new Set(observed.map((l) => l.id));
       setData({
         ...result,
-        listings: [
-          ...observed,
-          ...manual.filter(
-            (l) => !observed.some((x: Listing) => x.id === l.id),
-          ),
-        ],
+        listings: [...observed, ...manual.filter((l) => !ids.has(l.id))],
       });
+      return result;
     }
   }
   useEffect(() => {
@@ -465,38 +482,44 @@ export default function MuscleScout() {
     const cached = detailCache.current.get(filename);
     const load = cached
       ? Promise.resolve(cached)
-      : fetch(`${base}/data/${filename}`).then(async (r) => {
-          if (!r.ok)
-            throw new Error(
-              "Full source details could not be loaded. Retry by reopening this ad.",
-            );
-          return (await r.json()).map((l: unknown) =>
-            listingSchema.parse(l),
-          ) as Listing[];
-        });
+      : loadDetailPage(base, filename);
     load
-      .then((rows) => {
-        detailCache.current.set(filename, rows);
+      .then(async (rows) => {
         if (!active) return;
+        if (!rows) {
+          // A deployment may retire chunks while a tab is open. Resolve the same
+          // stable ad ID against the new release before requesting its evidence.
+          const next = await refresh();
+          if (!active || !next) return;
+          const replacement = next.listings.find((l) => l.id === id);
+          if (!replacement) {
+            setDetail(null);
+            inform("This ad has left the current export.");
+            return;
+          }
+          if (next.detailFiles?.[id] === filename) {
+            setDetail(null);
+            inform(
+              "Details are temporarily unavailable. Reopen the ad to retry.",
+            );
+            return;
+          }
+          setDetail(replacement);
+          return;
+        }
+        detailCache.current.set(filename, rows);
         const full = rows.find((l) => l.id === id);
-        if (full)
-          setDetail(
-            projectSnapshot(
-              {
-                ...empty,
-                listings: [full],
-                freshnessPolicy: data.freshnessPolicy,
-                travelAtlas: data.travelAtlas,
-              },
-              Date.now(),
-            ).listings[0],
-          );
+        if (!full)
+          throw Error("The requested listing is missing from its detail file.");
+        setDetail(full);
       })
-      .catch((e) => inform(e.message));
+      .catch((e) => {
+        if (active) inform(e.message);
+      });
     return () => {
       active = false;
     };
-  }, [detail?.id, data.detailFiles, mode]);
+  }, [detail?.id, detail && data.detailFiles?.[detail.id], mode]);
   useEffect(() => {
     if (detail && mode === "connected")
       api(`/api/listings/${encodeURIComponent(detail.id)}/history`)
@@ -532,7 +555,10 @@ export default function MuscleScout() {
                 description:
                   "Approximate driving limit in minutes from the selected origin.",
               },
-              travelMode: { type: "string", enum: ["approximate", "strict"] },
+              travelMode: {
+                type: "string",
+                enum: ["approximate", "estimated", "strict"],
+              },
               includeBorderline: { type: "boolean" },
               allowAdvertisedLocation: { type: "boolean" },
               planningBuffer: {
@@ -555,55 +581,103 @@ export default function MuscleScout() {
       .catch(() => {});
     return () => lifecycle.abort();
   }, []);
+  const prepared = useMemo(() => prepareSearch(data.listings), [data.listings]);
+  useEffect(() => {
+    if (!window.requestIdleCallback) return;
+    let next = 0,
+      id = 0;
+    const batch = () => {
+      next = prepared.warm(next, 300);
+      if (next < data.listings.length) id = window.requestIdleCallback(batch);
+    };
+    if (data.listings.length) id = window.requestIdleCallback(batch);
+    return () => window.cancelIdleCallback(id);
+  }, [prepared, data.listings.length]);
+  const favoriteIds = useMemo(
+    () => new Set(workspace.favorites),
+    [workspace.favorites],
+  );
+  const needsFavorites = filters.favoritesOnly || filters.mode === "shortlist";
+  const searchFavorites = needsFavorites ? workspace.favorites : undefined;
   const results = useMemo(
     () =>
-      page === "favorites"
-        ? (() => {
-            const rows = data.listings.filter(
-              (l) =>
-                workspace.favorites.includes(l.id) &&
-                (!filters.query ||
-                  l.title.toLowerCase().includes(filters.query.toLowerCase())),
-            );
-            return {
-              rows,
-              rawCount: rows.length,
-              groupCount: new Set(rows.map((l) => l.groupId || l.id)).size,
-            };
-          })()
-        : searchListings(
-            data.listings,
-            { ...filters, favoritesOnly: false },
-            workspace,
-            viewTime,
-          ),
-    [data, filters, workspace, page, viewTime],
+      prepared.search(
+        filters,
+        searchFavorites
+          ? { ...emptyWorkspace(), favorites: searchFavorites }
+          : undefined,
+        viewTime,
+      ),
+    [prepared, filters, searchFavorites, viewTime],
   );
-  const classics = data.listings.filter((l) => targetMatch(l, filters)),
-    unknown = classics.filter(
-      (l) => travelResult(l, filters, viewTime).status === "unknown",
-    ),
-    within = data.listings.filter((l) =>
-      matches(l, { ...filters, mode: "everyday" }, workspace, viewTime),
-    );
+  const quality = useMemo(
+    () => travelQuality(data.listings, filters, viewTime, results.travel),
+    [
+      data.listings,
+      results.travel,
+      viewTime,
+      filters.originKey,
+      filters.travelMode,
+      filters.includeBorderline,
+      filters.maxMinutes,
+      filters.allowAdvertisedLocation,
+      filters.planningBuffer,
+      filters.routeMaxAgeDays,
+      filters.travelMaxAgeDays,
+    ],
+  );
+  const classics = useMemo(
+    () =>
+      page === "market" || page === "coverage"
+        ? data.listings.filter((l) => targetMatch(l, filters))
+        : [],
+    [data.listings, filters, page],
+  );
+  const { specCounts, offers } = useMemo(() => {
+    const specCounts = new Map<string, number>(),
+      offers = new Map<string, Listing[]>();
+    for (const l of data.listings) {
+      for (const [k, spec] of Object.entries(l.specs))
+        if (
+          spec.value != null &&
+          String(spec.value).trim() &&
+          !/^(unknown|unspecified|n\/a|not stated)\b/i.test(String(spec.value))
+        )
+          specCounts.set(k, (specCounts.get(k) ?? 0) + 1);
+      if (l.groupId) {
+        const group = offers.get(l.groupId) ?? [];
+        group.push(l);
+        offers.set(l.groupId, group);
+      }
+    }
+    return { specCounts, offers };
+  }, [data.listings]);
+  const savedCounts = useMemo(
+    () =>
+      page === "saved"
+        ? workspace.searches.map((search) =>
+            prepared.count(search.filters, workspace, viewTime),
+          )
+        : [],
+    [page, prepared, workspace.searches, workspace.favorites, viewTime],
+  );
   const activeOrigin = data.travelAtlas?.origins.find(
     (p) => placeKey(p) === filters.originKey,
   );
   const homeLabel = activeOrigin
     ? `${activeOrigin.city}, ${activeOrigin.state}`
     : filters.originLabel;
-  const favorites = data.listings.filter((l) =>
-    workspace.favorites.includes(l.id),
+  const compared = useMemo(
+    () => data.listings.filter((l) => workspace.compare.includes(l.id)),
+    [data.listings, workspace.compare],
   );
-  const compared = data.listings.filter((l) =>
-    workspace.compare.includes(l.id),
-  );
+  const lastDiscovery = useRef<Search | null>(null);
   function set<K extends keyof Search>(key: K, value: Search[K]) {
     setFilters((p) => ({ ...p, [key]: value }));
   }
   function choose(scope: Search["mode"]) {
     setFilters((p) => quickSearch(scope, p));
-    setPage("discover");
+    setPage(scope === "shortlist" ? "favorites" : "discover");
     if (scope === "nationwide" && mode === "connected")
       api("/api/collection/expand", { method: "POST", body: "{}" })
         .then(() =>
@@ -811,13 +885,13 @@ export default function MuscleScout() {
         {l.isSample && <span className="sample-ribbon">FICTIONAL EXAMPLE</span>}
       </button>
       <button
-        className={`favorite ${workspace.favorites.includes(l.id) ? "selected" : ""}`}
+        className={`favorite ${favoriteIds.has(l.id) ? "selected" : ""}`}
         onClick={() => favorite(l.id)}
-        aria-label={`${workspace.favorites.includes(l.id) ? "Remove" : "Add"} ${l.title} ${workspace.favorites.includes(l.id) ? "from" : "to"} shortlist`}
+        aria-label={`${favoriteIds.has(l.id) ? "Remove" : "Add"} ${l.title} ${favoriteIds.has(l.id) ? "from" : "to"} shortlist`}
       >
         <Heart
           size={18}
-          fill={workspace.favorites.includes(l.id) ? "currentColor" : "none"}
+          fill={favoriteIds.has(l.id) ? "currentColor" : "none"}
         />
       </button>
       <div className="card-body">
@@ -840,9 +914,41 @@ export default function MuscleScout() {
             {l.saleType === "auction" ? "CURRENT BID" : "ASKING PRICE"}
           </span>
         </div>
+        {filters.query.trim() && (
+          <small className="match-note">
+            Matched {results.matchedFields(l).join(" · ") || "search terms"}
+          </small>
+        )}
+        {l.groupId && (offers.get(l.groupId)?.length ?? 0) > 1 && (
+          <details className="offer-list">
+            <summary>
+              {offers.get(l.groupId)!.length} source ads · compare prices
+            </summary>
+            {offers.get(l.groupId)!.map((ad) => (
+              <a key={ad.id} href={ad.url} target="_blank" rel="noreferrer">
+                {ad.sourceName} ·{" "}
+                {ad.saleType === "auction"
+                  ? "Bid " + money(ad.currentBid)
+                  : money(ad.askingPrice)}{" "}
+                ·{" "}
+                {fmtDate(
+                  (ad.saleType === "auction"
+                    ? ad.fieldEvidence.currentBid
+                    : ad.fieldEvidence.askingPrice
+                  )?.observedAt ?? ad.lastObservedAt,
+                )}{" "}
+                · {ad.availability}
+              </a>
+            ))}
+          </details>
+        )}
         <div className="car-specs">
           <span>
-            {String(l.specs.engineInstalled?.value || "Engine not stated")}
+            {String(
+              l.specs.engineInstalled?.value ||
+                l.specs.engineLayout?.value ||
+                "Engine not stated",
+            )}
           </span>
           <i />
           <span>
@@ -856,20 +962,18 @@ export default function MuscleScout() {
             : "Vehicle location unknown"}
         </div>
         <div
-          className={`travel ${travelResult(l, filters, viewTime).minutes != null ? "known" : ""} ${travelResult(l, filters, viewTime).status === "borderline" ? "travel-borderline" : ""}`}
+          className={`travel ${results.travel(l).minutes != null ? "known" : ""} ${results.travel(l).status === "borderline" ? "travel-borderline" : ""}`}
         >
           <Clock3 size={14} />
-          {travelResult(l, filters, viewTime).label}
-          {travelResult(l, filters, viewTime).status === "borderline" && (
+          {results.travel(l).label}
+          {results.travel(l).status === "borderline" && (
             <span> · near your limit</span>
           )}
           {l.straightLineMiles != null && (
             <span>· {Math.round(l.straightLineMiles)} mi straight-line</span>
           )}
         </div>
-        <small className="travel-note">
-          {travelResult(l, filters, viewTime).reason}
-        </small>
+        <small className="travel-note">{results.travel(l).reason}</small>
         <div className="card-footer">
           <span>
             <span
@@ -917,13 +1021,12 @@ export default function MuscleScout() {
               className={page === n.id ? "nav-item active" : "nav-item"}
               onClick={() => {
                 setPage(n.id);
-                if (n.id === "favorites")
-                  setFilters((p) => ({
-                    ...quickSearch("regional", p),
-                    mode: "nationwide",
-                    availability: [],
-                    saleTypes: [],
-                  }));
+                if (n.id === "favorites" && filters.mode !== "shortlist") {
+                  lastDiscovery.current = filters;
+                  setFilters(quickSearch("shortlist", filters));
+                }
+                if (n.id === "discover" && filters.mode === "shortlist")
+                  setFilters(lastDiscovery.current ?? defaultSearch());
               }}
             >
               <n.icon size={19} />
@@ -1077,7 +1180,8 @@ export default function MuscleScout() {
                     set("models", ["Mustang", "Camaro", "Corvette"])
                   }
                 >
-                  All classics <span>{classics.length}</span>
+                  {page === "favorites" ? "All saved" : "All classics"}{" "}
+                  <span>{results.models.all}</span>
                 </button>
                 {(["Mustang", "Camaro", "Corvette"] as const).map((model) => (
                   <button
@@ -1089,10 +1193,7 @@ export default function MuscleScout() {
                     }
                     onClick={() => set("models", [model])}
                   >
-                    {model}s{" "}
-                    <span>
-                      {classics.filter((l) => l.model === model).length}
-                    </span>
+                    {model}s <span>{results.models[model]}</span>
                   </button>
                 ))}
                 <div className="specialty-inline">
@@ -1115,7 +1216,15 @@ export default function MuscleScout() {
                   <div className="filter-title">
                     <SlidersHorizontal size={16} />
                     <strong>Refine your search</strong>
-                    <button onClick={() => setFilters(defaultSearch())}>
+                    <button
+                      onClick={() =>
+                        setFilters(
+                          page === "favorites"
+                            ? quickSearch("shortlist", filters)
+                            : defaultSearch(),
+                        )
+                      }
+                    >
                       Reset
                     </button>
                   </div>
@@ -1189,7 +1298,24 @@ export default function MuscleScout() {
                       <input
                         type="checkbox"
                         checked={filters.unknownPrice}
-                        onChange={(e) => set("unknownPrice", e.target.checked)}
+                        onChange={(e) =>
+                          setFilters({
+                            ...filters,
+                            priceOnRequest:
+                              filters.priceOnRequest ?? filters.unknownPrice,
+                            unknownPrice: e.target.checked,
+                          })
+                        }
+                      />
+                      Include unstated prices
+                    </label>
+                    <label className="check-label">
+                      <input
+                        type="checkbox"
+                        checked={filters.priceOnRequest ?? filters.unknownPrice}
+                        onChange={(e) =>
+                          set("priceOnRequest", e.target.checked)
+                        }
                       />
                       Include price on request
                     </label>
@@ -1227,25 +1353,8 @@ export default function MuscleScout() {
                     <label className="check-label">
                       <input
                         type="checkbox"
-                        checked={filters.rules.some(
-                          (r) => r.field === "specs.cylinders" && r.value === 8,
-                        )}
-                        onChange={(e) =>
-                          set("rules", [
-                            ...filters.rules.filter(
-                              (r) => r.field !== "specs.cylinders",
-                            ),
-                            ...(e.target.checked
-                              ? [
-                                  {
-                                    field: "specs.cylinders",
-                                    operator: "include" as const,
-                                    value: 8,
-                                  },
-                                ]
-                              : []),
-                          ])
-                        }
+                        checked={filters.v8Only}
+                        onChange={(e) => set("v8Only", e.target.checked)}
                       />
                       V8 only <span className="muted">optional</span>
                     </label>
@@ -1254,32 +1363,50 @@ export default function MuscleScout() {
                     <label className="field-label">CONDITION</label>
                     <select
                       aria-label="Condition"
-                      value={String(
+                      value={
                         filters.rules.find((r) => r.field === "specs.condition")
-                          ?.value || "",
-                      )}
-                      onChange={(e) =>
-                        set("rules", [
-                          ...filters.rules.filter(
-                            (r) => r.field !== "specs.condition",
-                          ),
-                          ...(e.target.value
-                            ? [
-                                {
-                                  field: "specs.condition",
-                                  operator: "include" as const,
-                                  value: e.target.value,
-                                },
-                              ]
-                            : []),
-                        ])
+                          ?.operator === "unknown"
+                          ? "unknown"
+                          : String(
+                              filters.rules.find(
+                                (r) => r.field === "specs.condition",
+                              )?.value ?? "",
+                            )
                       }
+                      onChange={(e) => {
+                        const rules = filters.rules.filter(
+                          (r) => r.field !== "specs.condition",
+                        );
+                        const v = e.target.value;
+                        if (v)
+                          rules.push(
+                            v === "unknown"
+                              ? {
+                                  field: "specs.condition",
+                                  operator: "unknown",
+                                }
+                              : {
+                                  field: "specs.condition",
+                                  operator: "include",
+                                  value: v,
+                                },
+                          );
+                        set("rules", rules);
+                      }}
                     >
                       <option value="">Any condition, including unknown</option>
-                      <option>Project</option>
-                      <option>Driver</option>
-                      <option>Show</option>
+                      <option value="unknown">Condition not stated</option>
+                      {["Project", "Driver", "Show"].map((v) => (
+                        <option key={v} disabled={!specCounts.get("condition")}>
+                          {v}
+                        </option>
+                      ))}
                     </select>
+                    <small className="field-help">
+                      Seller condition recorded for{" "}
+                      {specCounts.get("condition") ?? 0} of{" "}
+                      {data.listings.length} ads.
+                    </small>
                   </div>
                   {filters.specialty && (
                     <div className="filter-section specialty-section">
@@ -1335,21 +1462,22 @@ export default function MuscleScout() {
                       More filters <ChevronDown size={14} />
                     </summary>
                     <label className="field-label">STATES · MATCH ANY</label>
-                    <input
-                      aria-label="States separated by commas"
-                      placeholder="IL, WI, IN"
-                      value={filters.states.join(",")}
-                      onChange={(e) =>
-                        set(
-                          "states",
-                          e.target.value
-                            .toUpperCase()
-                            .split(",")
-                            .map((v) => v.trim())
-                            .filter(Boolean),
-                        )
-                      }
+                    <StateFilter
+                      states={filters.states}
+                      onChange={(value) => set("states", value)}
                     />
+                    {filters.mode !== "shortlist" && (
+                      <label className="check-label">
+                        <input
+                          type="checkbox"
+                          checked={filters.favoritesOnly}
+                          onChange={(e) =>
+                            set("favoritesOnly", e.target.checked)
+                          }
+                        />
+                        Shortlisted only
+                      </label>
+                    )}
                     <label className="field-label">AVAILABILITY</label>
                     <select
                       aria-label="Availability"
@@ -1393,11 +1521,9 @@ export default function MuscleScout() {
                     {filters.rules
                       .filter(
                         (r) =>
-                          ![
-                            "specs.transmission",
-                            "specs.cylinders",
-                            "specs.condition",
-                          ].includes(r.field),
+                          !["specs.transmission", "specs.condition"].includes(
+                            r.field,
+                          ),
                       )
                       .map((r, i) => (
                         <div className="rule" key={i}>
@@ -1417,6 +1543,7 @@ export default function MuscleScout() {
                         </div>
                       ))}
                     <RuleBuilder
+                      counts={specCounts}
                       add={(r) => set("rules", [...filters.rules, r])}
                     />
                   </details>
@@ -1448,6 +1575,7 @@ export default function MuscleScout() {
                         }
                       >
                         <option value="nearest">Nearest first</option>
+                        <option value="relevance">Best keyword match</option>
                         <option value="price-asc">
                           Asking price: low to high
                         </option>
@@ -1478,6 +1606,7 @@ export default function MuscleScout() {
                     </div>
                   </div>
                   <TravelControls
+                    quality={quality}
                     filters={filters}
                     onChange={setFilters}
                     data={data}
@@ -1515,7 +1644,7 @@ export default function MuscleScout() {
                     </span>
                     <span>
                       {filters.mode === "everyday"
-                        ? `About ${filters.maxMinutes / 60} hours · ${filters.includeBorderline ? "near-limit included" : "within range"}`
+                        ? `About ${filters.maxMinutes / 60} hours · ${filters.travelMode === "estimated" ? "estimated cutoff" : filters.travelMode === "strict" ? "vehicle city only" : filters.includeBorderline ? "near-limit included" : "within range"}`
                         : modeNames[filters.mode]}
                     </span>
                     {filters.specialty && (
@@ -1531,10 +1660,10 @@ export default function MuscleScout() {
                   <div className="review-notice">
                     <Info size={16} />
                     <p>
-                      {unknown.length ? (
+                      {results.unknown ? (
                         <>
                           <strong>
-                            {unknown.length} classics need a travel-time check.
+                            {results.unknown} classics need a travel-time check.
                           </strong>{" "}
                           They remain separate from cars with road estimates.
                         </>
@@ -1549,6 +1678,33 @@ export default function MuscleScout() {
                       Review cars <ArrowRight size={15} />
                     </button>
                   </div>
+                  {filters.mode === "unknown-route" && (
+                    <label className="field-label">
+                      TRAVEL CHECK NEEDED
+                      <select
+                        aria-label="Reason for missing drive time"
+                        value={filters.routeGap}
+                        onChange={(e) =>
+                          set("routeGap", e.target.value as Search["routeGap"])
+                        }
+                      >
+                        <option value="all">All unresolved trips</option>
+                        <option value="offsite">
+                          Off-site · confirm where the car is kept
+                        </option>
+                        <option value="city">Missing or ambiguous city</option>
+                        <option value="route">
+                          Known city · route unavailable or excluded
+                        </option>
+                      </select>
+                    </label>
+                  )}
+                  {filters.mode === "auction-review" && (
+                    <div className="notice-box">
+                      The auction dates or phase are unconfirmed. Check the
+                      original listing before treating any event as open.
+                    </div>
+                  )}
                   {filters.mode === "nationwide" && (
                     <div className="notice-box">
                       Nationwide shows collected US inventory.{" "}
@@ -1582,7 +1738,7 @@ export default function MuscleScout() {
                       </h2>
                       <p>
                         {filters.mode === "everyday"
-                          ? `No cars match the selected travel range and availability. ${unknown.length} classics are ready for travel-time review.`
+                          ? `No cars match the selected travel range and availability. ${results.unknown} classics are ready for travel-time review.`
                           : "Try broadening your filters or check source coverage for collection gaps."}
                       </p>
                       <button
@@ -1660,9 +1816,9 @@ export default function MuscleScout() {
                   ["Classic targets", classics.length],
                   [
                     `About ${filters.maxMinutes / 60} hours away`,
-                    within.length,
+                    results.within,
                   ],
-                  ["Unknown travel time", unknown.length],
+                  ["Unknown travel time", results.unknown],
                 ].map(([label, count]) => (
                   <div className="stat-card" key={label}>
                     <span>{label}</span>
@@ -1670,6 +1826,12 @@ export default function MuscleScout() {
                   </div>
                 ))}
               </div>
+              <SourceCoverage
+                listings={data.listings}
+                filters={filters}
+                now={viewTime}
+                prepared={prepared}
+              />
               <div className="panel">
                 <h2>How the shortlist gets smaller</h2>
                 <div className="funnel">
@@ -1678,14 +1840,12 @@ export default function MuscleScout() {
                     ["Models & years", classics.length],
                     [
                       "Road estimate available",
-                      classics.filter(
-                        (l) =>
-                          travelResult(l, filters, viewTime).minutes != null,
-                      ).length,
+                      classics.filter((l) => results.travel(l).minutes != null)
+                        .length,
                     ],
                     [
                       `About ${filters.maxMinutes / 60} hours · selected availability`,
-                      within.length,
+                      results.within,
                     ],
                     ["Current filters", results.rawCount],
                   ].map(([label, n]) => (
@@ -1907,7 +2067,7 @@ export default function MuscleScout() {
                                       ? `${l.vehicleLocation.city}, ${l.vehicleLocation.state}`
                                       : "Unknown"
                                     : i === 4
-                                      ? travelResult(l, filters, viewTime).label
+                                      ? results.travel(l).label
                                       : i === 5
                                         ? l.advertisedYear || "Unknown"
                                         : i === 6
@@ -1959,7 +2119,7 @@ export default function MuscleScout() {
                 text="Each search keeps its own scope, specialty settings and alert schedule. Existing searches keep their original defaults."
               />
               <div className="saved-grid">
-                {workspace.searches.map((s) => (
+                {workspace.searches.map((s, i) => (
                   <div className="panel" key={s.id}>
                     <div className="section-heading">
                       <Bookmark size={22} />
@@ -1982,10 +2142,34 @@ export default function MuscleScout() {
                       {s.filters.maxYear}
                     </p>
                     <p>
-                      {searchListings(data.listings, s.filters).rawCount}{" "}
-                      matching ads · Specialty{" "}
+                      {savedCounts[i]} matching ads · Specialty{" "}
                       {s.filters.specialty ? "included" : "off"}
                     </p>
+                    <label className="check-label">
+                      <input
+                        type="checkbox"
+                        checked={s.filters.routeOnlyAlerts}
+                        onChange={(e) => {
+                          const checked = e.target.checked;
+                          setWorkspace((w) => ({
+                            ...w,
+                            searches: w.searches.map((x) =>
+                              x.id === s.id
+                                ? {
+                                    ...x,
+                                    filters: {
+                                      ...x.filters,
+                                      routeOnlyAlerts: checked,
+                                    },
+                                  }
+                                : x,
+                            ),
+                          }));
+                        }}
+                      />
+                      Alert when a road estimate alone makes a known car
+                      eligible
+                    </label>
                     <label className="field-label">
                       NEW MATCH ALERT POLICY
                     </label>
@@ -2128,7 +2312,11 @@ export default function MuscleScout() {
                         className="button primary"
                         onClick={() => {
                           setFilters(s.filters);
-                          setPage("discover");
+                          setPage(
+                            s.filters.mode === "shortlist"
+                              ? "favorites"
+                              : "discover",
+                          );
                         }}
                       >
                         Open search
@@ -2500,19 +2688,25 @@ export default function MuscleScout() {
                   <DeliveryAttempts
                     attempts={deliveries}
                     api={api}
-                    refresh={refresh}
+                    refresh={async () => {
+                      await refresh();
+                    }}
                   />
                 )}
                 <DuplicateReview
                   listings={data.listings}
                   connected={mode === "connected"}
                   api={api}
-                  refreshed={refresh}
+                  refreshed={async () => {
+                    await refresh();
+                  }}
                 />
                 {mode === "connected" && (
                   <OperationsPanel
                     api={api}
-                    onRefresh={refresh}
+                    onRefresh={async () => {
+                      await refresh();
+                    }}
                     sources={data.coverage.map((c) => ({
                       id: c.id,
                       name: c.name,
@@ -2620,6 +2814,13 @@ export default function MuscleScout() {
                     . A later catalog check may not restate this price.
                   </p>
                 )}
+                <p className="field-help">
+                  Catalog sighting{" "}
+                  {fmtDate(detail.fieldEvidence.catalog?.observedAt ?? null)} ·
+                  Seller status {fmtDate(sellerStatusAt(detail) ?? null)} ·
+                  Vehicle location{" "}
+                  {fmtDate(detail.locationDisclosure?.observedAt ?? null)}
+                </p>
                 <div className="button-row">
                   <a
                     className="button primary"
@@ -2634,9 +2835,7 @@ export default function MuscleScout() {
                     onClick={() => favorite(detail.id)}
                   >
                     <Heart size={16} />
-                    {workspace.favorites.includes(detail.id)
-                      ? "Shortlisted"
-                      : "Shortlist"}
+                    {favoriteIds.has(detail.id) ? "Shortlisted" : "Shortlist"}
                   </button>
                   <button
                     className="button secondary"
@@ -2648,14 +2847,14 @@ export default function MuscleScout() {
                 </div>
                 <h3>Location & travel</h3>
                 <p>
-                  {detail.vehicleLocation
+                  {detail.vehicleLocation && tripDestination(detail)
                     ? `${tripDestination(detail)!.city}, ${tripDestination(detail)!.state} · ${detail.vehicleLocation.precision} precision`
                     : "Actual vehicle location is unknown."}
                 </p>
                 <p>
-                  {travelResult(detail, filters, viewTime).minutes != null
-                    ? `${travelResult(detail, filters, viewTime).label}. ${travelResult(detail, filters, viewTime).reason}.`
-                    : detail.routeUnknownReason}
+                  {results.travel(detail).minutes != null
+                    ? `${results.travel(detail).label}. ${results.travel(detail).reason}.`
+                    : results.travel(detail).reason}
                 </p>
                 {detail.seller.location && (
                   <p>
@@ -2772,6 +2971,7 @@ export default function MuscleScout() {
                         {String(v.value ?? "Unknown")}
                         <small>
                           {v.basis}
+                          {v.observedAt ? " · " + fmtDate(v.observedAt) : ""}
                           {v.note ? ` · ${v.note}` : ""}
                         </small>
                       </dd>
@@ -2940,7 +3140,7 @@ export default function MuscleScout() {
                   id: crypto.randomUUID(),
                   name: saveName.trim(),
                   filters: { ...filters },
-                  defaultsVersion: 1,
+                  defaultsVersion: DEFAULTS_VERSION,
                   schedule: "daily",
                   delivery: "in-app",
                   bidAlerts: false,
@@ -3012,7 +3212,53 @@ function PageHeading({
     </div>
   );
 }
-function RuleBuilder({ add }: { add: (r: Search["rules"][number]) => void }) {
+function StateFilter({
+  states,
+  onChange,
+}: {
+  states: string[];
+  onChange: (states: string[]) => void;
+}) {
+  const value = states.join(",");
+  const [draft, setDraft] = useState(value);
+  const emitted = useRef(value);
+  useEffect(() => {
+    if (value !== emitted.current) {
+      setDraft(value);
+      emitted.current = value;
+    }
+  }, [value]);
+  return (
+    <input
+      aria-label="States separated by commas"
+      placeholder="IL, WI, IN"
+      value={draft}
+      onChange={(e) => {
+        const text = e.currentTarget.value.toUpperCase();
+        setDraft(text);
+        const tokens = Array.from(
+          new Set(
+            text
+              .split(",")
+              .map((v) => v.trim())
+              .filter(Boolean),
+          ),
+        );
+        const next = tokens.join(",");
+        emitted.current = next;
+        if (next !== value) onChange(tokens);
+      }}
+      onBlur={() => setDraft(value)}
+    />
+  );
+}
+function RuleBuilder({
+  add,
+  counts,
+}: {
+  counts: Map<string, number>;
+  add: (r: Search["rules"][number]) => void;
+}) {
   const [field, setField] = useState("specs.bodyStyle"),
     [operator, setOperator] =
       useState<Search["rules"][number]["operator"]>("include"),
@@ -3026,13 +3272,25 @@ function RuleBuilder({ add }: { add: (r: Search["rules"][number]) => void }) {
       >
         {Object.entries(specFields).map(([k, v]) => (
           <option key={k} value={`specs.${k}`}>
-            {v}
+            {v} ({counts.get(k) ?? 0})
           </option>
         ))}
         <option value="trim">Trim</option>
         <option value="authenticity">Authenticity</option>
         <option value="sourceId">Source</option>
       </select>
+      {field.startsWith("specs.") && !counts.get(field.slice(6)) && (
+        <small className="field-help">
+          No recorded values in this catalog. Choose unknown to include missing
+          information.
+        </small>
+      )}
+      {field === "specs.odometer" && (
+        <small className="field-help">
+          Reported reading only. Units can be unstated. Use the units filter to
+          separate miles and kilometers.
+        </small>
+      )}
       <select
         aria-label="Additional filter operator"
         value={operator}
@@ -3066,7 +3324,10 @@ function RuleBuilder({ add }: { add: (r: Search["rules"][number]) => void }) {
           });
           setValue("");
         }}
-        disabled={!["known", "unknown"].includes(operator) && !value}
+        disabled={
+          (!["known", "unknown"].includes(operator) && !value.trim()) ||
+          (["min", "max"].includes(operator) && !Number.isFinite(Number(value)))
+        }
       >
         Add filter <Plus size={14} />
       </button>

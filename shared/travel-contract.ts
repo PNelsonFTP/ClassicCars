@@ -98,6 +98,7 @@ export const listingTravelSchema = z.object({
   place: placeSchema.nullable(),
   estimates: z.array(roadEstimateSchema).default([]),
   reason: z.string(),
+  reasonsByOrigin: z.record(z.string(), z.string()).optional(),
 });
 export type ListingTravel = z.infer<typeof listingTravelSchema>;
 export const normalizePlaceName = (s: string) =>

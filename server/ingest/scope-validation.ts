@@ -204,6 +204,7 @@ export type ScopeValidationInput = {
     startedAt: string | Date;
     finishedAt?: string | Date | null;
     error?: string | null;
+    stats?: string;
   }[];
   settings?: Pick<Settings, "home" | "discoveryMiles" | "staleDays">;
   generatedAt?: string;
@@ -262,6 +263,41 @@ export function buildScopeValidationReport(input: ScopeValidationInput) {
           (a, b) =>
             Date.parse(date(b.startedAt)!) - Date.parse(date(a.startedAt)!),
         )[0];
+      const nationalRun =
+        scope === "regional" &&
+        cp &&
+        input.runs
+          .filter(
+            (r) =>
+              r.sourceId === source.id &&
+              r.scope === "nationwide" &&
+              r.finishedAt &&
+              !r.error &&
+              Date.parse(date(r.startedAt)!) >
+                Date.parse(date(latestRun?.startedAt) || cp.startedAt),
+          )
+          .sort(
+            (a, b) =>
+              Date.parse(date(b.startedAt)!) - Date.parse(date(a.startedAt)!),
+          )[0];
+      let derived: { at: string; roadCandidates: number } | undefined;
+      if (nationalRun && nationalRun.stats) {
+        try {
+          const choice = JSON.parse(nationalRun.stats).regionalCoverage;
+          if (
+            choice?.method === "derived" &&
+            choice.regionalCheckpointId === cp.id &&
+            Number.isSafeInteger(choice.candidates) &&
+            choice.candidates >= 0
+          )
+            derived = {
+              at: date(nationalRun.finishedAt)!,
+              roadCandidates: choice.candidates,
+            };
+        } catch {
+          /* Older run records can omit structured statistics. */
+        }
+      }
       const observed = listings
         .map((l) => Date.parse(l.lastObservedAt))
         .filter(Number.isFinite);
@@ -291,6 +327,7 @@ export function buildScopeValidationReport(input: ScopeValidationInput) {
         ...config,
         checkpointId: cp?.id || null,
         checkpointCycle: cp?.cycle || null,
+        ...(derived ? { regionalDerivation: derived } : {}),
         configuredCatalogStatus: !source.enabled
           ? "disabled"
           : !config.urls.length
@@ -351,7 +388,7 @@ export function scopeReportMarkdown(
   for (const source of report.sources)
     for (const scope of source.scopes)
       lines.push(
-        `| ${source.name.replace(/\|/g, "\\|")} | ${scope.scope} | ${scope.configuration} | ${scope.configuredCatalogStatus} | ${scope.freshness.adsObservedInThisScope} / ${scope.freshness.freshObservedAds} | ${scope.terminalPageEvidence.length} |`,
+        `| ${source.name.replace(/\|/g, "\\|")} | ${scope.scope} | ${scope.configuration} | ${scope.regionalDerivation ? "Derived from nationwide. Direct figures are historical." : scope.configuredCatalogStatus} | ${scope.freshness.adsObservedInThisScope} / ${scope.freshness.freshObservedAds} | ${scope.terminalPageEvidence.length} |`,
       );
   lines.push(
     "",

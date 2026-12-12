@@ -66,88 +66,152 @@ export async function validateUrl(raw: string, allowedOrigins?: string[]) {
     throw new Error("Private or reserved network destination blocked.");
   return { url, address: addresses[0] };
 }
+export type FetchPhase =
+  "dns" | "connect" | "firstByte" | "body" | "request" | "budget";
+type FetchOptions = {
+  origins?: string[];
+  method?: string;
+  headers?: Record<string, string>;
+  body?: string;
+  maxBytes?: number;
+  redirects?: number;
+  deadlineMs?: number;
+  timing?: (phase: FetchPhase, ms: number) => void;
+  beforeRedirect?: (url: string) => Promise<void>;
+};
+type ResponseBody = {
+  body: string;
+  status: number;
+  headers: Record<string, unknown>;
+};
 export async function safeRequest(
   raw: string,
-  options: {
-    origins?: string[];
-    method?: string;
-    headers?: Record<string, string>;
-    body?: string;
-    maxBytes?: number;
-    redirects?: number;
-  } = {},
-): Promise<{ body: string; status: number; headers: Record<string, unknown> }> {
-  const { url, address } = await validateUrl(raw, options.origins);
-  return new Promise((resolve, reject) => {
-    const req = request(
-      url,
-      {
-        method: options.method || "GET",
-        headers: {
-          "User-Agent": agent,
-          Accept: accept,
-          ...options.headers,
-        },
-        lookup: ((
-          _hostname: unknown,
-          opts: { all?: boolean },
-          callback: (...args: unknown[]) => void,
-        ) =>
-          opts.all
-            ? callback(null, [
-                { address: address.address, family: address.family },
-              ])
-            : callback(null, address.address, address.family)) as never,
-      },
-      (res) => {
-        if (res.statusCode && res.statusCode >= 300 && res.statusCode < 400) {
-          res.resume();
-          const destination = res.headers.location
-            ? new URL(res.headers.location, url)
-            : null;
-          if (
-            !destination ||
-            destination.origin !== url.origin ||
-            (options.redirects || 0) >= 3 ||
-            (options.method && options.method !== "GET")
-          ) {
-            reject(
-              new Error("Unexpected-origin or unsupported redirect blocked."),
-            );
-            return;
-          }
-          safeRequest(destination.href, {
-            ...options,
-            redirects: (options.redirects || 0) + 1,
-          }).then(resolve, reject);
-          return;
-        }
-        let total = 0;
-        const chunks: Buffer[] = [];
-        res.on("data", (chunk: Buffer) => {
-          total += chunk.length;
-          if (total > (options.maxBytes || 6e6)) {
-            req.destroy(new Error("Response exceeds configured size limit."));
-            return;
-          }
-          chunks.push(chunk);
-        });
-        res.on("end", () =>
-          resolve({
-            body: Buffer.concat(chunks).toString("utf8"),
-            status: res.statusCode || 0,
-            headers: res.headers,
-          }),
-        );
-      },
-    );
-    req.setTimeout(25000, () =>
-      req.destroy(new Error("Source request timed out.")),
-    );
-    req.on("error", reject);
-    if (options.body) req.write(options.body);
-    req.end();
+  options: FetchOptions = {},
+): Promise<ResponseBody> {
+  const started = performance.now(),
+    controller = new AbortController();
+  // A socket idle timeout alone does not bound DNS, a sequence of redirects
+  // or a body which only occasionally sends another byte.
+  const timeout = new FetchFailure(
+    "Source request timed out (overall deadline).",
+    "network",
+  );
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      reject(timeout);
+      controller.abort(timeout);
+    }, options.deadlineMs ?? 45000);
   });
+  async function follow(): Promise<ResponseBody> {
+    let target = raw;
+    for (let redirects = options.redirects ?? 0; ; redirects++) {
+      const dnsStart = performance.now();
+      const { url, address } = await validateUrl(
+        target,
+        options.origins,
+      ).finally(() => {
+        options.timing?.("dns", performance.now() - dnsStart);
+      });
+      controller.signal.throwIfAborted();
+      const sent = performance.now();
+      const result = await new Promise<ResponseBody>((resolve, reject) => {
+        const req = request(
+          url,
+          {
+            method: options.method || "GET",
+            signal: controller.signal,
+            headers: {
+              "User-Agent": agent,
+              Accept: accept,
+              ...options.headers,
+            },
+            lookup: ((
+              _hostname: unknown,
+              opts: { all?: boolean },
+              callback: (...args: unknown[]) => void,
+            ) =>
+              opts.all
+                ? callback(null, [
+                    { address: address.address, family: address.family },
+                  ])
+                : callback(null, address.address, address.family)) as never,
+          },
+          (res) => {
+            const first = performance.now();
+            options.timing?.("firstByte", first - sent);
+            res.once("aborted", () =>
+              reject(new FetchFailure("Source response aborted.", "network")),
+            );
+            res.on("error", reject);
+            let total = 0;
+            const chunks: Buffer[] = [];
+            res.on("data", (chunk: Buffer) => {
+              total += chunk.length;
+              if (total > (options.maxBytes || 6e6)) {
+                const err = new Error(
+                  "Response exceeds configured size limit.",
+                );
+                reject(err);
+                req.destroy(err);
+                return;
+              }
+              chunks.push(chunk);
+            });
+            res.on("end", () => {
+              options.timing?.("body", performance.now() - first);
+              if (!res.complete)
+                return reject(
+                  new FetchFailure("Incomplete source response.", "network"),
+                );
+              resolve({
+                body: Buffer.concat(chunks).toString("utf8"),
+                status: res.statusCode || 0,
+                headers: res.headers,
+              });
+            });
+          },
+        );
+        req.once("socket", (socket) => {
+          if (socket.connecting)
+            socket.once("secureConnect", () =>
+              options.timing?.("connect", performance.now() - sent),
+            );
+        });
+        req.setTimeout(25000, () =>
+          req.destroy(new FetchFailure("Source request timed out.", "network")),
+        );
+        req.on("error", reject);
+        if (options.body) req.write(options.body);
+        req.end();
+      });
+      if (result.status < 300 || result.status >= 400) return result;
+      const location = result.headers.location;
+      const destination =
+        typeof location === "string" && URL.canParse(location, url)
+          ? new URL(location, url)
+          : null;
+      if (
+        !destination ||
+        destination.origin !== url.origin ||
+        destination.username ||
+        destination.password ||
+        redirects >= 3 ||
+        (options.method && options.method !== "GET")
+      )
+        throw new Error("Unexpected-origin or unsupported redirect blocked.");
+      target = destination.href;
+      controller.signal.throwIfAborted();
+      await options.beforeRedirect?.(target);
+      controller.signal.throwIfAborted();
+    }
+  }
+  try {
+    return await Promise.race([follow(), deadline]);
+  } finally {
+    clearTimeout(timer);
+    options.timing?.("request", performance.now() - started);
+  }
 }
 type Cached = {
   url: string;
@@ -161,11 +225,14 @@ export async function throttled(
   delayMs: number,
   options: Parameters<typeof safeRequest>[1] = {},
 ) {
+  await waitForOrigin(raw, delayMs);
+  return safeRequest(raw, options);
+}
+async function waitForOrigin(raw: string, delayMs: number) {
   const origin = new URL(raw).origin;
   const wait = Math.max(0, (times.get(origin) || 0) + delayMs - Date.now());
   if (wait) await new Promise((r) => setTimeout(r, wait));
   times.set(origin, Date.now());
-  return safeRequest(raw, options);
 }
 export async function cachedPage(
   url: string,
@@ -175,11 +242,13 @@ export async function cachedPage(
     delayMs = 10000,
     robots = true,
     beforeRequest,
+    timing,
   }: {
     origins: string[];
     cacheHours?: number;
     delayMs?: number;
     robots?: boolean;
+    timing?: FetchOptions["timing"];
     beforeRequest?: (url: string, delayMs: number) => Promise<void>;
   },
 ): Promise<Cached & { html: string; cacheHit: boolean }> {
@@ -190,13 +259,19 @@ export async function cachedPage(
     const cache = JSON.parse(
       await readFile(`${folder}/${key}.json`, "utf8"),
     ) as Cached;
-    if (Date.now() - Date.parse(cache.observedAt) < cacheHours * 36e5)
-      return {
-        ...cache,
-        html: await readFile(`${folder}/${cache.hash}.html`, "utf8"),
-        cacheHit: true,
-      };
+    const age = Date.now() - Date.parse(cache.observedAt);
+    if (
+      cache.url === url &&
+      age >= 0 &&
+      age < cacheHours * 36e5 &&
+      /^[0-9a-f]{64}$/.test(cache.hash)
+    ) {
+      const html = await readFile(`${folder}/${cache.hash}.html`, "utf8");
+      if (createHash("sha256").update(html).digest("hex") === cache.hash)
+        return { ...cache, html, cacheHit: true };
+    }
   } catch {}
+  let policyText: string | undefined;
   if (robots) {
     const origin = new URL(url).origin;
     const rules = await cachedPage(`${origin}/robots.txt`, {
@@ -205,7 +280,9 @@ export async function cachedPage(
       delayMs,
       robots: false,
       beforeRequest,
+      timing,
     });
+    policyText = rules.html;
     const policy = collectionRobotsPolicy(
       `${origin}/robots.txt`,
       rules.html,
@@ -218,9 +295,34 @@ export async function cachedPage(
       );
     delayMs = Math.max(delayMs, policy.delayMs);
   }
-  const response = beforeRequest
-    ? (await beforeRequest(url, delayMs), await safeRequest(url, { origins }))
-    : await throttled(url, delayMs, { origins });
+  const reserve = async (target: string) => {
+    if (
+      target !== url &&
+      policyText !== undefined &&
+      !collectionRobotsPolicy(
+        new URL("/robots.txt", url).href,
+        policyText,
+        target,
+      ).allowed
+    )
+      throw new FetchFailure(
+        "Robots policy disallows redirected path.",
+        "policy",
+      );
+    const started = performance.now();
+    try {
+      if (beforeRequest) await beforeRequest(target, delayMs);
+      else await waitForOrigin(target, delayMs);
+    } finally {
+      timing?.("budget", performance.now() - started);
+    }
+  };
+  await reserve(url);
+  const response = await safeRequest(url, {
+    origins,
+    timing,
+    beforeRedirect: reserve,
+  });
   if (response.status !== 200)
     throw failureFromResponse(response.status, response.headers);
   if (

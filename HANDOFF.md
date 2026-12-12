@@ -1,5 +1,13 @@
 # MuscleScout handoff — 1.1.0
 
+## December 12 search and inventory update
+
+Read [search and inventory](docs/SEARCH_AND_INVENTORY_2026-12-12.md), [collection](docs/COLLECTION.md) and [evidence replay](docs/EVIDENCE_REPLAY.md). The repository export has 5,933 ads in 5,898 groups. December 11 remains the last verified Pages deployment. This revision uses the same public URL and a new hashed catalog. Publication remains a manual workflow.
+
+Run `npm ci` after pulling. Before running a collector on an older database, stop other writers and run `npm run backup`. The first task change converts that source's legacy queue to indexed rows. Restore the backup before reverting to a version that reads the old queue. The December 12 development database already has both replay scopes applied. Keep its original backup and private cache.
+
+Use `npm run collect -- --full --pages=100 --details=50` for coordinated collection. Review per-source errors, regional derivation and detail yield. Rebuild road tables when destinations change, export again, and run `npm run publish:prepare`. External alerts and marketplace credentials remain optional and were not exercised.
+
 ## December 11 inventory refresh
 
 Published data commit [`e52b2d3`](https://github.com/PNelsonFTP/ClassicCars/commit/e52b2d3f10bdb8228fdfe0b68738c119efc18984) passed the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/48923357008) and [all six CI jobs](docs/validation/github-ci-2026-12-11.json). [Live verification](docs/validation/github-pages-2026-12-11.json) matched all 118 public JSON files and the catalog consumed by the browser. Search, listing details, real images, city/ZIP lookup, travel filters and 1440/390/375px layouts passed without runtime errors, missing site assets or horizontal overflow.

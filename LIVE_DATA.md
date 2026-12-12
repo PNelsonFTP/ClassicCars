@@ -1,5 +1,9 @@
 # Live data
 
+## December 12 repository export
+
+The [inventory and search report](docs/SEARCH_AND_INVENTORY_2026-12-12.md) covers 5,933 public ads in 5,898 groups, three new NextGen ads and evidence recovered from cached observations. The last broad collection was December 11. A repository export and a live deployment have separate dates.
+
 ## October 19 inventory refresh
 
 The October 19 refresh retains **4,578 ads / 4,552 groups**, including **4,559 public ads / 4,539 public groups**. It added **25 ads**, recorded **14 numeric asking-price changes** (11 decreases, 3 increases), and refreshed details for **281 distinct ads**. No previously tracked ads changed to seller-reported sold.

@@ -54,6 +54,21 @@ function setup() {
   return { data, ops: new CollectionOperations(store, () => now) };
 }
 describe("offline legacy operations bootstrap", () => {
+  it("imports health without manufacturing tasks for catalog-only dealers", async () => {
+    const { ops } = setup();
+    const result = await bootstrapLegacyOperations(ops, {
+      listings: [row("a1")],
+      sources: [source("a", { detailMode: "catalog-only" })],
+      runs: [],
+      now,
+    });
+    expect(result.sources[0]).toMatchObject({
+      addedDetails: 0,
+      retainedAds: 1,
+      healthCreated: true,
+    });
+    expect((await ops.progress("a")).details).toEqual([]);
+  });
   it("creates all retained source queues with actual scopes and original observation dates, without jobs or checkpoints", async () => {
     const { ops } = setup(),
       listings = [

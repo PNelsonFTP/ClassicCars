@@ -1,4 +1,40 @@
-import type { Listing } from "./schema";
+import { searchSchema, type Search, type Listing } from "./schema";
+import { isOffsite } from "./travel";
+
+// A change of inventory (including a new edition of the road table) is data,
+// not an edit of the saved criteria. Normalize pre-upgrade filter defaults too.
+export function searchSignature(filters: Search) {
+  return JSON.stringify({ filters: searchSchema.parse(filters), schema: 3 });
+}
+function sameCriteria(
+  previous: string | undefined,
+  current: string | undefined,
+) {
+  if (!current || current === previous) return true;
+  if (!previous) return false;
+  try {
+    const parsed = JSON.parse(previous);
+    return (
+      parsed.schema === 2 &&
+      parsed.filters &&
+      searchSignature(parsed.filters) === current
+    );
+  } catch {
+    return false;
+  }
+}
+function destination(l: Listing) {
+  const p = l.vehicleLocation ?? l.seller.location;
+  return JSON.stringify([
+    isOffsite(l),
+    !!l.vehicleLocation,
+    p?.country,
+    p?.state,
+    p?.city,
+    p?.lat,
+    p?.lon,
+  ]);
+}
 export type AlertPolicy = "vehicle" | "ad";
 export type AlertAdState = {
   ask: number | null;
@@ -14,6 +50,11 @@ export type AlertBaseline = {
   ads: Record<string, AlertAdState>;
   evaluatedAt: string;
   criteriaSignature?: string;
+  // Only otherwise eligible ads excluded by the geographic scope.
+  outside?: Record<
+    string,
+    { destination: string; ask: number | null; availability: string }
+  >;
 };
 export type AlertChange = {
   listing: Listing;
@@ -54,6 +95,8 @@ const changedPrice = (old: number | null, value: number | null) =>
 export function evaluateAlertPolicy(input: {
   allListings: Listing[];
   matchingAds: Listing[];
+  outside?: Listing[];
+  routeOnlyAlerts?: boolean;
   previous: AlertBaseline | null;
   policy?: AlertPolicy;
   crosspostAlerts?: boolean;
@@ -68,8 +111,7 @@ export function evaluateAlertPolicy(input: {
   // A policy change or v1 migration establishes a quiet, explicit baseline.
   const previous =
     input.previous?.policy === policy &&
-    (!input.criteriaSignature ||
-      input.previous.criteriaSignature === input.criteriaSignature)
+    sameCriteria(input.previous.criteriaSignature, input.criteriaSignature)
       ? input.previous
       : null;
   const baseline: AlertBaseline = {
@@ -80,6 +122,21 @@ export function evaluateAlertPolicy(input: {
       criteriaSignature: input.criteriaSignature,
     },
     changes: AlertChange[] = [];
+  if (input.outside?.length)
+    baseline.outside = Object.fromEntries(
+      input.outside.map((l) => [
+        l.id,
+        {
+          destination: destination(l),
+          ask: l.askingPrice,
+          availability: l.availability,
+        },
+      ]),
+    );
+  const upgrading =
+    previous &&
+    input.criteriaSignature &&
+    previous.criteriaSignature !== input.criteriaSignature;
   const listingsById = new Map(allListings.map((l) => [l.id, l]));
   const knownGroups = new Set<string>();
   for (const id of Object.keys(previous?.ads ?? {})) {
@@ -92,7 +149,21 @@ export function evaluateAlertPolicy(input: {
   const matches = [...matchingAds].sort((a, b) => a.id.localeCompare(b.id));
   for (const l of matches) {
     const old = previous?.ads[l.id];
-    if (previous && !old) {
+    const priorOutside = previous?.outside?.[l.id];
+    const routeOnly =
+      priorOutside &&
+      priorOutside.destination === destination(l) &&
+      priorOutside.ask === l.askingPrice &&
+      priorOutside.availability === l.availability;
+    const oldEvidence =
+      upgrading &&
+      Date.parse(l.lastObservedAt) <= Date.parse(previous.evaluatedAt);
+    if (
+      previous &&
+      !old &&
+      !oldEvidence &&
+      (!routeOnly || input.routeOnlyAlerts)
+    ) {
       const knownVehicle = !!l.groupId && knownGroups.has(l.groupId);
       if (policy === "ad" || !knownVehicle)
         changes.push({
@@ -148,7 +219,15 @@ export function evaluateAlertPolicy(input: {
   if (previous)
     for (const [id, old] of Object.entries(previous.ads)) {
       const l = listingsById.get(id);
-      if (l && l.availability !== old.availability)
+      if (
+        l &&
+        l.availability !== old.availability &&
+        !(
+          upgrading &&
+          l.lastObservedAt === old.observed &&
+          l.availability === "unknown"
+        )
+      )
         changes.push({
           listing: l,
           kind: "availability",

@@ -1,10 +1,10 @@
-import { loadTravelAtlas } from "./travel";
 import { createHash } from "node:crypto";
 import { db } from "./db";
 import { acquireLease, allListings, getSettings, getWorkspace } from "./store";
 import { searchSchema } from "../shared/schema";
-import { searchListings } from "../shared/search";
+import { prepareSearch } from "../shared/search";
 import {
+  searchSignature,
   evaluateAlertPolicy,
   parseAlertBaseline,
   type AlertChange,
@@ -37,27 +37,7 @@ export async function evaluateAlerts(force = false) {
       workspace = (await getWorkspace()).workspace,
       searches = await db.savedSearch.findMany();
     let created = 0;
-    const atlas = await loadTravelAtlas();
-    const travelVersion = atlas
-      ? createHash("sha256")
-          .update(
-            JSON.stringify({
-              graph: atlas.graph,
-              origins: [...atlas.origins].sort((a, b) =>
-                a.id.localeCompare(b.id),
-              ),
-              places: [...atlas.places].sort((a, b) =>
-                a.id.localeCompare(b.id),
-              ),
-              estimates: [...atlas.estimates].sort((a, b) =>
-                (a.originKey + ":" + a.destinationId).localeCompare(
-                  b.originKey + ":" + b.destinationId,
-                ),
-              ),
-            }),
-          )
-          .digest("hex")
-      : "none";
+    const prepared = prepareSearch(listings);
     for (const saved of searches) {
       await lease.renew();
       if (
@@ -69,20 +49,18 @@ export async function evaluateAlerts(force = false) {
       )
         continue;
       const filters = searchSchema.parse(JSON.parse(saved.filters));
+      const { rows, outside } = prepared.matchingAds(
+        filters,
+        workspace,
+        now.getTime(),
+      );
       const { baseline, changes } = evaluateAlertPolicy({
         allListings: listings,
-        matchingAds: searchListings(
-          listings,
-          { ...filters, grouped: false },
-          workspace,
-          now.getTime(),
-        ).rows,
+        matchingAds: rows,
+        outside,
+        routeOnlyAlerts: filters.routeOnlyAlerts,
         previous: parseAlertBaseline(saved.baseline),
-        criteriaSignature: JSON.stringify({
-          filters,
-          travelVersion,
-          schema: 2,
-        }),
+        criteriaSignature: searchSignature(filters),
         policy: filters.alertPolicy,
         crosspostAlerts: filters.crosspostAlerts,
         bidAlerts: saved.bidAlerts,

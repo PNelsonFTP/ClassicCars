@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 test("real snapshot search, review, shortlist, notes, comparison and reload persistence", async ({
   page,
@@ -419,7 +420,14 @@ test("source coverage exposes dated methods, evidence and actionable next steps"
   await expect(
     row.getByRole("link", { name: "Source evidence 2" }),
   ).toHaveAttribute("href", "https://www.jwsclassics.com/inventory/");
-  expect(await page.locator("tbody summary").count()).toBe(26);
+  await expect(page.locator("tbody summary")).toHaveCount(
+    JSON.parse(readFileSync("config/sources.json", "utf8")).length,
+  );
+  await expect(
+    page.getByRole("table", {
+      name: "Nearby vehicle groups and ad coverage by source",
+    }),
+  ).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth + 1,

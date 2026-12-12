@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { listingSchema } from "../shared/schema";
+import { defaultSearch, listingSchema } from "../shared/schema";
 import {
   evaluateAlertPolicy,
+  searchSignature,
   parseAlertBaseline,
 } from "../shared/alert-policy";
 import {
@@ -30,6 +31,88 @@ const car = (id: string, extra: Record<string, unknown> = {}) =>
     availability: "active",
     ...extra,
   });
+describe("saved travel rules", () => {
+  const criteriaSignature = searchSignature(defaultSearch());
+  const other = car("waiting"),
+    current = car("existing");
+  const previous = evaluateAlertPolicy({
+    allListings: [current, other],
+    matchingAds: [current],
+    outside: [other],
+    previous: null,
+    criteriaSignature,
+    now,
+  }).baseline;
+  it("suppresses only route-only introductions while preserving market changes", () => {
+    const rows = [
+      other,
+      car("new"),
+      car("existing", { askingPrice: 35500, availability: "pending" }),
+    ];
+    const input = {
+      allListings: rows,
+      matchingAds: rows,
+      previous,
+      criteriaSignature,
+      now,
+    };
+    expect(
+      evaluateAlertPolicy(input).changes.map((c) => [c.listing.id, c.kind]),
+    ).toEqual([
+      ["existing", "asking-price"],
+      ["new", "new-match"],
+      ["existing", "availability"],
+    ]);
+    expect(
+      evaluateAlertPolicy({ ...input, routeOnlyAlerts: true }).changes.map(
+        (c) => c.listing.id,
+      ),
+    ).toContain("waiting");
+    expect(
+      evaluateAlertPolicy({
+        ...input,
+        criteriaSignature: searchSignature({
+          ...defaultSearch(),
+          originKey: "other",
+        }),
+      }).changes,
+    ).toEqual([]);
+    const changed = car("waiting", { askingPrice: 31000 });
+    expect(
+      evaluateAlertPolicy({
+        ...input,
+        allListings: [changed],
+        matchingAds: [changed],
+      }).changes.map((c) => c.kind),
+    ).toEqual(["new-match"]);
+  });
+  it("migrates a versioned road table without announcing the backfill or losing fresh ads", () => {
+    const later = "2026-09-09T00:00:00Z";
+    const rows = [
+      other,
+      car("new", { firstSeenAt: later, lastObservedAt: later }),
+      car("existing", { askingPrice: 36000, availability: "unknown" }),
+    ];
+    const legacy = {
+      ...previous,
+      outside: undefined,
+      criteriaSignature: JSON.stringify({
+        schema: 2,
+        travelVersion: "old",
+        filters: defaultSearch(),
+      }),
+    };
+    expect(
+      evaluateAlertPolicy({
+        allListings: rows,
+        matchingAds: rows,
+        previous: legacy,
+        criteriaSignature,
+        now: new Date(later),
+      }).changes.map((c) => c.kind),
+    ).toEqual(["asking-price", "new-match"]);
+  });
+});
 describe("vehicle versus ad alert semantics", () => {
   it("keeps first and legacy baselines quiet", () => {
     const a = car("a");

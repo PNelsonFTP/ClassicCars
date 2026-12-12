@@ -1,3 +1,4 @@
+import { gzipSync } from "node:zlib";
 import { isOffsite } from "../shared/travel";
 import { enrichTravel, loadTravelAtlas } from "./travel";
 import { createHash, randomUUID } from "node:crypto";
@@ -40,6 +41,7 @@ import {
 } from "node:fs/promises";
 import { mergeVehicleGeography } from "../shared/location-merge";
 import { redactPublicListing } from "./public-redaction";
+import { mergeSpecs } from "./ingest/vehicle-claims";
 export async function getSettings(): Promise<Settings> {
   const row = await db.setting.findUnique({ where: { key: "settings" } });
   return settingsSchema.parse(row ? JSON.parse(row.value) : {});
@@ -65,10 +67,18 @@ export async function saveSettings(settings: Settings) {
     }
   });
 }
-export async function allListings(now = Date.now()): Promise<Listing[]> {
+export async function allListings(
+  now = Date.now(),
+  sourceId?: string,
+): Promise<Listing[]> {
   const settings = await getSettings();
   return enrichTravel(
-    (await db.listing.findMany()).map((row) => {
+    (
+      await db.listing.findMany({
+        where: sourceId ? { sourceId } : undefined,
+        select: { payload: true },
+      })
+    ).map((row) => {
       const l = listingSchema.parse(JSON.parse(row.payload));
       return projectFreshness(
         l,
@@ -110,6 +120,19 @@ export function mergeObservation(
   const preserveDetails =
     !detail &&
     !!(old.lastDetailObservedAt || old.parserVersion.includes("detail"));
+  const keepStatus =
+    preserveDetails &&
+    (incoming.sourceAvailability || incoming.availability) === "unknown";
+  const retainedEvidence: Listing["fieldEvidence"] = {};
+  if (keepStatus && old.fieldEvidence.availability)
+    retainedEvidence.availability = old.fieldEvidence.availability;
+  if (
+    preserveDetails &&
+    incoming.askingPrice == null &&
+    !incoming.priceOnRequest &&
+    old.fieldEvidence.askingPrice
+  )
+    retainedEvidence.askingPrice = old.fieldEvidence.askingPrice;
   return applyOverrides({
     ...old,
     ...incoming,
@@ -131,12 +154,7 @@ export function mergeObservation(
       ...old.fieldEvidence,
       ...incoming.fieldEvidence,
       ...retainedReviewEvidence(old, incoming),
-      ...(preserveDetails &&
-      incoming.askingPrice == null &&
-      !incoming.priceOnRequest &&
-      old.fieldEvidence.askingPrice
-        ? { askingPrice: old.fieldEvidence.askingPrice }
-        : {}),
+      ...retainedEvidence,
     },
     lastDetailAttemptAt:
       incoming.lastDetailAttemptAt || old.lastDetailAttemptAt,
@@ -157,19 +175,25 @@ export function mergeObservation(
       preserveDetails && isOffsite(old)
         ? old.routeUnknownReason
         : incoming.routeUnknownReason,
-    specs: { ...old.specs, ...incoming.specs },
+    seller:
+      incoming.seller.type === "unknown" &&
+      incoming.seller.name === "Seller detail pending" &&
+      old.fieldEvidence.dealer?.value === old.seller.name
+        ? {
+            ...old.seller,
+            location: incoming.seller.location || old.seller.location,
+          }
+        : incoming.seller,
+    specs: mergeSpecs(old.specs, incoming.specs),
     photos: incoming.photos.length ? incoming.photos : old.photos,
     identifier: incoming.identifier || old.identifier,
     stockNumber: incoming.stockNumber || old.stockNumber,
-    availability:
-      preserveDetails && incoming.availability === "unknown"
-        ? old.availability
-        : incoming.availability,
-    sourceAvailability:
-      preserveDetails &&
-      (incoming.sourceAvailability || incoming.availability) === "unknown"
-        ? old.sourceAvailability || old.availability
-        : incoming.sourceAvailability || incoming.availability,
+    availability: keepStatus
+      ? old.sourceAvailability || old.availability
+      : incoming.sourceAvailability || incoming.availability,
+    sourceAvailability: keepStatus
+      ? old.sourceAvailability || old.availability
+      : incoming.sourceAvailability || incoming.availability,
     sourceRecord: incomingSource
       ? {
           ...incomingSource,
@@ -181,6 +205,13 @@ export function mergeObservation(
           fieldEvidence: {
             ...old.sourceRecord?.fieldEvidence,
             ...incomingSource.fieldEvidence,
+            ...retainedEvidence,
+            ...(detail && incoming.fieldEvidence.availability
+              ? { availability: incoming.fieldEvidence.availability }
+              : {}),
+            ...(detail && incoming.fieldEvidence.askingPrice
+              ? { askingPrice: incoming.fieldEvidence.askingPrice }
+              : {}),
           },
         }
       : undefined,
@@ -467,10 +498,31 @@ export async function exportSnapshot(outputDirectory = "public/data") {
     await writeFile(`${outputDirectory}/${filename}`, body);
     for (const l of rows) detailFiles[l.id] = filename;
   }
+  const projection = catalogSnapshot(result, detailFiles);
   await writePublic(
-    `${outputDirectory}/catalog.json`,
-    JSON.stringify(packCatalog(catalogSnapshot(result, detailFiles))),
+    outputDirectory + "/catalog.json",
+    JSON.stringify(packCatalog(projection)),
   );
+  const encoded = JSON.stringify(projection);
+  const decodedSha256 = createHash("sha256").update(encoded).digest("hex");
+  const compressed = gzipSync(encoded);
+  const sha256 = createHash("sha256").update(compressed).digest("hex");
+  const asset = "catalog-" + sha256 + ".gz";
+  await writeFile(outputDirectory + "/" + asset + ".tmp", compressed);
+  await rename(
+    outputDirectory + "/" + asset + ".tmp",
+    outputDirectory + "/" + asset,
+  );
+  await writePublic(
+    outputDirectory + "/version.json",
+    JSON.stringify({ sha256, decodedSha256, generatedAt: result.generatedAt }) +
+      "\n",
+  );
+  for (const name of await readdir(outputDirectory)) {
+    if (/^catalog-[a-f0-9]{64}\.gz$/.test(name) && name !== asset)
+      await unlink(outputDirectory + "/" + name);
+  }
+
   const currentFiles = new Set(
     Object.values(detailFiles).map((file) => file.slice("details/".length)),
   );

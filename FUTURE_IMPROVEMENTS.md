@@ -1,5 +1,15 @@
 # Future improvements and acceptance status
 
+## December 12, 2026 follow-up
+
+[Implemented search, data and collector changes](docs/SEARCH_AND_INVENTORY_2026-12-12.md) include faster matching, evidence replay, location controls, saved-search fixes and structured coverage. Remaining work in priority order follows.
+
+1. Measure mobile startup on the deployed Pages host, including repeat visits, bandwidth and cache headers. Revisit background indexing if the larger catalog stalls on slower devices.
+2. Compare observed yield and elapsed times for the first coordinated full cycles and their paired checks. Review false positives in seller claims and missing evidence as new samples arrive.
+3. Seek authorized Midwest dealer exports with stable stock IDs and confirmed vehicle cities. Compare net new nearby groups. Use the specialty plan only with a provider allowing those queries. The eBay integration still needs permissions, credentials and a whole-vehicle scope check.
+4. Review unresolved cities, off-site locations and missing graph segments separately. Renew the dated routing graph before expiry. Keep potential duplicate ads separate until supported by strong evidence or reviewed decisions.
+5. Prioritize authorized auction data with explicit start, end, timezone and outcome fields. Retain source pauses and blocked-task history until an authorized check succeeds.
+
 ## December 11 inventory refresh
 
 The December 11 refresh retains **5,949 ads / 5,908 groups**, including **5,930 public ads / 5,895 public groups**. It added **83 ads**, recorded **90 numeric asking-price changes** (72 decreases, 18 increases), and refreshed details for **322 distinct ads**. No previously tracked ads changed to seller-reported sold.

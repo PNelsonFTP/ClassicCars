@@ -13,8 +13,10 @@ export default function TravelControls({
   data,
   base,
   saveHome,
+  quality,
 }: {
   filters: Search;
+  quality: ReturnType<typeof travelQuality>;
   onChange: (s: Search) => void;
   data: Snapshot;
   base: string;
@@ -28,7 +30,7 @@ export default function TravelControls({
   const origin = data.travelAtlas?.origins.find(
     (p) => placeKey(p) === filters.originKey,
   );
-  const quality = travelQuality(data.listings, filters);
+
   const availabilityPreset =
     filters.availability.length === 1 && filters.availability[0] === "active"
       ? "active"
@@ -144,6 +146,7 @@ export default function TravelControls({
             }
           >
             <option value="approximate">Approximate city drive</option>
+            <option value="estimated">Estimated drive up to the limit</option>
             <option value="strict">Reported vehicle routes only</option>
           </select>
         </label>
@@ -151,7 +154,7 @@ export default function TravelControls({
           Planning margin
           <select
             aria-label="Planning margin"
-            disabled={filters.travelMode === "strict"}
+            disabled={filters.travelMode !== "approximate"}
             value={filters.planningBuffer}
             onChange={(e) =>
               onChange({
@@ -167,8 +170,10 @@ export default function TravelControls({
         <label>
           <input
             type="checkbox"
-            disabled={filters.travelMode === "strict"}
-            checked={filters.includeBorderline}
+            disabled={filters.travelMode !== "approximate"}
+            checked={
+              filters.travelMode === "approximate" && filters.includeBorderline
+            }
             onChange={(e) =>
               onChange({ ...filters, includeBorderline: e.target.checked })
             }
@@ -238,6 +243,34 @@ export default function TravelControls({
       )}
       <details>
         <summary>Change starting city or ZIP</summary>
+        {!!data.travelAtlas?.origins.length && (
+          <div className="button-row">
+            Road tables available
+            {data.travelAtlas.origins.map((p) => (
+              <button
+                type="button"
+                className="button secondary"
+                key={p.id}
+                disabled={placeKey(p) === filters.originKey}
+                onClick={async () => {
+                  try {
+                    if (saveHome) await saveHome(p);
+                    onChange({
+                      ...filters,
+                      originKey: placeKey(p),
+                      originLabel: p.city + ", " + p.state,
+                    });
+                    setError("");
+                  } catch (e) {
+                    setError((e as Error).message);
+                  }
+                }}
+              >
+                {p.city}, {p.state}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="button-row">
           <input
             aria-label="Starting city or ZIP"

@@ -43,6 +43,7 @@ const receipt = {
         "package-lock.json",
         "public/data/snapshot.json",
         "public/data/catalog.json",
+        "public/data/version.json",
         "public/data/travel.json",
       ].map(async (file) => [file, await digest(file)]),
     ),

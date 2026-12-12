@@ -534,6 +534,32 @@
     }
   },
   {
+    "id": "nextgen",
+    "name": "NextGen Classic Cars of Illinois",
+    "category": "Classic dealer",
+    "url": "https://nextgenclassiccars.com/inventory/",
+    "status": "partial",
+    "scope": "Addison, IL · current dealer catalog only",
+    "note": "Captions in Current Inventory, excluding cars in preparation. No marketplace links followed. Advertised city only.",
+    "enabled": true,
+    "origins": ["https://nextgenclassiccars.com"],
+    "inventory": ["https://nextgenclassiccars.com/inventory/"],
+    "nationwideInventory": ["https://nextgenclassiccars.com/inventory/"],
+    "detailMode": "catalog-only",
+    "delayMs": 10000,
+    "dailyRequestLimit": 30,
+    "access": {
+      "method": "Deterministic public HTML",
+      "checkedAt": "2026-12-12T18:50:26.854Z",
+      "outcome": "Collector policy check passed and inventory returned named, dated sections with dealer-hosted media IDs.",
+      "nextStep": "Seek a dealer feed for stable stock identifiers, prices and confirmed vehicle locations.",
+      "evidenceUrls": [
+        "https://nextgenclassiccars.com/robots.txt",
+        "https://nextgenclassiccars.com/inventory/"
+      ]
+    }
+  },
+  {
     "id": "jws",
     "name": "JWS Classics",
     "category": "Classic dealer",

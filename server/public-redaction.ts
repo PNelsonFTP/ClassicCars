@@ -12,10 +12,33 @@ const privateKey = (key: string) =>
   /(?:^|[._])(?:vin|identifier|cowltag|sellercontact|email|phone)(?:$|[._])/i.test(
     key,
   );
-function publicEvidence(record: Listing["fieldEvidence"]) {
+// Some sellers copy the complete chassis identifier into the stock field.
+// Keep both for local matching while excluding equivalent public stock aliases.
+function identifierAlias(identifier: Listing["identifier"], value: unknown) {
+  if (!identifier || typeof value !== "string") return false;
+  const canonical = (s: string) =>
+    s
+      .normalize("NFKC")
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, "");
+  const id = canonical(identifier);
+  return (
+    id.length > 0 &&
+    canonical(value.replace(/^stock(?:\s*number|\s*no)?\s*[:#-]?\s*/i, "")) ===
+      id
+  );
+}
+function publicEvidence(
+  record: Listing["fieldEvidence"],
+  identifier: Listing["identifier"],
+) {
   return Object.fromEntries(
     Object.entries(record)
-      .filter(([key]) => !privateKey(key))
+      .filter(
+        ([key, e]) =>
+          !privateKey(key) &&
+          !(/stock/i.test(key) && identifierAlias(identifier, e.value)),
+      )
       .map(([key, evidence]) => [
         key,
         {
@@ -38,6 +61,9 @@ export function redactPublicListing(l: Listing): Listing {
   return {
     ...l,
     identifier: null,
+    stockNumber: identifierAlias(l.identifier, l.stockNumber)
+      ? null
+      : l.stockNumber,
     photos: feedAllowsPublicImages(l) ? l.photos : [],
     locationDisclosure: l.userOverrides?.vehicleLocation
       ? {
@@ -52,8 +78,8 @@ export function redactPublicListing(l: Listing): Listing {
     sourceRecord: undefined,
     evidenceRef: undefined,
     originalSellerText: "",
-    fieldEvidence: publicEvidence(l.fieldEvidence),
-    specs: publicEvidence(l.specs),
+    fieldEvidence: publicEvidence(l.fieldEvidence, l.identifier),
+    specs: publicEvidence(l.specs, l.identifier),
     description: cleanText(l.description),
     identityNotes: l.identityNotes
       .filter((n) => !n.startsWith("User-reviewed correction:"))

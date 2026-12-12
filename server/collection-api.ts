@@ -50,7 +50,12 @@ export function registerCollectionRoutes(app: FastifyInstance) {
     const query = z
       .object({ sourceId: z.string().optional() })
       .parse(req.query);
-    return operations.progress(query.sourceId);
+    const catalogOnly = new Set(
+      (await sources())
+        .filter((s) => s.detailMode === "catalog-only")
+        .map((s) => s.id),
+    );
+    return operations.progress(query.sourceId, catalogOnly);
   });
   app.get("/api/source-health", () => operations.allHealth());
   app.post("/api/source-health/:sourceId/review", async (req) => {
@@ -75,7 +80,10 @@ export function registerCollectionRoutes(app: FastifyInstance) {
       body.reason,
     );
     if (body.action === "pause") return { health, job: null };
-    await operations.reopenSourceTasks(sourceId);
+    await operations.reopenSourceTasks(
+      sourceId,
+      source?.detailMode !== "catalog-only",
+    );
     const job = await operations.enqueue({
       scope: body.scope,
       sourceId,
@@ -99,8 +107,17 @@ export function registerCollectionRoutes(app: FastifyInstance) {
         reason: z.string().trim().min(8).max(1000),
       })
       .parse(req.body);
-    if (!(await sources()).some((s) => s.id === body.sourceId && s.enabled))
-      throw Error("Source must already be enabled and permitted.");
+    if (
+      !(await sources()).some(
+        (s) =>
+          s.id === body.sourceId &&
+          s.enabled &&
+          s.detailMode !== "catalog-only",
+      )
+    )
+      throw Error(
+        "Detail collection must be enabled and permitted for this source.",
+      );
     const queue = await operations.retryDetail(
       body.sourceId,
       body.listingId,

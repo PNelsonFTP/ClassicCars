@@ -16,19 +16,26 @@ const [command, ...args] = process.argv.slice(2),
     args.find((a) => a.startsWith("--limit="))?.split("=")[1] || 20,
   );
 try {
-  if (command === "collect")
+  if (command === "collect") {
+    const full = args.includes("--full"),
+      paired = args.includes("--paired");
+    if (paired && !full) throw Error("--paired requires --full.");
+    if (full && (args.includes("--smoke") || args.includes("--nationwide")))
+      throw Error(
+        "--full is a separate coordinated scan. Omit --smoke and --nationwide.",
+      );
     console.log(
       JSON.stringify(
         await collect(
-          args.includes("--nationwide") ? "nationwide" : "regional",
+          full || args.includes("--nationwide") ? "nationwide" : "regional",
           args.find((a) => a.startsWith("--source="))?.split("=")[1],
-          collectionCliCaps(args),
+          { ...collectionCliCaps(args), full, paired },
         ),
         null,
         2,
       ),
     );
-  else if (command === "geocode") console.log(await geocodeListings(limit));
+  } else if (command === "geocode") console.log(await geocodeListings(limit));
   else if (command === "route") console.log(await routeListings(limit));
   else if (command === "snapshot") console.log(await exportSnapshot());
   else if (command === "import") {

@@ -1,3 +1,4 @@
+import { gunzipSync } from "node:zlib";
 import assert from "node:assert/strict";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
@@ -53,6 +54,19 @@ assert.deepEqual(
 assert(atlas.estimates.length > 0, "No real road estimates were published");
 const sha = (s: string | Buffer) =>
   createHash("sha256").update(s).digest("hex");
+const version = await readJSON("data/version.json");
+assert.match(version.sha256, /^[a-f0-9]{64}$/);
+assert.equal(version.generatedAt, catalog.generatedAt);
+const compressed = await readFile(
+  path.join(root, "data", "catalog-" + version.sha256 + ".gz"),
+);
+assert.equal(sha(compressed), version.sha256);
+assert.equal(sha(gunzipSync(compressed)), version.decodedSha256);
+assert.deepEqual(
+  JSON.parse(gunzipSync(compressed).toString()),
+  catalog,
+  "Fast and compatibility catalogs differ",
+);
 function safeListing(row: unknown) {
   checkPrivate(row);
   const l = listingSchema.parse(row);
@@ -71,14 +85,22 @@ assert.deepEqual(
   snapshot.listings.map((l) => l.id),
   catalog.listings.map((l) => l.id),
 );
+const remaining = new Map(snapshot.listings.map((l) => [l.id, l]));
+assert.equal(remaining.size, snapshot.listings.length);
 let chunks = 0;
 for (const file of new Set(Object.values(catalog.detailFiles || {}))) {
   assert(/^details\/[a-f0-9]{24}\.json$/.test(file), "Unexpected detail path");
   const bytes = await readFile(path.join(root, "data", file));
   assert.equal(sha(bytes).slice(0, 24), path.basename(file, ".json"));
-  for (const row of JSON.parse(bytes.toString())) safeListing(row);
+  for (const row of JSON.parse(bytes.toString())) {
+    const item = safeListing(row);
+    assert.equal(catalog.detailFiles?.[item.id], file);
+    assert.deepEqual(item, remaining.get(item.id));
+    remaining.delete(item.id);
+  }
   chunks++;
 }
+assert.equal(remaining.size, 0, "Missing detail records");
 const manifest = await readJSON("places/manifest.json");
 let places = 0;
 for (const state of manifest.states) {

@@ -55,7 +55,10 @@
     "places:download": "python3 scripts/download-place-sources.py",
     "roads:prepare": "node scripts/prepare-road-graph.mjs",
     "roads:serve": "node scripts/prepare-road-graph.mjs --serve",
-    "roads:verify": "node --import tsx scripts/verify-road-samples.ts"
+    "roads:verify": "node --import tsx scripts/verify-road-samples.ts",
+    "replay:evidence": "node --import tsx scripts/replay-evidence.ts",
+    "benchmark:search": "node --import tsx scripts/benchmark-search.ts",
+    "benchmark:browser": "node scripts/benchmark-browser.mjs"
   },
   "dependencies": {
     "@fastify/cors": "^11.0.0",
@@ -67,16 +70,16 @@
     "@tailwindcss/postcss": "^4.1.18",
     "cheerio": "^1.1.2",
     "dotenv": "^17.2.3",
-    "fastify": "5.12.3",
+    "fastify": "5.12.9",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.577.0",
-    "next": "16.3.4",
+    "next": "16.5.1",
     "nodemailer": "^10.0.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "robots-parser": "^3.0.1",
     "tailwindcss": "^4.1.18",
-    "zod": "4.5.4"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
@@ -96,6 +99,8 @@
   },
   "overrides": {
     "deepmerge-ts": "^8.0.0",
-    "mysql2": "^3.24.0"
+    "mysql2": "^3.24.0",
+    "effect": "3.22.6",
+    "css-what": "8.1.0"
   }
 }

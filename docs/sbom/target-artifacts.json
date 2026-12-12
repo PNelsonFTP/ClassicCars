@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-10-22T01:43:37.821Z",
+  "generatedAt": "2026-12-12T18:55:19.904Z",
   "node": "v26.7.0",
   "platform": "darwin",
   "architecture": "arm64",
-  "lockfileSha256": "cdd0f7991945234d59d82283f2a974b7e77efa6302aae60116d4066081cdb1aa",
+  "lockfileSha256": "80a963177db475e357b6d91e027662a95e7a45aacc749397a1040c7352f0231c",
   "nativeAndWasmArtifacts": [
     {
       "path": "node_modules/.prisma/client/query_compiler_fast_bg.wasm",
@@ -50,24 +50,24 @@
       "embeddedComponentVersions": "not inferred from owning package or filename"
     },
     {
-      "path": "node_modules/@img/sharp-darwin-arm64/lib/sharp-darwin-arm64-0.35.4.node",
+      "path": "node_modules/@img/sharp-darwin-arm64/lib/sharp-darwin-arm64-0.35.6.node",
       "kind": "native-node-addon",
-      "bytes": 280256,
-      "sha256": "389121ae6516bd89e92fa81b68d94b09e0b084cc53d57919e2140a73d9e3ca4c",
+      "bytes": 280272,
+      "sha256": "c70d340c4cf655da4ec2a78d1def4ce3bc7b54054d8bd60a5a5dd75dd31aadc7",
       "owningPackage": {
         "name": "@img/sharp-darwin-arm64",
-        "version": "0.35.4"
+        "version": "0.35.6"
       },
       "embeddedComponentVersions": "not inferred from owning package or filename"
     },
     {
       "path": "node_modules/@next/swc-darwin-arm64/next-swc.darwin-arm64.node",
       "kind": "native-node-addon",
-      "bytes": 88930328,
-      "sha256": "d9968e32edd926ed8d26b087bf483774c58b83c869c8c189e4e6158dac6d054e",
+      "bytes": 94225704,
+      "sha256": "01f118233944ddb29034968626c27739eb091b4210cd4fc664e3d67a1cc6b6de",
       "owningPackage": {
         "name": "@next/swc-darwin-arm64",
-        "version": "16.3.4"
+        "version": "16.5.1"
       },
       "embeddedComponentVersions": "not inferred from owning package or filename"
     },
@@ -96,11 +96,11 @@
     {
       "path": "node_modules/@rolldown/binding-darwin-arm64/rolldown-binding.darwin-arm64.node",
       "kind": "native-node-addon",
-      "bytes": 16556000,
-      "sha256": "5ffd080b2e52e7997659a073b65ccf17d30b96b65aa4877058c5a1c1014c8d4b",
+      "bytes": 20261168,
+      "sha256": "327fb9fd7339dc89cb89c8ae1463fae0efc793fdafe24b7ed134f0731081110e",
       "owningPackage": {
         "name": "@rolldown/binding-darwin-arm64",
-        "version": "1.2.7"
+        "version": "1.4.0"
       },
       "embeddedComponentVersions": "not inferred from owning package or filename"
     },
@@ -155,7 +155,7 @@
       "sha256": "f37ae8e0ee713aed2aa405539a82994cc28473348a4e23e219760e52eabb07e3",
       "owningPackage": {
         "name": "next",
-        "version": "16.3.4"
+        "version": "16.5.1"
       },
       "embeddedComponentVersions": "not inferred from owning package or filename"
     },
@@ -163,10 +163,10 @@
       "path": "node_modules/next/dist/compiled/@vercel/og/resvg.wasm",
       "kind": "webassembly",
       "bytes": 1378357,
-      "sha256": "6332e8ff5ef63cb18592370d4f799c8551d886c90b8563e1323fdabee2371e24",
+      "sha256": "9c1f8f54b842fcda3b72b06eba94a20b907958c443d73178da32b21ccb57b9bb",
       "owningPackage": {
         "name": "@vercel/og",
-        "version": "0.11.1"
+        "version": "1.0.1"
       },
       "embeddedComponentVersions": "not inferred from owning package or filename"
     },
@@ -177,7 +177,7 @@
       "sha256": "7ba9c9483c8c38a468e9aef4a95ed72fad8a43594be8e5123eb3bdb6479edf5b",
       "owningPackage": {
         "name": "@vercel/og",
-        "version": "0.11.1"
+        "version": "1.0.1"
       },
       "embeddedComponentVersions": "not inferred from owning package or filename"
     },
@@ -188,7 +188,7 @@
       "sha256": "be2dc7da3885e55013c8da58d7ba356705d932459db94ada37d5de2fa8733cfe",
       "owningPackage": {
         "name": "next",
-        "version": "16.3.4"
+        "version": "16.5.1"
       },
       "embeddedComponentVersions": "not inferred from owning package or filename"
     },

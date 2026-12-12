@@ -1,6 +1,12 @@
 # MuscleScout
 
-Inventory refreshed and published December 11, 2026 at [MuscleScout on GitHub Pages](https://pnelsonftp.github.io/ClassicCars/). All six CI jobs passed. [Live verification](docs/validation/github-pages-2026-12-11.json) passed, including approximate four-hour results, city/ZIP lookup, mobile layouts and exact hashes for all 118 public JSON files. See [delivery status](docs/DELIVERY.md) for the deployed commit and workflow records.
+**December 12 search update** · [Changes, results and operating notes](docs/SEARCH_AND_INVENTORY_2026-12-12.md) · [Collection](docs/COLLECTION.md) · [Evidence replay](docs/EVIDENCE_REPLAY.md) · [SBOM](SBOM.md)
+
+The repository includes 5,933 public ads in 5,898 groups. Search by generation, year, engine, trim, transmission, seller or city. Try **C3**, **Fox body**, **69 Camaro** or **SS**. About four hours from Wheaton returns 508 ads at export time. Choose **Estimated drive up to the limit** for the 335 ads whose central estimate is at most four hours. Chicago, Naperville and Milwaukee have road tables too.
+
+The update reprocessed earlier evidence and added three ads from one Illinois dealer. Other ads retain their original observation dates. A push runs validation. GitHub Pages uses a separate manual deployment.
+
+The last verified live inventory was published December 11, 2026 at [MuscleScout on GitHub Pages](https://pnelsonftp.github.io/ClassicCars/). All six CI jobs passed. [Live verification](docs/validation/github-pages-2026-12-11.json) passed, including approximate four-hour results, city/ZIP lookup, mobile layouts and exact hashes for all 118 public JSON files. See [delivery status](docs/DELIVERY.md) for the deployed commit and workflow records.
 
 The October 21 update adds **about-four-hour road travel**, city/ZIP home controls, visible near-limit matches and a static travel table for GitHub Pages. It also improves location evidence, collector recovery/priority, duplicate stock matching, alerts and publication checks. See the [implementation and operating guide](docs/TRAVEL_AND_RESULTS_IMPLEMENTATION.md); the [review](docs/LOCATION_AND_RESULTS_REVIEW_2026-10-21.md) retains the original measured gaps. That release retained October 19 inventory dates; geographic enrichment does not renew source observations. Its verification recorded 1,484 ads with road estimates and 488 default nearby ads (483 groups, including 157 near-limit ads). See the [verification record](docs/validation/travel-2026-10-21.json): 305 unit tests, 20 desktop/mobile tests and both static exports pass.
 
@@ -210,12 +216,12 @@ Alternatively, double-click `Launch MuscleScout.command` on macOS or `Launch Mus
 
 ## The first search
 
-- **Everyday classics · nearby** defaults to about four hours from Wheaton, IL, for 1960–1989 targets. Real city road baselines have a typical or extra planning buffer; near-limit cars and clearly labeled advertised-city destinations default on. Recent unknown/pending availability and unknown prices remain visible. Switch to reported vehicle routes only, exclude near-limit cars or change the 1/2/3/4/6-hour preset. No V8, price, transmission or condition preference is silently applied.
+- **Everyday classics · nearby** defaults to about four hours from Wheaton, IL, for 1960–1989 targets. Real city road baselines have a typical or extra planning buffer; near-limit cars and clearly labeled advertised-city destinations default on. Recent unknown/pending availability and unknown prices remain visible. Use the central estimate cutoff, require a reported vehicle location, exclude near-limit cars or change the 1/2/3/4/6-hour preset. No V8, price, transmission or condition preference is silently applied.
 - **Travel time unknown · review** opens unresolved target candidates, including catalog observations whose availability still needs detail review. They are not claimed to be within four hours.
 - **Broader regional ads** uses a road estimate up to about six hours (or a larger selected limit), independent of whether an ad was collected regionally or nationally. Collection envelopes remain discovery provenance, not driving boundaries.
 - **Include specialty Mustangs** starts off. It adds only the selected Mustang specialty branch, through the editable latest verified year. The initial SVT/Cobra selection does not include later ordinary Mustangs, Camaros or Corvettes. Seller-only specialty claims have their own review view; reviewed corrections can support the branch. The verified 2027 maximum comes from Ford’s marketed GTD announcement, not the calendar or ordinary Mustang retail page. GTD is an optional variant, not selected by default.
 - **Nationwide classics** removes the driving cap for usable US vehicle/advertised destinations and, when connected, queues broader collection URLs. It does not claim the national market is covered. Specialty remains independent. New nationwide endpoints are visibly partial until actually checked.
-- **Upcoming & live auctions** keeps bids and fees separate from asking prices. The one initially observed auction has unresolved phase/end/bid, so use availability “Any” to review it.
+- **Upcoming & live auctions** keeps bids and fees separate from asking prices. Use the separate unverified auction review for ads missing a confirmed phase. The December 12 export has no confirmed live or upcoming auctions.
 
 Cards open galleries, source links, evidence/claims, observation history, notes and correction tools. Shortlist and comparisons retain every underlying ad. Compare up to six cars; bid and asking-price rows remain separate. Maps distinguish reported vehicle and advertised city points, show the active origin, group nearby pins and credit OpenStreetMap. They never draw a fabricated four-hour circle. “More filters” offers include/exclude/known/unknown/min/max rules for the canonical specification fields.
 
@@ -223,7 +229,7 @@ Road estimates use the committed artifact without a hosted key. To update refere
 
 ## Three independent workspaces
 
-**Published snapshot** reads the compact dictionary-encoded `public/data/catalog.json`, with content-addressed detail files fetched only when an ad is opened. `snapshot.json` remains the full compatibility export. Source observation times and freshness policy are evaluated in the browser every 30 seconds; a frozen export does not look freshly checked. Notes, favorites, manual entries, searches and saved comparisons live in this browser, namespaced by `musclescout`, deployment base path and mode. Import merges existing state. Export the private workspace before clearing browser data.
+**Published snapshot** revalidates `public/data/version.json` and uses a SHA-256-addressed gzip catalog where supported. `catalog.json` remains available for compatibility. Opening an ad loads its verified detail file. A retired detail file prompts a version check and lookup by stable ad ID. `snapshot.json` remains the full compatibility export. Source observation times and freshness policy are evaluated in the browser every 30 seconds; a frozen export does not look freshly checked. Notes, favorites, manual entries, searches and saved comparisons live in this browser, namespaced by `musclescout`, deployment base path and mode. Import merges existing state. Export the private workspace before clearing browser data.
 
 **Sample** is available in development. Its seven fictional records and fictional route are labeled and isolated. Sample data is compiled out of production exports and is rejected by the real database importer.
 
@@ -236,6 +242,9 @@ npm run collect                           # bounded cycle across enabled adapter
 npm run collect -- --smoke                # one inventory page and one detail per source
 npm run collect -- --source=midwest --pages=2 --details=3
 npm run collect -- --nationwide
+npm run collect -- --full --pages=100 --details=50  # validated national-first coordinator
+npm run replay:evidence                   # dry-run on local ClassicCars evidence
+npm run replay:evidence -- --dealers      # dry-run on supported dealer caches
 npm run collect -- --fresh --pages=100 --details=0  # catalog refresh; details remain queued
 npm run geocode:listings -- --limit=20     # deliberate, cached city resolution
 npm run route:listings -- --limit=30       # requires ORS key; otherwise explicit no-op
@@ -260,7 +269,7 @@ Use **Add a manual listing** for your own Facebook Marketplace or other permitte
 
 ## Geocoding and road routes
 
-The published origin is a **Wheaton city representative point**, not a private address. Use the city/ZIP form for practical travel preferences. A different origin requires its own generated table; the UI explicitly leaves estimates unknown when one is absent. Connected advanced provider settings remain available. Seller location stays separate, and off-site stock never inherits a seller’s route.
+Road tables use representative points in **Wheaton** (default), **Chicago**, **Naperville** and **Milwaukee**. Use the city/ZIP form for practical travel preferences. A different origin requires its own generated table; the UI explicitly leaves estimates unknown when one is absent. Connected advanced provider settings remain available. Seller location stays separate, and off-site stock never inherits a seller’s route.
 
 Nominatim was deliberately chosen for **explicit, single-threaded, cached geocoding**, not autocomplete or a recurring enumeration service. Read its [usage policy](https://operations.osmfoundation.org/policies/nominatim/). The CLI waits at least 15 seconds between network queries, supplies an identifying User-Agent, limits each run, restricts to US locations and leaves ambiguous results unresolved. `MUSCLESCOUT_GEOCODER_URL` selects an alternative compatible endpoint; `MUSCLESCOUT_GEOCODER_CONTACT` can supply contact details in the User-Agent. Source geocodes remain in `GeoCache`. Database leases and persisted per-provider budgets serialize work across processes. Ambiguous records move to review instead of monopolizing later small runs; a reviewed retry explicitly invalidates their cache. Returned city, state, country and settlement evidence must agree before coordinates are accepted.
 
@@ -270,7 +279,7 @@ Without the key, `route` stays null. Straight-line miles never become drive minu
 
 ## Alerts
 
-Each saved search owns its filters, defaults version, schedule, vehicle/ad alert policy and selected delivery channel. Vehicle-level new-match policy is the default; new source/crosspost notifications are separately opt-in. Source-specific asking histories remain separate through grouping and undo. The first evaluation establishes a quiet baseline. Later evaluations can create new-match, meaningful asking-price and availability alerts. Bid-change and deadline alerts are opt-in; bids never become seller-price alerts. Existing searches do not silently adopt new app defaults; preview updated defaults and explicitly save the result.
+Each saved search owns its filters, defaults version, schedule, vehicle/ad alert policy and selected delivery channel. Vehicle-level new-match policy is the default; new source/crosspost notifications are separately opt-in. Source-specific asking histories remain separate through grouping and undo. The first evaluation establishes a quiet baseline. Deliberate edits to criteria reset the baseline. Updating a road table preserves price and status history. Alerts for a first match caused only by a route change require opt-in. Later evaluations can create new-match, meaningful asking-price and availability alerts. Bid-change and deadline alerts are opt-in; bids never become seller-price alerts. Existing searches do not silently adopt new app defaults; preview updated defaults and explicitly save the result.
 
 In-app delivery works with the running local worker. External delivery is off until you configure both the environment destination and the backend `webhookEnabled` or `emailEnabled` setting, then select that delivery channel for the saved search. Set `MUSCLESCOUT_WEBHOOK_URL`, or `MUSCLESCOUT_SMTP_URL`, `MUSCLESCOUT_EMAIL_TO` and optional `MUSCLESCOUT_EMAIL_FROM`. Digests freeze their membership and stable receiver keys, use bounded SMTP deadlines, and expose retry/blocked/uncertain/dead-letter states in connected Settings. Revoked saved-search delivery consent is checked before sending. Uncertain sends require explicit acknowledgment before retry; retired batches retain their audit identity. Destinations should deduplicate stable IDs on uncertain network outcomes; external exactly-once delivery is not guaranteed. No external message was sent during implementation. No seller contact, bidding or purchasing feature exists.
 

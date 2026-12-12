@@ -3,7 +3,7 @@ import { listingSchema, settingsSchema, type Listing } from "../shared/schema";
 const memory = vi.hoisted(() => ({
   state: new Map<string, string>(),
   listings: new Map<string, unknown>(),
-  pages: new Map<string, { ids: string[]; next: string[] }>(),
+  pages: new Map<string, { ids: string[]; next: string[]; html?: string }>(),
   calls: [] as string[],
   cacheHours: [] as number[],
   fails: new Map<string, Error>(),
@@ -27,6 +27,12 @@ vi.mock("node:fs/promises", async (importOriginal) => ({
 }));
 vi.mock("../server/db", () => ({
   db: {
+    $executeRaw: async (_sql: TemplateStringsArray, at: string, id: string) => {
+      const l = memory.listings.get(id) as Listing | undefined;
+      if (!l) return 0;
+      l.lastDetailAttemptAt = at;
+      return 1;
+    },
     ingestRun: {
       updateMany: async () => ({ count: 0 }),
       findFirst: async () => null,
@@ -90,7 +96,7 @@ vi.mock("../server/safe-fetch", () => ({
     memory.cacheHours.push(options.cacheHours);
     if (memory.fails.has(url)) throw memory.fails.get(url);
     return {
-      html: url,
+      html: memory.pages.get(url)?.html ?? url,
       url,
       observedAt: new Date().toISOString(),
       lastNetworkCheckedAt: new Date().toISOString(),
@@ -100,18 +106,29 @@ vi.mock("../server/safe-fetch", () => ({
   },
 }));
 vi.mock("../server/ingest/adapters", () => ({
-  parseInventory: (html: string) => {
-    const p = memory.pages.get(html);
+  parseInventory: (
+    _html: string,
+    source: { id: string },
+    context: { url: string },
+  ) => {
+    const p = memory.pages.get(context.url);
     if (!p) throw Error("Unknown fixture page");
+    const model =
+      source.id === "classiccars"
+        ? new URL(context.url).pathname
+            .split("/")
+            .at(-1)!
+            .replace(/^./, (m) => m.toUpperCase())
+        : "Camaro";
     return {
       listings: p.ids.map((id) =>
         listingSchema.parse({
           id,
-          sourceId: "fixture",
+          sourceId: source.id,
           sourceName: "Fixture dealer",
           sourceListingId: id,
-          title: "1969 Camaro",
-          model: "Camaro",
+          title: "1969 " + model,
+          model,
           year: 1969,
           url: "https://example.com/car/" + id,
           availability: "active",
@@ -158,6 +175,67 @@ beforeEach(() => {
   });
 });
 describe("collector integration with offline sources", () => {
+  it("pairs first, skips a verified redundant catalog, and restores direct collection on uncertain pagination", async () => {
+    const saved = memory.sources[0];
+    const national = ["mustang", "camaro", "corvette"].map(
+      (m) =>
+        "https://example.com/listings/find/1960-1989/" +
+        m +
+        "?country=united-states&ps=60",
+    );
+    const regional = national.map((u) =>
+      u.replace("&ps=60", "&distance=500&ps=60&zip=60187"),
+    );
+    const banner =
+      "1 vehicle matched</span>. Page <span>1</span> of <span>1.</span> 60 results per page";
+    try {
+      memory.sources[0] = Object.assign(
+        { ...saved, id: "classiccars", inventory: regional },
+        { nationwideInventory: national },
+      );
+      for (const url of [...national, ...regional])
+        memory.pages.set(url, {
+          ids: [new URL(url).pathname.split("/").at(-1)!],
+          next: [],
+          html: banner,
+        });
+      async function scan(paired = false) {
+        memory.calls.length = 0;
+        await collect("nationwide", "classiccars", {
+          pageCap: 10,
+          detailCap: 0,
+          full: true,
+          paired,
+        });
+        const nationalRun = memory.runs
+          .filter((r) => r.scope === "nationwide")
+          .at(-1)!;
+        return JSON.parse(nationalRun.stats as string).regionalCoverage;
+      }
+      expect(await scan()).toMatchObject({
+        method: "paired",
+        equivalent: true,
+        regionalOnly: 0,
+        changed: 0,
+      });
+      expect(memory.calls).toEqual([...national, ...regional]);
+      expect(await scan()).toMatchObject({ method: "derived" });
+      expect(memory.calls).toEqual(national);
+      expect(await scan(true)).toMatchObject({
+        method: "paired",
+        equivalent: true,
+      });
+      expect(memory.calls).toEqual([...national, ...regional]);
+      memory.pages.get(national[1])!.html = "Pagination template changed";
+      expect(await scan()).toMatchObject({
+        method: "fallback",
+        equivalent: false,
+      });
+      expect(memory.calls).toEqual([...national, ...regional]);
+    } finally {
+      memory.sources[0] = saved;
+    }
+  });
   it("uses retained page and independent detail queues under repeated 1/1 caps", async () => {
     for (let i = 0; i < 7; i++) {
       await collect("regional", "fixture", { pageCap: 1, detailCap: 1 });
@@ -334,7 +412,7 @@ it("separates repaired-run errors from retained source failure history", async (
   expect(memory.runs[0]).toEqual(originalFailure);
 });
 
-it("keeps catalog-only details pending without an endless automatic resume", async () => {
+it("completes the configured catalog without creating detail tasks or automatic resumes", async () => {
   Object.assign(memory.sources[0], { detailMode: "catalog-only" });
   try {
     const result = await collect("regional", "fixture", {
@@ -342,13 +420,39 @@ it("keeps catalog-only details pending without an endless automatic resume", asy
       detailCap: 50,
     });
     expect(memory.calls.every((url) => !url.includes("/car/"))).toBe(true);
+    expect(memory.listings.size).toBe(6);
+    expect((await operations.progress("fixture")).details).toEqual([]);
     expect(await operations.job(result.jobId!)).toMatchObject({
-      status: "partial",
+      status: "completed",
       nextRunAt: null,
     });
     expect(JSON.parse(memory.runs.at(-1)!.stats as string)).toMatchObject({
       detailCollectionDisabled: true,
       detailsSucceeded: 0,
+      remainingEnrichment: 0,
+      totalDetailBacklog: 0,
+    });
+  } finally {
+    Reflect.deleteProperty(memory.sources[0], "detailMode");
+  }
+});
+
+it("preserves earlier tasks unchanged and excluded from catalog-only backlog", async () => {
+  await collect("regional", "fixture", { pageCap: 1, detailCap: 1 });
+  const before = await operations.details("fixture");
+  expect(Object.keys(before.items)).toHaveLength(3);
+  Object.assign(memory.sources[0], { detailMode: "catalog-only" });
+  try {
+    const result = await collect("regional", "fixture", {
+      pageCap: 10,
+      detailCap: 5,
+    });
+    expect(result.status).toBe("finished");
+    expect(await operations.details("fixture")).toEqual(before);
+    expect(JSON.parse(memory.runs.at(-1)!.stats as string)).toMatchObject({
+      totalDetailBacklog: 0,
+      remainingEnrichment: 0,
+      detailRequests: 0,
     });
   } finally {
     Reflect.deleteProperty(memory.sources[0], "detailMode");

@@ -6,6 +6,23 @@ export function observedAvailability(
 ): Listing["availability"] {
   return listing.sourceAvailability || listing.availability;
 }
+/** The date of an affirmative seller status, independent of subsequent catalog sightings. */
+export function sellerStatusAt(listing: Listing): string | null {
+  const status = observedAvailability(listing);
+  if (status === "unknown" || status === "stale") return null;
+  const evidence = listing.fieldEvidence.availability;
+  if (evidence && (evidence.value !== status || evidence.basis === "unknown"))
+    return null;
+  // A ClassicCars catalog never supplies an active-status assertion.
+  const stamp =
+    evidence?.observedAt ||
+    (listing.sourceId === "classiccars" ? null : listing.lastObservedAt);
+  return stamp &&
+    Number.isFinite(Date.parse(stamp)) &&
+    Date.parse(stamp) <= Date.parse(listing.lastObservedAt)
+    ? stamp
+    : null;
+}
 export function projectFreshness(
   listing: Listing,
   staleDays = 14,
@@ -40,7 +57,40 @@ export function projectFreshness(
       availability = "live-auction";
   } else if (stale && ["active", "unknown"].includes(sourceAvailability))
     availability = "stale";
+  else if (sourceAvailability === "active") {
+    const stamp = sellerStatusAt(listing);
+    if (
+      !stamp ||
+      now - Date.parse(stamp) > staleDays * 864e5 ||
+      (listing.fieldEvidence.availability && Date.parse(stamp) > now)
+    )
+      availability = "unknown";
+  }
   return { ...listing, sourceAvailability, availability };
+}
+/** Keep the search index for a fixed input revision until a projected status changes. */
+export function freshnessProjection(
+  listings: Listing[],
+  policy?: Snapshot["freshnessPolicy"],
+) {
+  let previous: Listing[] | undefined;
+  return (now: number) => {
+    let changed = !previous;
+    const next = listings.map((listing, i) => {
+      const current = projectFreshness(
+        listing,
+        policy?.staleDays,
+        now,
+        policy?.auctionMaxAgeHours,
+      );
+      const old = previous?.[i];
+      if (old && current.availability === old.availability) return old;
+      changed = true;
+      return current;
+    });
+    if (changed || !previous) previous = next;
+    return previous;
+  };
 }
 export function projectSnapshot(
   snapshot: Snapshot,

@@ -3,6 +3,8 @@ import { describe, it, expect } from "vitest";
 import { defaultSearch, listingSchema, emptyWorkspace } from "../shared/schema";
 import {
   createPlaceIndex,
+  routeGap,
+  routeFailureKey,
   resolvePlace,
   resolveListingTravel,
   projectTravel,
@@ -18,9 +20,14 @@ import {
   type Place,
   type TravelAtlas,
 } from "../shared/travel-contract";
-import { matches, searchListings, quickSearch } from "../shared/search";
+import {
+  prepareSearch,
+  matches,
+  searchListings,
+  quickSearch,
+} from "../shared/search";
 import { searchPageFromBatches } from "../server/search-page-core";
-import { projectSnapshot } from "../shared/freshness";
+import { freshnessProjection, projectSnapshot } from "../shared/freshness";
 import { packCatalog, unpackCatalog } from "../shared/catalog";
 const now = Date.parse("2026-10-21T18:00:00Z"),
   date = new Date(now).toISOString();
@@ -112,6 +119,54 @@ function routed(minutes = 230) {
   return l;
 }
 describe("city and approximate road travel", () => {
+  it("reuses projected ads and routes until status or road evidence ages out", () => {
+    const project = freshnessProjection([routed()]);
+    const raw = project(now);
+    expect(project(now + 30000)).toBe(raw);
+    expect(project(now + 15 * 864e5)[0].availability).toBe("stale");
+    expect(project(now)[0].availability).toBe("active");
+    const p = prepareSearch(raw),
+      s = { ...defaultSearch(), travelMaxAgeDays: 1 };
+    const lookup = (t: number) => p.search(s, undefined, t).travel;
+    const valid = lookup(now);
+    expect(lookup(now + 864e5)).toBe(valid);
+    expect(lookup(now + 864e5 + 1)(raw[0]).minutes).toBeNull();
+    expect(lookup(now)(raw[0]).minutes).toBe(230);
+    expect(lookup(now - 1)(raw[0]).minutes).toBeNull();
+    expect(lookup(now)(raw[0]).minutes).toBe(230);
+  });
+  it("keeps advertised-city preference separate from the central estimate cutoff", () => {
+    const s = { ...defaultSearch(), travelMode: "estimated" as const };
+    expect(travelEligible(routed(240), s, now)).toBe(true);
+    expect(travelEligible(routed(240.01), s, now)).toBe(false);
+    expect(travelEligible(routed(240.01), defaultSearch(), now)).toBe(true);
+    expect(
+      travelEligible(
+        routed(100),
+        { ...s, allowAdvertisedLocation: false },
+        now,
+      ),
+    ).toBe(false);
+    expect(
+      travelEligible(routed(100), { ...s, travelMode: "strict" }, now),
+    ).toBe(false);
+  });
+  it("rejects moved origins and attributes failed routes only to that origin", () => {
+    const a = atlas();
+    a.estimates[0].originPoint[1] += 1;
+    const key = placeKey(origin);
+    a.unresolved[routeFailureKey(key, destination.id)] = "Test gap";
+    const [l] = projectTravel([car()], a);
+    expect(routeGap(l)).toBe("route");
+    expect(travelResult(l, defaultSearch(), now).reason).toContain("Test gap");
+    expect(
+      travelResult(l, { ...defaultSearch(), originKey: "other" }, now).reason,
+    ).not.toContain("Test gap");
+    expect(routeGap({ ...l, routeUnknownReason: "Off-site vehicle" })).toBe(
+      "offsite",
+    );
+    expect(routeGap(car())).toBe("city");
+  });
   it("resolves state-qualified names and dataset aliases without stripping City from natural names", () => {
     const index = createPlaceIndex([
       destination,

@@ -1,5 +1,9 @@
 # Operations and troubleshooting
 
+## December 12 upgrade
+
+Install with `npm ci`. Stop local writers and back up the database before the first updated collection. Consult [collection and queue migration](COLLECTION.md) and [optional evidence replay](EVIDENCE_REPLAY.md). Keep the original backup for downgrades. Public export now includes `version.json` and a hashed gzip catalog alongside the dictionary, full snapshot and detail files. Publish the whole build as one release. [Verification and benchmarks](SEARCH_AND_INVENTORY_2026-12-12.md) include the four supported origins and static deployment procedure.
+
 ## October 21 travel and maintenance commands
 
 The [travel/results operating guide](TRAVEL_AND_RESULTS_IMPLEMENTATION.md) documents place downloads, native road preprocessing, additional origins, offline reuse and static export checks. Ordinary Pages builds use the committed geographic artifacts; no routing service/key is needed at runtime. `npm run verify:travel` validates matching origins, graph context/age, catalog/chunk parity and the public-data scan. `npm run publish:prepare` runs the full verification path and writes a private receipt without Git or deployment actions.

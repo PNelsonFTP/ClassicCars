@@ -95,3 +95,59 @@ it("creates a private setup template for every source without granting authoriza
     expect(() => parseAuthorizedFeed(template)).toThrow();
   }
 });
+
+describe("NextGen dealer catalog", () => {
+  const source = sources.find((s) => s.id === "nextgen")!;
+  const context = {
+    url: source.inventory![0],
+    observedAt: "2026-12-12T18:00:00Z",
+    lastNetworkCheckedAt: "2026-12-12T18:00:00Z",
+    hash: "a".repeat(64),
+    scope: "regional" as const,
+  };
+  const entry = (id: number, text: string) =>
+    '<div class="wp-block-image"><a href="https://example.org/"><img class="wp-image-' +
+    id +
+    '"></a></div><p>' +
+    text +
+    "</p>";
+  const page = (body: string) =>
+    '<div class="entry-content">' +
+    entry(1, "1969 Mustang") +
+    '<h2 id="current-inventory">Current Inventory</h2>' +
+    body +
+    "<h2>Archive</h2>" +
+    entry(2, "1968 Camaro") +
+    "</div>";
+  it("keeps only dealer captions in scope without following linked marketplaces or inferring live sale terms", () => {
+    const html = page(
+      entry(3, "1965 Ford Mustang GT") +
+        entry(4, "1967 Chevrolet Corvette PENDING") +
+        entry(5, "1968 Camaro coming soon") +
+        entry(6, "1965 Ford Mustang SOLD"),
+    );
+    const { listings, next } = parseInventory(html, source, context);
+    expect(next).toEqual([]);
+    expect(listings.map((l) => l.availability)).toEqual([
+      "unknown",
+      "pending",
+      "sold",
+    ]);
+    expect(listings[0]).toMatchObject({
+      id: "nextgen:media-3",
+      seller: { location: { city: "Addison" } },
+      vehicleLocation: null,
+      photos: [],
+      askingPrice: null,
+      saleType: "unknown",
+      url: context.url + "#current-inventory",
+    });
+  });
+  it("fails closed on ambiguous image ids or missing section", () => {
+    const row = entry(3, "1965 Ford Mustang GT");
+    expect(() => parseInventory(page(row + row), source, context)).toThrow(
+      /Ambiguous/,
+    );
+    expect(() => parseInventory(row, source, context)).toThrow(/section/);
+  });
+});
