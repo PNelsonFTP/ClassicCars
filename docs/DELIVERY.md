@@ -1,5 +1,13 @@
 # MuscleScout 1.1.0 delivery
 
+## December 11 inventory refresh
+
+Collection recorded four network failures (three timeouts and one ADM connection reset). GR Auto and North Shore recovered under normal cooldown/cache/budget rules. ADM stopped after its bounded recovery failed again, leaving 23 eligible ads with older details. No sale/removal is inferred from these gaps. The targeted GR failed-run counters were corrected from retained evidence: 12 requests, 11 successes and one failure; original error/stats and correction receipt remain private. Four cached successful checks are counted separately from 322 distinct fresh detail ads.
+
+The December 11 refresh retains **5,949 ads / 5,908 groups**, including **5,930 public ads / 5,895 public groups**. It added **83 ads**, recorded **90 numeric asking-price changes** (72 decreases, 18 increases), and refreshed details for **322 distinct ads**. No previously tracked ads changed to seller-reported sold.
+
+The [refresh comparison](validation/refresh-2026-12-11-comparison.md), [public export audit](validation/public-export-review-2026-12-11.json), [travel verification](validation/travel-refresh-2026-12-11.json) and [static browser checks](validation/static-review-2026-12-11.json) record the verified data and exports. Updated road tables provide 1,664 estimated ads from 159 city routes; default approximate four-hour shopping returns 505 ads / 500 groups, including 174 near-limit ads. Private database/environment recovery pairs, raw evidence and road caches remain excluded from Git. Publication results are appended after deployment verification.
+
 ## December 8 inventory refresh
 
 The initial macOS CI attempt executed no steps because GitHub could not allocate a hosted runner; its annotations cite macOS runner capacity constraints. A targeted retry remains queued as of the linked CI receipt. All local macOS checks passed; the five completed remote jobs and the live site passed. This is a hosted-runner availability limitation, not a reported project test failure.

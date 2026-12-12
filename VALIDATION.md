@@ -1,5 +1,13 @@
 # Validation — 1.1.0
 
+## December 11 inventory refresh — locally verified
+
+The December 11 refresh retains **5,949 ads / 5,908 groups**, including **5,930 public ads / 5,895 public groups**. It added **83 ads**, recorded **90 numeric asking-price changes** (72 decreases, 18 increases), and refreshed details for **322 distinct ads**. No previously tracked ads changed to seller-reported sold.
+
+Strict TypeScript, 305 unit tests / 29 files, 20 desktop/mobile browser tests, isolated release smoke, both static exports, browser export checks, SQLite integrity and the seven-report SBOM chain pass. [Public export verification](docs/validation/public-export-review-2026-12-11.json) confirms canonical redaction, dates, content-addressed detail chunks, matching built data and configured credential exclusion. [Travel verification](docs/validation/travel-refresh-2026-12-11.json) confirms 159 city routes and 1,664 estimated ads. Default approximate four-hour results contain 505 ads / 500 groups; excluding near-limit results gives 331 ads / 330 groups; strict reported-vehicle routes return 173 ads.
+
+See the [refresh report](docs/validation/refresh-2026-12-11-comparison.md) and [static browser receipt](docs/validation/static-review-2026-12-11.json). Required backups and original evidence are retained. No ingest runs, collection leases or task-owned test/router listeners remain active at wind down. Live publication is recorded separately in [delivery status](docs/DELIVERY.md).
+
 ## December 8 inventory refresh — verified live
 
 The initial macOS CI attempt executed no steps because GitHub could not allocate a hosted runner; its annotations cite macOS runner capacity constraints. A targeted retry remains queued as of the linked CI receipt. All local macOS checks passed; the five completed remote jobs and the live site passed. This is a hosted-runner availability limitation, not a reported project test failure.
