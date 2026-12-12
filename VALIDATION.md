@@ -1,12 +1,12 @@
 # Validation — 1.1.0
 
-## December 11 inventory refresh — locally verified
+## December 11 inventory refresh — verified live
 
 The December 11 refresh retains **5,949 ads / 5,908 groups**, including **5,930 public ads / 5,895 public groups**. It added **83 ads**, recorded **90 numeric asking-price changes** (72 decreases, 18 increases), and refreshed details for **322 distinct ads**. No previously tracked ads changed to seller-reported sold.
 
 Strict TypeScript, 305 unit tests / 29 files, 20 desktop/mobile browser tests, isolated release smoke, both static exports, browser export checks, SQLite integrity and the seven-report SBOM chain pass. [Public export verification](docs/validation/public-export-review-2026-12-11.json) confirms canonical redaction, dates, content-addressed detail chunks, matching built data and configured credential exclusion. [Travel verification](docs/validation/travel-refresh-2026-12-11.json) confirms 159 city routes and 1,664 estimated ads. Default approximate four-hour results contain 505 ads / 500 groups; excluding near-limit results gives 331 ads / 330 groups; strict reported-vehicle routes return 173 ads.
 
-See the [refresh report](docs/validation/refresh-2026-12-11-comparison.md) and [static browser receipt](docs/validation/static-review-2026-12-11.json). Required backups and original evidence are retained. No ingest runs, collection leases or task-owned test/router listeners remain active at wind down. Live publication is recorded separately in [delivery status](docs/DELIVERY.md).
+See the [refresh report](docs/validation/refresh-2026-12-11-comparison.md) and [static browser receipt](docs/validation/static-review-2026-12-11.json). Required backups and original evidence are retained. No ingest runs, collection leases or task-owned test/router listeners remain active at wind down. Published data commit [`e52b2d3`](https://github.com/PNelsonFTP/ClassicCars/commit/e52b2d3f10bdb8228fdfe0b68738c119efc18984) passed the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/48923357008) and [all six CI jobs](docs/validation/github-ci-2026-12-11.json). [Live verification](docs/validation/github-pages-2026-12-11.json) matched all 118 public JSON files and the catalog consumed by the browser. Search, listing details, real images, city/ZIP lookup, travel filters and 1440/390/375px layouts passed without runtime errors, missing site assets or horizontal overflow. The closing documentation commit does not change deployed application/data bytes.
 
 ## December 8 inventory refresh — verified live
 
