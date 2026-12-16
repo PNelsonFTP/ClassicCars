@@ -1,8 +1,16 @@
 # MuscleScout 1.1.0 delivery
 
+## December 16 inventory refresh
+
+[MuscleScout](https://pnelsonftp.github.io/ClassicCars/) serves [commit 02d6601](https://github.com/PNelsonFTP/ClassicCars/commit/02d6601f824bb31e9f3daea76cf59b001bf018b6) from the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/49820543809). This release includes the [December 12 search changes](SEARCH_AND_INVENTORY_2026-12-12.md) and the [December 16 collection](validation/refresh-2026-12-16-comparison.md). The public export contains 6,616 ads in 6,504 groups.
+
+[Live checks](validation/github-pages-2026-12-16.json) matched the SHA-256 hashes for all 127 data files, including the compressed catalog loaded by the browser. Search, four origins, ZIP and city lookup, drive filters, details, images and shortlist persistence passed. At 1440, 390 and 375 pixels, the page fit the viewport. No site assets were missing and no runtime errors were observed.
+
+At 2026-12-16T14:42:13Z, the browser, container, Windows and both Linux jobs in [GitHub Actions](https://github.com/PNelsonFTP/ClassicCars/actions/runs/49820521425) had passed. The macOS 15 job was queued. A separate clean install on macOS 27 with Node 24.20.0 passed all 367 tests, type checking, travel and release checks, SBOM validation and comparison. See the [verification record](validation/github-ci-2026-12-16.json).
+
 ## December 12 repository update
 
-The [search revision](SEARCH_AND_INVENTORY_2026-12-12.md) passed local production validation at both root and project paths. A normal push triggers CI. Pages deployment remains manual. The latest verified public deployment is recorded below.
+The [search revision](SEARCH_AND_INVENTORY_2026-12-12.md) passed local production validation at both root and project paths. A normal push triggers CI. Pages deployment remains manual.
 
 ## December 11 inventory refresh
 

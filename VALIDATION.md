@@ -1,8 +1,16 @@
 # Validation — 1.1.0
 
+## December 16 inventory refresh — verified live
+
+The [release report](docs/validation/refresh-2026-12-16-comparison.md) covers all 97 catalog pages, the detail queue, the public data review, 367 unit and integration tests, 26 browser tests and both static builds. [Live verification](docs/validation/github-pages-2026-12-16.json) matched all 127 data files with the published commit and checked search, routes, details and local preferences.
+
+Browser tests also simulated missing decompression support, a missing version manifest and a missing manifest plus missing compatibility catalog. Both fallback files matched their published hashes. Each simulation returned 502 nearby ads in 471 groups and 331 ads using the four-hour central estimate. Listing details opened in each case.
+
+The [CI record](docs/validation/github-ci-2026-12-16.json) separates the five completed GitHub jobs from the independent macOS 27 arm64 check. GitHub's macOS 15 job was queued at the time of recording. The local run used a clean Git archive and the [checksum-verified standalone Node 24.20.0 runtime](docs/NODE24_VALIDATION.md). Type checking, 367 tests, travel verification, release smoke and SBOM validation passed. Dependency comparison found no additions, removals or changes.
+
 ## December 12 search revision
 
-See the [search validation notes](docs/SEARCH_AND_INVENTORY_2026-12-12.md), [collection runbook](docs/COLLECTION.md) and [SBOM](SBOM.md). Verification covers the repository export, local connected backend, static root and project-path builds, synthetic 50,000-ad parity and both replay scopes. The only new live dealer source checked was NextGen. The December 11 release below remains the prior verified public deployment.
+See the [search validation notes](docs/SEARCH_AND_INVENTORY_2026-12-12.md), [collection runbook](docs/COLLECTION.md) and [SBOM](SBOM.md). Verification covers the repository export, local connected backend, static root and project-path builds, synthetic 50,000-ad parity and both replay scopes. The only new live dealer source checked was NextGen.
 
 ## December 11 inventory refresh — verified live
 

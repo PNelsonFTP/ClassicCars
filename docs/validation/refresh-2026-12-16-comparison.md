@@ -46,3 +46,9 @@ The four tables retain 640 matching road estimates with their original timestamp
 ## Local verification
 
 All 367 unit and integration tests and 26 desktop and mobile browser tests passed. The release smoke test covered setup, backup and restore, migrations, SQLite and API startup and shutdown. The root and project-path static builds passed route, asset, image, search and storage checks. The [public export review](public-export-review-2026-12-16.json) matched the redacted database projection and 67 detail chunks. The existing SBOM passed validation. No application code, dependency or collector settings changed in this refresh.
+
+## Publication
+
+The [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/49820543809) published [02d6601](https://github.com/PNelsonFTP/ClassicCars/commit/02d6601f824bb31e9f3daea76cf59b001bf018b6). [Live verification](github-pages-2026-12-16.json) matched all 127 data files against the commit. The compressed catalog and both compatibility formats returned the same nearby counts. Desktop and mobile checks passed with no missing site assets or browser errors.
+
+Five [GitHub checks](github-ci-2026-12-16.json) passed while macOS 15 remained queued. An independent macOS 27 arm64 run from the same commit passed the Node 24 checks. The documentation commit records these results and leaves the deployment unchanged.

@@ -1,8 +1,14 @@
 # MuscleScout handoff — 1.1.0
 
+## December 16 inventory publication
+
+[GitHub Pages](https://pnelsonftp.github.io/ClassicCars/) serves 6,616 public ads in 6,504 groups. The [refresh report](docs/validation/refresh-2026-12-16-comparison.md) records coverage, pricing, drive filters and outstanding detail checks. See [delivery](docs/DELIVERY.md) for the verified release.
+
+The paired run covered both ClassicCars scopes and checked up to 150 details per source. A timeout recovered on retry. One old ClassicCars Mustang returned HTTP 410 and remains stale. Leave the 500 Classic and Autotrader review pauses in place pending access and parser review.
+
 ## December 12 search and inventory update
 
-Read [search and inventory](docs/SEARCH_AND_INVENTORY_2026-12-12.md), [collection](docs/COLLECTION.md) and [evidence replay](docs/EVIDENCE_REPLAY.md). The repository export has 5,933 ads in 5,898 groups. December 11 remains the last verified Pages deployment. This revision uses the same public URL and a new hashed catalog. Publication remains a manual workflow.
+Read [search and inventory](docs/SEARCH_AND_INVENTORY_2026-12-12.md), [collection](docs/COLLECTION.md) and [evidence replay](docs/EVIDENCE_REPLAY.md). The updated search uses the same public URL and a hashed catalog. Publication remains a manual workflow.
 
 Run `npm ci` after pulling. Before running a collector on an older database, stop other writers and run `npm run backup`. The first task change converts that source's legacy queue to indexed rows. Restore the backup before reverting to a version that reads the old queue. The December 12 development database already has both replay scopes applied. Keep its original backup and private cache.
 

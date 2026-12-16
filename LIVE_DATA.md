@@ -1,8 +1,12 @@
 # Live data
 
+## December 16 published inventory
+
+At 8:28 a.m. Central the public export contained 6,616 ads in 6,504 groups. Collectors saw 3,277 distinct ads during this run. They recorded 683 new ad IDs, 73 lower asks, five higher asks and two new seller-reported sales. Of the additions, 601 share a Cadillac, Michigan seller address and may include relistings. See [coverage and changes](docs/validation/refresh-2026-12-16-comparison.md) and [live verification](docs/validation/github-pages-2026-12-16.json).
+
 ## December 12 repository export
 
-The [inventory and search report](docs/SEARCH_AND_INVENTORY_2026-12-12.md) covers 5,933 public ads in 5,898 groups, three new NextGen ads and evidence recovered from cached observations. The last broad collection was December 11. A repository export and a live deployment have separate dates.
+The [inventory and search report](docs/SEARCH_AND_INVENTORY_2026-12-12.md) covers 5,933 public ads in 5,898 groups, three new NextGen ads and evidence recovered from cached observations. That export followed the December 11 collection.
 
 ## October 19 inventory refresh
 

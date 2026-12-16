@@ -1,5 +1,9 @@
 # Source coverage
 
+## December 16, 2026
+
+Nine of 11 enabled sources returned fresh inventory across 97 catalog pages. ClassicCars regional results agreed with the nationwide scan across all three models. JWS Classics and NextGen supplied catalog data only. The collector skipped 500 Classic after an earlier HTTP 403 and Autotrader pending support for its catalog layout. See [per-source observations and detail checks](docs/validation/refresh-2026-12-16-comparison.md#coverage).
+
 ## December 12, 2026
 
 The source ledger has 27 entries and 11 enabled adapters. Runtime settings, pauses and budgets can further limit collection. The new [NextGen catalog](https://nextgenclassiccars.com/inventory/) contributed three Illinois ads. The adapter only reads the dealer's current inventory captions and associates them with dealer media IDs. It skips preparation announcements, keeps explicit pending or sold evidence, and leaves unstated prices and availability unknown. Addison is an advertised city. The dealer's external links are never requested.
