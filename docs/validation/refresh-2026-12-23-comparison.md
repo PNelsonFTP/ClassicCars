@@ -45,3 +45,7 @@ The temporary local router used the October 20 Midwest road graph after archive 
 ## Release checks
 
 All 370 unit and integration tests and 26 desktop and mobile tests passed. Both production builds passed route, image, search and storage checks. The isolated release smoke test covered database setup, migrations, backup and restore, and backend startup and shutdown. The published projection matched the redacted database and 68 detail chunks. The privacy check inspected 318 static files. Type checks, travel validation, release configuration and the existing SBOM passed. No dependencies changed.
+
+## Publication
+
+[GitHub Pages](https://github.com/PNelsonFTP/ClassicCars/actions/runs/51444899734) published [7409622](https://github.com/PNelsonFTP/ClassicCars/commit/7409622e01fc32787513f3aa324b5b997dacce1d). [Live checks](github-pages-2026-12-23.json) matched all 128 data files and verified the first result's December 23 observation date at three viewport widths. The closing documentation commit leaves the application and data unchanged.

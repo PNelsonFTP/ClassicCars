@@ -1,0 +1,67 @@
+{
+  "conclusion": null,
+  "headSha": "7409622e01fc32787513f3aa324b5b997dacce1d",
+  "jobs": [
+    {
+      "name": "browser",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/51444901325/job/158971448189"
+    },
+    {
+      "name": "Node 22.18.0 on ubuntu-24.04",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/51444901325/job/158971448609"
+    },
+    {
+      "name": "container",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/51444901325/job/158971448667"
+    },
+    {
+      "name": "Node 24 on ubuntu-24.04",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/51444901325/job/158971448736"
+    },
+    {
+      "name": "Node 24 on macos-15",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/51444901325/job/158971448767"
+    },
+    {
+      "name": "Node 24 on windows-2025",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/51444901325/job/158971448826"
+    }
+  ],
+  "status": "queued",
+  "url": "https://github.com/PNelsonFTP/ClassicCars/actions/runs/51444901325",
+  "workflowName": "Validate MuscleScout",
+  "checkedAt": "2026-12-23T21:46:33Z",
+  "independentMacCheck": {
+    "sourceCommit": "7409622e01fc32787513f3aa324b5b997dacce1d",
+    "status": "passed",
+    "checkedAt": "2026-12-23T21:45:16Z",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "node": "v24.20.0",
+    "archiveSha256": "40e5607e5ecb3db9192723776da2d75d966260fc74a7a9e731c1bd67dda96bc8",
+    "isolatedInstall": true,
+    "testsPassed": 370,
+    "testFiles": 37,
+    "typecheck": true,
+    "travelVerification": true,
+    "releaseSmoke": true,
+    "sbomValidation": true,
+    "sbomDiff": {
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    }
+  }
+}

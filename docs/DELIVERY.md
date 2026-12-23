@@ -1,8 +1,16 @@
 # MuscleScout 1.1.0 delivery
 
+## December 23 inventory refresh
+
+[MuscleScout](https://pnelsonftp.github.io/ClassicCars/) serves [commit 7409622](https://github.com/PNelsonFTP/ClassicCars/commit/7409622e01fc32787513f3aa324b5b997dacce1d) from the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/51444899734). The [refresh report](validation/refresh-2026-12-23-comparison.md) covers 6,785 ads in 6,661 groups. All 512 nearby ads were observed December 23. The final export includes the additional 11 detail checks following the [first deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/51443898495).
+
+[Live verification](validation/github-pages-2026-12-23.json) matched all 128 public data files against Git, confirmed the refreshed first card on desktop and mobile and exercised the compressed and fallback catalogs. The recovered Mustang appeared as a tribute. The missing Corvette was excluded by default and retained with a warning in stale results. No missing site assets, runtime errors or horizontal overflow were observed.
+
+At 2026-12-23T21:46:33Z, five [GitHub checks](https://github.com/PNelsonFTP/ClassicCars/actions/runs/51444901325) had passed. The macOS 15 runner was queued. A separate clean macOS arm64 install of this commit with Node 24.20.0 passed type checking, 370 tests, travel verification, release smoke and SBOM comparison. See the [CI record](validation/github-ci-2026-12-23.json).
+
 ## December 16 inventory refresh
 
-[MuscleScout](https://pnelsonftp.github.io/ClassicCars/) serves [commit 02d6601](https://github.com/PNelsonFTP/ClassicCars/commit/02d6601f824bb31e9f3daea76cf59b001bf018b6) from the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/49820543809). This release includes the [December 12 search changes](SEARCH_AND_INVENTORY_2026-12-12.md) and the [December 16 collection](validation/refresh-2026-12-16-comparison.md). The public export contains 6,616 ads in 6,504 groups.
+[MuscleScout](https://pnelsonftp.github.io/ClassicCars/) served [commit 02d6601](https://github.com/PNelsonFTP/ClassicCars/commit/02d6601f824bb31e9f3daea76cf59b001bf018b6) from the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/49820543809). This release includes the [December 12 search changes](SEARCH_AND_INVENTORY_2026-12-12.md) and the [December 16 collection](validation/refresh-2026-12-16-comparison.md). The public export contains 6,616 ads in 6,504 groups.
 
 [Live checks](validation/github-pages-2026-12-16.json) matched the SHA-256 hashes for all 127 data files, including the compressed catalog loaded by the browser. Search, four origins, ZIP and city lookup, drive filters, details, images and shortlist persistence passed. At 1440, 390 and 375 pixels, the page fit the viewport. No site assets were missing and no runtime errors were observed.
 

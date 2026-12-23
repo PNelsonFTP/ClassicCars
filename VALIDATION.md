@@ -1,5 +1,13 @@
 # Validation — 1.1.0
 
+## December 23 inventory refresh
+
+The [release checks](docs/validation/refresh-2026-12-23-comparison.md#release-checks) passed on the final export. The [live verification record](docs/validation/github-pages-2026-12-23.json) covers all 128 file hashes, desktop and mobile screens at 1440, 390 and 375 pixels, travel preferences, four supported origins, ZIP lookup, detail pages, source coverage and shortlist persistence.
+
+The standard catalog, a browser without built-in decompression, a simulated missing version manifest and a simulated missing manifest plus compatibility catalog all returned 512 nearby ads and 337 ads within the central four-hour estimate from Wheaton. The Mustang tribute and the missing-page warning appeared correctly across all four tests. The simulated errors were confined to test browser sessions.
+
+See the [CI record](docs/validation/github-ci-2026-12-23.json) for GitHub job results and the independent Node 24 run on macOS. All three SBOM documents passed schema validation and the lockfile comparison found no differences.
+
 ## December 16 inventory refresh — verified live
 
 The [release report](docs/validation/refresh-2026-12-16-comparison.md) covers all 97 catalog pages, the detail queue, the public data review, 367 unit and integration tests, 26 browser tests and both static builds. [Live verification](docs/validation/github-pages-2026-12-16.json) matched all 127 data files with the published commit and checked search, routes, details and local preferences.
