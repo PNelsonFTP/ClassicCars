@@ -21,6 +21,33 @@ const context = (id: string, url?: string) => ({
 const parse = (id: string, name: string) =>
   parseInventory(fixture(name), source(id), context(id));
 describe("sanitized live-source fixture contracts", () => {
+  it("recovers a Mach 1 Mustang tribute only from matching card evidence", () => {
+    const title = "1969 Ford Mach 1 SCJ";
+    const read = (description: string, sku?: string) =>
+      parseInventory(
+        `<div class="search-result-item">
+          <a href="/listings/view/12345/car"><span class="h-sri-car-title">${title}</span></a>
+          <script type="application/ld+json">${JSON.stringify({ sku, description })}</script>
+        </div>`,
+        source("classiccars"),
+        context("classiccars"),
+      ).listings;
+    const claim = "Mustang Tribute Mach 1 Fastback | 5.0L V8";
+    expect(read(claim, "CC-12345")[0]).toMatchObject({
+      title,
+      originalSellerText: title,
+      model: "Mustang",
+      make: "Ford",
+      year: 1969,
+      generation: "First generation",
+      specialty: "Mach 1",
+      authenticity: "tribute",
+      availability: "unknown",
+    });
+    expect(read(claim)).toHaveLength(0);
+    expect(() => read(claim, "CC-999")).toThrow(/layout unrecognized/);
+    expect(read("Includes Mustang Mach 1 parts", "CC-12345")).toHaveLength(0);
+  });
   it("keeps a ClassicCars zero OBO catalog offer out of asking prices", () => {
     const html =
       '<div class="search-result-item"><a href="/listings/view/2012338/car"><span class="h-sri-car-title">1966 Chevrolet Corvette</span></a><div class="mrg-b-sri-price">$0 (OBO)</div></div>';

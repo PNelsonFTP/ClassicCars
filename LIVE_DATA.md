@@ -1,5 +1,9 @@
 # Live data
 
+## December 23 inventory refresh
+
+At 3:34 p.m. Central, the [public export](docs/validation/refresh-2026-12-23-comparison.md) contained 6,785 ads in 6,661 groups. Collectors saw 3,341 ads during the refresh and added 169 IDs. They recorded 112 price decreases, nine increases and one additional seller-reported sale. Default results include 512 ads within about four hours of Wheaton.
+
 ## December 16 published inventory
 
 At 8:28 a.m. Central the public export contained 6,616 ads in 6,504 groups. Collectors saw 3,277 distinct ads during this run. They recorded 683 new ad IDs, 73 lower asks, five higher asks and two new seller-reported sales. Of the additions, 601 share a Cadillac, Michigan seller address and may include relistings. See [coverage and changes](docs/validation/refresh-2026-12-16-comparison.md) and [live verification](docs/validation/github-pages-2026-12-16.json).

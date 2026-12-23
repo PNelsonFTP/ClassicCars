@@ -20,6 +20,12 @@ Run collection on the local backend with an initialized database. A scan changes
 - `--fresh` refreshes completed catalog cycles and bypasses the response cache for requested pages and due details. Existing partial checkpoints resume. A full scan requests fresh catalog pages while keeping valid detail cache entries unless newer catalog facts require a check. A smoke test requests at most one fresh catalog page and one eligible detail per selected source. It never schedules a larger continuation.
 - Source enablement, review pauses, cooldowns, robots rules and request budgets apply to all modes. A cap limits work. It cannot guarantee a complete catalog or a fully current inventory.
 
+## Listing evidence and missing pages
+
+For ClassicCars ads titled by year and Ford Mach 1 trim, the collector can recover the missing Mustang model from the start of the same card's structured description. The SKU must match the listing URL and the prefix must explicitly name Mustang and Mach 1. The original title and any tribute, clone or replica qualifier remain intact. The search category alone supplies no identity evidence.
+
+When an indexed detail task is blocked by HTTP 404 or 410 after the last sighting, search checks the ad ID, URL and attempt date. A matching missing page moves a previously active or unknown non-auction ad to **stale**. Use **More filters → Availability → stale** to inspect the ad and the link warning. This applies to static and connected search and alert matching. The source status, last observation and history remain unchanged. An updated URL or newer observation supersedes the warning. Timeouts and temporary server errors do not establish a missing page.
+
 ## Regional evidence
 
 The first successful full ClassicCars comparison visits both catalogs. The coordinator compares all regional ad IDs and selected raw catalog fields against the national set. Extra national ads are expected. A new regional-only ad or a changed shared signature prevents reuse until a later clean comparison. Changing the configured regional home or radius changes the checkpoint key when it changes the query URLs.

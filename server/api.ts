@@ -145,7 +145,7 @@ export async function buildApi() {
   });
   app.post("/api/search", async (req) =>
     searchListings(
-      await allListings(),
+      await allListings(Date.now(), undefined, { forSearch: true }),
       searchSchema.parse(req.body),
       (await getWorkspace()).workspace,
     ),

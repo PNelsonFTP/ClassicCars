@@ -2821,6 +2821,12 @@ export default function MuscleScout() {
                   Vehicle location{" "}
                   {fmtDate(detail.locationDisclosure?.observedAt ?? null)}
                 </p>
+                {detail.fieldEvidence.detailHttpStatus?.note && (
+                  <p className="field-help">
+                    <strong>Original link unavailable.</strong>{" "}
+                    {detail.fieldEvidence.detailHttpStatus.note}
+                  </p>
+                )}
                 <div className="button-row">
                   <a
                     className="button primary"

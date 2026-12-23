@@ -42,6 +42,7 @@ import {
 import { mergeVehicleGeography } from "../shared/location-merge";
 import { redactPublicListing } from "./public-redaction";
 import { mergeSpecs } from "./ingest/vehicle-claims";
+import type { DetailTask } from "./ingest/operations";
 export async function getSettings(): Promise<Settings> {
   const row = await db.setting.findUnique({ where: { key: "settings" } });
   return settingsSchema.parse(row ? JSON.parse(row.value) : {});
@@ -70,16 +71,19 @@ export async function saveSettings(settings: Settings) {
 export async function allListings(
   now = Date.now(),
   sourceId?: string,
+  options: { forSearch?: boolean } = {},
 ): Promise<Listing[]> {
   const settings = await getSettings();
+  const rows = await db.listing.findMany({
+    where: sourceId ? { sourceId } : undefined,
+    select: { payload: true },
+  });
+  const listings = rows.map((row) =>
+    listingSchema.parse(JSON.parse(row.payload)),
+  );
+  if (options.forSearch) await attachMissingPages(listings);
   return enrichTravel(
-    (
-      await db.listing.findMany({
-        where: sourceId ? { sourceId } : undefined,
-        select: { payload: true },
-      })
-    ).map((row) => {
-      const l = listingSchema.parse(JSON.parse(row.payload));
+    listings.map((l) => {
       return projectFreshness(
         l,
         settings.staleDays,
@@ -398,9 +402,55 @@ export async function acquireLease(name: string, seconds = 120) {
     release: () => db.lease.deleteMany({ where: { name, owner } }),
   };
 }
+export async function attachMissingPages(listings: Listing[]) {
+  // Enrich read-only search results. Collector and geography writes must never
+  // persist a missing page as a new seller observation.
+  const attempted = new Map<string, Listing>(
+    listings
+      .filter(
+        (l) =>
+          l.lastDetailAttemptAt &&
+          Date.parse(l.lastDetailAttemptAt) > Date.parse(l.lastObservedAt),
+      )
+      .map(
+        (l) =>
+          [
+            `collection:v2:task:${encodeURIComponent(l.sourceId)}:${l.id}`,
+            l,
+          ] as const,
+      ),
+  );
+  if (!attempted.size) return;
+  const tasks = await db.setting.findMany({
+    where: { key: { in: [...attempted.keys()] } },
+  });
+  for (const { key, value } of tasks) {
+    const listing = attempted.get(key)!;
+    const task: DetailTask = JSON.parse(value);
+    const status = task.error?.httpStatus;
+    if (
+      task.status !== "blocked" ||
+      task.error?.kind !== "missing" ||
+      (status !== 404 && status !== 410) ||
+      task.url !== listing.url ||
+      task.listingId !== listing.id ||
+      !task.lastAttemptAt ||
+      !(Date.parse(task.lastAttemptAt) > Date.parse(listing.lastObservedAt))
+    )
+      continue;
+    listing.fieldEvidence.detailHttpStatus = {
+      value: status,
+      basis: "parsed",
+      sourceUrl: task.url,
+      observedAt: task.lastAttemptAt,
+      note: `The listing page returned HTTP ${status}. Confirm availability with the seller before traveling.`,
+    };
+  }
+}
+
 export async function snapshot(redact = true): Promise<Snapshot> {
   const now = Date.now(),
-    listings = await allListings(now),
+    listings = await allListings(now, undefined, { forSearch: true }),
     settings = await getSettings();
   const coverage: Coverage[] = JSON.parse(
     await readFile("config/sources.json", "utf8"),

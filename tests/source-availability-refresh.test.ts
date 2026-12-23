@@ -23,7 +23,7 @@ import {
   type SourceConfig,
 } from "../server/ingest/adapters";
 import { projectFreshness } from "../shared/freshness";
-import type { Listing } from "../shared/schema";
+import { defaultSearch, type Listing } from "../shared/schema";
 
 const temporary = mkdtempSync(
   join(tmpdir(), "musclescout-availability-regression-"),
@@ -78,6 +78,61 @@ afterAll(async () => {
   await db?.$disconnect();
   rmSync(temporary, { recursive: true, force: true });
 });
+
+it.each([404, 410])(
+  "archives a newer HTTP %i without asserting a sale",
+  async (httpStatus) => {
+    const original = {
+      ...catalog("jsmotors", "jsmotors-card-1982"),
+      availability: "active" as const,
+      lastDetailAttemptAt: observedAt,
+    };
+    await store.upsertListing(original);
+    const task = {
+      listingId: original.id,
+      url: original.url,
+      status: "blocked",
+      lastAttemptAt: observedAt,
+      error: { kind: "missing", httpStatus },
+    };
+    const key = "collection:v2:task:jsmotors:" + original.id;
+    await db.setting.create({ data: { key, value: JSON.stringify(task) } });
+    const row = (await store.snapshot(true)).listings[0];
+    expect(row).toMatchObject({
+      availability: "stale",
+      sourceAvailability: "active",
+      lastObservedAt: priorAt,
+    });
+    const now = Date.parse(observedAt);
+    expect(projectFreshness(row, 14, now).availability).toBe("stale");
+    const { searchPage } = await import("../server/search-page");
+    const filters = { ...defaultSearch(), mode: "nationwide" as const };
+    expect((await searchPage(filters)).total).toBe(0);
+    const archived = await searchPage({ ...filters, availability: ["stale"] });
+    expect(archived.rows[0]?.id).toBe(original.id);
+    for (const change of [
+      { url: original.url + "-new" },
+      { lastObservedAt: observedAt },
+    ]) {
+      expect(
+        projectFreshness({ ...row, ...change }, 14, now).availability,
+      ).toBe("active");
+    }
+    expect(
+      projectFreshness({ ...row, sourceAvailability: "sold" }, 14, now)
+        .availability,
+    ).toBe("sold");
+    expect((await store.allListings())[0].availability).toBe("active");
+    await db.setting.update({
+      where: { key },
+      data: { value: JSON.stringify({ ...task, error: { kind: "network" } }) },
+    });
+    expect((await store.snapshot(true)).listings[0].availability).toBe(
+      "active",
+    );
+    expect((await searchPage(filters)).total).toBe(1);
+  },
+);
 
 it.each([
   ["active", "SoldOut", "sold"],

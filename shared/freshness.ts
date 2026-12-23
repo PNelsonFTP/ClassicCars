@@ -31,7 +31,16 @@ export function projectFreshness(
 ): Listing {
   const sourceAvailability = observedAvailability(listing);
   const elapsed = now - Date.parse(listing.lastObservedAt);
-  const stale = Number.isFinite(elapsed) && elapsed > staleDays * 864e5;
+  const detail = listing.fieldEvidence.detailHttpStatus;
+  const missing =
+    detail?.basis === "parsed" &&
+    (detail.value === 404 || detail.value === 410) &&
+    detail.sourceUrl === listing.url &&
+    !!detail.observedAt &&
+    Date.parse(detail.observedAt) > Date.parse(listing.lastObservedAt) &&
+    Date.parse(detail.observedAt) <= now;
+  const stale =
+    missing || (Number.isFinite(elapsed) && elapsed > staleDays * 864e5);
   let availability = sourceAvailability;
   if (
     listing.saleType === "auction" &&

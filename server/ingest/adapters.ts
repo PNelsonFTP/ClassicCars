@@ -77,8 +77,9 @@ function baseListing(
   askingPrice: number | null,
   photos: string[],
   extra: Partial<Listing> = {},
+  identityTitle = title,
 ): Listing {
-  const identity = identify(title),
+  const identity = identify(identityTitle),
     loc = places[source.id];
   let specialty: Listing["specialty"] = null;
   if (identity.model === "Mustang") {
@@ -113,11 +114,11 @@ function baseListing(
     generation: generation(identity),
     specialty,
     specialtyEvidence: specialty ? "seller-claimed" : "unknown",
-    authenticity: /tribute/i.test(title)
+    authenticity: /tribute/i.test(identityTitle)
       ? "tribute"
-      : /clone/i.test(title)
+      : /clone/i.test(identityTitle)
         ? "clone"
-        : /replica/i.test(title)
+        : /replica/i.test(identityTitle)
           ? "replica"
           : "unknown",
     askingPrice,
@@ -211,6 +212,17 @@ export function parseInventory(
         p = clean(c.find(".mrg-b-sri-price").text()),
         img = photo(c);
       const location = (a.attr("aria-label") || "").split(" for sale in ")[1];
+      // Some Mach 1 ads omit Mustang in the title. Only accept an explicit
+      // model prefix from this card's own SKU, keeping the seller title intact.
+      const modelPrefix =
+        /^\d{4} Ford Mach\s*1\b/i.test(title) &&
+        !identify(title).model &&
+        structured.sku === `CC-${id}` &&
+        typeof structured.description === "string"
+          ? clean(structured.description).match(
+              /^Mustang (?:Tribute |Clone |Replica )?Mach\s*1\b/i,
+            )?.[0]
+          : undefined;
       const listing = baseListing(
         source,
         ctx,
@@ -239,6 +251,7 @@ export function parseInventory(
             "Catalog observation; availability and actual vehicle location need detail review",
           ],
         },
+        modelPrefix ? `${title} ${modelPrefix}` : title,
       );
       const narrative =
         structured.sku === listing.sourceListingId

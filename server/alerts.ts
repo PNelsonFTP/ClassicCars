@@ -33,7 +33,9 @@ export async function evaluateAlerts(force = false) {
   if (!lease) return { created: 0 };
   try {
     const now = new Date();
-    const listings = await allListings(now.getTime()),
+    const listings = await allListings(now.getTime(), undefined, {
+        forSearch: true,
+      }),
       workspace = (await getWorkspace()).workspace,
       searches = await db.savedSearch.findMany();
     let created = 0;

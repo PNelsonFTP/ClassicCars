@@ -1,5 +1,11 @@
 # MuscleScout handoff — 1.1.0
 
+## December 23 refresh
+
+See the [refresh report](docs/validation/refresh-2026-12-23-comparison.md) and [collector evidence rules](docs/COLLECTION.md#listing-evidence-and-missing-pages). The paired ClassicCars comparison passed after correcting the Mach 1 parser. GR Auto recovered after a timeout. The missing J & S Motors L82 ad remains archived. Keep the review pauses for 500 Classic and Autotrader.
+
+The local road graph is archived. Follow the private restore notes in `data/routing/archive-2026-12-16/RESTORE.txt` when routing new cities. This refresh used a temporary verified extraction with OSRM bound to loopback. The archive, manifest and PBF inputs remain unchanged.
+
 ## December 16 inventory publication
 
 [GitHub Pages](https://pnelsonftp.github.io/ClassicCars/) serves 6,616 public ads in 6,504 groups. The [refresh report](docs/validation/refresh-2026-12-16-comparison.md) records coverage, pricing, drive filters and outstanding detail checks. See [delivery](docs/DELIVERY.md) for the verified release.

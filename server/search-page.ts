@@ -1,6 +1,6 @@
 import { loadTravelAtlas } from "./travel";
 import { db } from "./db";
-import { getSettings, getWorkspace } from "./store";
+import { attachMissingPages, getSettings, getWorkspace } from "./store";
 import type { Search } from "../shared/schema";
 import { searchPageFromBatches } from "./search-page-core";
 export async function searchPage(
@@ -89,6 +89,7 @@ export async function searchPage(
   }
   return searchPageFromBatches(filters, offset, limit, {
     batches: batches(),
+    attachMissingPages,
     workspace,
     staleDays: settings.staleDays,
     auctionMaxAgeHours: settings.auctionMaxAgeHours,

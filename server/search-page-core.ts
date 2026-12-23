@@ -4,11 +4,17 @@ import {
   resolveListingTravel,
 } from "../shared/travel";
 import type { TravelAtlas } from "../shared/travel-contract";
-import { listingSchema, type Search, type Workspace } from "../shared/schema";
+import {
+  listingSchema,
+  type Listing,
+  type Search,
+  type Workspace,
+} from "../shared/schema";
 import { searchAccumulator } from "../shared/search";
 import { projectFreshness } from "../shared/freshness";
 import type { SearchPage } from "../shared/api-client";
 export type SearchPageInput = {
+  attachMissingPages?: (listings: Listing[]) => Promise<void>;
   batches: AsyncIterable<readonly { payload: string }[]>;
   workspace: Workspace;
   staleDays: number;
@@ -38,10 +44,14 @@ export async function searchPageFromBatches(
     now,
     start + take,
   );
-  for await (const rows of input.batches)
-    for (const row of rows) {
+  for await (const rows of input.batches) {
+    const listings = rows.map((row) =>
+      listingSchema.parse(JSON.parse(row.payload)),
+    );
+    await input.attachMissingPages?.(listings);
+    for (const row of listings) {
       const listing = projectFreshness(
-        listingSchema.parse(JSON.parse(row.payload)),
+        row,
         input.staleDays,
         now,
         input.auctionMaxAgeHours,
@@ -56,6 +66,7 @@ export async function searchPageFromBatches(
       else listing.travel = undefined;
       matching.add(listing);
     }
+  }
   const result = matching.finish(),
     total = filters.grouped ? result.groupCount : result.rawCount,
     rows = result.rows.slice(start, start + take);
