@@ -1,12 +1,12 @@
 # MuscleScout
 
-**[Live inventory](https://pnelsonftp.github.io/ClassicCars/) · December 16, 2026** · [Refresh and coverage](docs/validation/refresh-2026-12-16-comparison.md) · [Search guide](docs/SEARCH_AND_INVENTORY_2026-12-12.md) · [Collection](docs/COLLECTION.md) · [Evidence replay](docs/EVIDENCE_REPLAY.md) · [SBOM](SBOM.md)
+**[Live inventory](https://pnelsonftp.github.io/ClassicCars/) · December 23, 2026** · [Refresh and coverage](docs/validation/refresh-2026-12-23-comparison.md) · [Search guide](docs/SEARCH_AND_INVENTORY_2026-12-12.md) · [Collection](docs/COLLECTION.md) · [Evidence replay](docs/EVIDENCE_REPLAY.md) · [SBOM](SBOM.md)
 
-The public inventory contains **6,616 ads in 6,504 groups**. Nine sources returned fresh data for 3,277 ads, including 683 new ad IDs. Older ads retain their observation dates. Search by generation, year, engine, trim, transmission, seller or city. Try **C3**, **Fox body**, **69 Camaro** or **SS**.
+The public inventory contains **6,785 ads in 6,661 groups**. Nine sources returned fresh data for 3,352 ads, including 169 new ad IDs. Older ads retain their observation dates. Search by generation, year, engine, trim, transmission, seller or city. Try **C3**, **Fox body**, **69 Camaro** or **SS**.
 
-At export, **about four hours from Wheaton** returned 502 ads in 471 groups, including ten new ads. Choose **Estimated drive up to the limit** for the 331 ads whose central estimate is at most four hours. Chicago, Naperville and Milwaukee have road tables too.
+At export, **about four hours from Wheaton** returned 512 ads in 473 groups, including 11 new ads. All 512 were observed on December 23. Choose **Estimated drive up to the limit** for the 337 ads whose central estimate is at most four hours. Chicago, Naperville and Milwaukee have road tables too.
 
-[Live verification](docs/validation/github-pages-2026-12-16.json) matched all 127 public data files and checked search, drive times, details and shortlists on the deployed site. See [delivery status](docs/DELIVERY.md) for the published commit and workflow records. Pushing runs validation. A separate manual workflow publishes GitHub Pages.
+The [collection guide](docs/COLLECTION.md#listing-evidence-and-missing-pages) explains how search handles missing links and Mustang identity evidence. See [delivery status](docs/DELIVERY.md) for the published commit and workflow records. Pushing runs validation. A separate manual workflow publishes GitHub Pages.
 
 The October 21 update adds **about-four-hour road travel**, city/ZIP home controls, visible near-limit matches and a static travel table for GitHub Pages. It also improves location evidence, collector recovery/priority, duplicate stock matching, alerts and publication checks. See the [implementation and operating guide](docs/TRAVEL_AND_RESULTS_IMPLEMENTATION.md); the [review](docs/LOCATION_AND_RESULTS_REVIEW_2026-10-21.md) retains the original measured gaps. That release retained October 19 inventory dates; geographic enrichment does not renew source observations. Its verification recorded 1,484 ads with road estimates and 488 default nearby ads (483 groups, including 157 near-limit ads). See the [verification record](docs/validation/travel-2026-10-21.json): 305 unit tests, 20 desktop/mobile tests and both static exports pass.
 
