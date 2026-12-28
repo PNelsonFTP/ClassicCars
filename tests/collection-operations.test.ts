@@ -391,6 +391,19 @@ describe("typed fetch failures", () => {
     expect(parseRetryAfter("nonsense", now)).toBeUndefined();
     expect(parseRetryAfter("9".repeat(200), now)).toBeUndefined();
   });
+  it.each(["ENETUNREACH", "EHOSTUNREACH"])(
+    "treats %s as a network failure while preserving explicit denials",
+    (code) => {
+      expect(classifyFailure(Error(`connect ${code} 192.0.2.1:443`)).kind).toBe(
+        "network",
+      );
+      const failure = Object.assign(Error("connect failed"), { code });
+      expect(classifyFailure(failure).kind).toBe("network");
+      expect(classifyFailure(Error(`Source HTTP 403 ${code}`)).kind).toBe(
+        "access",
+      );
+    },
+  );
   it("distinguishes policy/access/layout/network/rate/server and budget failures", () => {
     expect(
       classifyFailure(Error("Robots policy disallows this path")).kind,

@@ -1,5 +1,9 @@
 # Source coverage
 
+## December 28, 2026
+
+Eight sources supplied 96 catalog pages. All 1,416 regional ClassicCars ads matched the national scan. JWS Classics failed to connect on three attempts and retains eight ads from December 23. See [per-source coverage and access status](docs/validation/refresh-2026-12-28-comparison.md#coverage).
+
 ## December 23, 2026
 
 Nine sources returned 98 catalog pages in the final scan. The paired ClassicCars check matched all 1,420 regional ads against 2,988 nationwide ads. See [source counts and exceptions](docs/validation/refresh-2026-12-23-comparison.md#coverage) for the GR Auto recovery, the J & S Motors 404 and the continuing 500 Classic and Autotrader pauses.

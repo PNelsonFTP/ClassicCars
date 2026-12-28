@@ -1,5 +1,9 @@
 # Live data
 
+## December 28 inventory refresh
+
+The [12:01 p.m. Central export](docs/validation/refresh-2026-12-28-comparison.md) contains 6,837 public ads in 6,706 groups. Collectors observed 3,349 distinct ads and added 52 IDs, including eight near Wheaton. They recorded 34 price decreases, four increases and two seller-reported sales. All 520 default nearby results were observed December 28.
+
 ## December 23 inventory refresh
 
 At 3:40 p.m. Central, the [public export](docs/validation/refresh-2026-12-23-comparison.md) contained 6,785 ads in 6,661 groups. Collectors saw 3,352 ads during the refresh and added 169 IDs. They recorded 112 price decreases, nine increases and one additional seller-reported sale. Default results include 512 ads within about four hours of Wheaton.

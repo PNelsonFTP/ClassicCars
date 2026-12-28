@@ -1,10 +1,10 @@
 # MuscleScout
 
-**[Live inventory](https://pnelsonftp.github.io/ClassicCars/) · December 23, 2026** · [Refresh and coverage](docs/validation/refresh-2026-12-23-comparison.md) · [Search guide](docs/SEARCH_AND_INVENTORY_2026-12-12.md) · [Collection](docs/COLLECTION.md) · [Evidence replay](docs/EVIDENCE_REPLAY.md) · [SBOM](SBOM.md)
+**[Live inventory](https://pnelsonftp.github.io/ClassicCars/) · December 28, 2026** · [Refresh and coverage](docs/validation/refresh-2026-12-28-comparison.md) · [Search guide](docs/SEARCH_AND_INVENTORY_2026-12-12.md) · [Collection](docs/COLLECTION.md) · [Evidence replay](docs/EVIDENCE_REPLAY.md) · [SBOM](SBOM.md)
 
-The public inventory contains **6,785 ads in 6,661 groups**. Nine sources returned fresh data for 3,352 ads, including 169 new ad IDs. Older ads retain their observation dates. Search by generation, year, engine, trim, transmission, seller or city. Try **C3**, **Fox body**, **69 Camaro** or **SS**.
+The public inventory contains **6,837 ads in 6,706 groups**. Eight sources returned fresh data for 3,349 ads, including 52 new ad IDs. Older ads retain their observation dates. Search by generation, year, engine, trim, transmission, seller or city. Try **C3**, **Fox body**, **69 Camaro** or **SS**.
 
-At export, **about four hours from Wheaton** returned 512 ads in 473 groups, including 11 new ads. All 512 were observed on December 23. Choose **Estimated drive up to the limit** for the 337 ads whose central estimate is at most four hours. Chicago, Naperville and Milwaukee have road tables too.
+At export, **about four hours from Wheaton** returned 520 ads in 478 groups, including eight new ads. All 520 were observed on December 28. Choose **Estimated drive up to the limit** for the 342 ads whose central estimate is at most four hours. Chicago, Naperville and Milwaukee have road tables too.
 
 The [collection guide](docs/COLLECTION.md#listing-evidence-and-missing-pages) explains how search handles missing links and Mustang identity evidence. See [live verification](docs/validation/github-pages-2026-12-23.json) and [delivery status](docs/DELIVERY.md) for the published commit and workflow records. Pushing runs validation. A separate manual workflow publishes GitHub Pages.
 

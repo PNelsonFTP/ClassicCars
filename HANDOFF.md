@@ -1,5 +1,9 @@
 # MuscleScout handoff — 1.1.0
 
+## December 28 refresh
+
+All 520 default Wheaton results have a December 28 observation. See [coverage and checks](docs/validation/refresh-2026-12-28-comparison.md). ClassicCars recovered its timed-out detail. JWS Classics remained unreachable after cooldown. Its next eligible scan can resume the pending catalog. Keep the existing 500 Classic and Autotrader review pauses.
+
 ## December 23 refresh
 
 See the [refresh report](docs/validation/refresh-2026-12-23-comparison.md) and [collector evidence rules](docs/COLLECTION.md#listing-evidence-and-missing-pages). The paired ClassicCars comparison passed after correcting the Mach 1 parser. GR Auto recovered after a timeout. The missing J & S Motors L82 ad remains archived. Keep the review pauses for 500 Classic and Autotrader.

@@ -26,6 +26,8 @@ For ClassicCars ads titled by year and Ford Mach 1 trim, the collector can recov
 
 When an indexed detail task is blocked by HTTP 404 or 410 after the last sighting, search checks the ad ID, URL and attempt date. A matching missing page moves a previously active or unknown non-auction ad to **stale**. Use **More filters → Availability → stale** to inspect the ad and the link warning. This applies to static and connected search and alert matching. The source status, last observation and history remain unchanged. An updated URL or newer observation supersedes the warning. Timeouts and temporary server errors do not establish a missing page.
 
+Network and host unreachable errors (`ENETUNREACH` and `EHOSTUNREACH`) follow the network cooldown schedule. A failed request preserves the last successful observation. Explicit policy and access denials still require review.
+
 ## Regional evidence
 
 The first successful full ClassicCars comparison visits both catalogs. The coordinator compares all regional ad IDs and selected raw catalog fields against the national set. Extra national ads are expected. A new regional-only ad or a changed shared signature prevents reuse until a later clean comparison. Changing the configured regional home or radius changes the checkpoint key when it changes the query URLs.

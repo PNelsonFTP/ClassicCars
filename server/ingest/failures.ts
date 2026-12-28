@@ -103,9 +103,12 @@ export function classifyFailure(
   )
     return { kind: "access", message };
   if (
-    /timed? out|ENOTFOUND|ECONN|EAI_AGAIN|network|socket|TLS|certificate/i.test(
+    /timed? out|ENOTFOUND|ECONN|EAI_AGAIN|E(?:NET|HOST)UNREACH|network|socket|TLS|certificate/i.test(
       message,
-    )
+    ) ||
+    (error instanceof Error &&
+      "code" in error &&
+      (error.code === "ENETUNREACH" || error.code === "EHOSTUNREACH"))
   )
     return { kind: "network", message };
   if (/cancel|shutdown requested/i.test(message))

@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-28T18:03:30.045Z",
+  "status": "passed",
+  "publicAds": 6837,
+  "publicGroups": 6706,
+  "generatedAt": "2026-12-28T18:01:58.584Z",
+  "detailChunks": 69,
+  "staticFilesScanned": 320,
+  "configuredSecretsTested": 1,
+  "snapshotSha256": "b8cbef1a86567953bf94b36a030f0189e601ee089ecdfd33cdd6b509a712f28f",
+  "compressedCatalogSha256": "15c9e73899374f547433142ca1c86a3f86cda3049deb28011a63db318e7c54d2",
+  "catalogSha256": "e7c7ca734109311b8b7defbd97b368857cddba89fce64b55920a4a411c93098a",
+  "travelSha256": "3daa482359e66b0a367a905d0ba13c8729d17bbbf7a0a2654a280275aa0e45fb",
+  "checks": [
+    "Exact public redaction and observation dates against canonical database",
+    "Full/compact/detail data parity and content hashes",
+    "No obsolete detail chunks",
+    "Positive or unknown asks",
+    "Root and project Pages data copies match",
+    "Configured credentials absent from both static outputs"
+  ]
+}
