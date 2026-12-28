@@ -1,8 +1,16 @@
 # MuscleScout 1.1.0 delivery
 
+## December 28 inventory refresh
+
+[MuscleScout](https://pnelsonftp.github.io/ClassicCars/) serves [commit 4781a2d](https://github.com/PNelsonFTP/ClassicCars/commit/4781a2dccae6294df3a8dfb3038152050eb57a72) from the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/52353913429). The [refresh report](validation/refresh-2026-12-28-comparison.md) covers 6,837 ads in 6,706 groups and identifies the unavailable sources. All 520 default Wheaton ads were observed December 28.
+
+[Live verification](validation/github-pages-2026-12-28.json) matched all 129 public data files against Git. The first card showed the new observation date on desktop and mobile. A separate 375-pixel check confirmed the first card loaded its 1280 × 960 photo. No missing site assets, runtime errors or horizontal overflow were observed.
+
+At 2026-12-28T18:08:04Z, five [GitHub checks](https://github.com/PNelsonFTP/ClassicCars/actions/runs/52353917795) had passed. The macOS 15 job was queued. A separate clean macOS arm64 install of this commit with Node 24.20.0 passed type checking, all 372 tests, travel verification, the release smoke test and SBOM comparison. See the [CI record](validation/github-ci-2026-12-28.json).
+
 ## December 23 inventory refresh
 
-[MuscleScout](https://pnelsonftp.github.io/ClassicCars/) serves [commit 7409622](https://github.com/PNelsonFTP/ClassicCars/commit/7409622e01fc32787513f3aa324b5b997dacce1d) from the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/51444899734). The [refresh report](validation/refresh-2026-12-23-comparison.md) covers 6,785 ads in 6,661 groups. All 512 nearby ads were observed December 23. The final export includes the additional 11 detail checks following the [first deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/51443898495).
+[MuscleScout](https://pnelsonftp.github.io/ClassicCars/) served [commit 7409622](https://github.com/PNelsonFTP/ClassicCars/commit/7409622e01fc32787513f3aa324b5b997dacce1d) from the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/51444899734). The [refresh report](validation/refresh-2026-12-23-comparison.md) covers 6,785 ads in 6,661 groups. All 512 nearby ads were observed December 23. The final export includes the additional 11 detail checks following the [first deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/51443898495).
 
 [Live verification](validation/github-pages-2026-12-23.json) matched all 128 public data files against Git, confirmed the refreshed first card on desktop and mobile and exercised the compressed and fallback catalogs. The recovered Mustang appeared as a tribute. The missing Corvette was excluded by default and retained with a warning in stale results. No missing site assets, runtime errors or horizontal overflow were observed.
 

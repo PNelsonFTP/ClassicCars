@@ -42,3 +42,7 @@ Nationwide results fell from 3,845 ads to 3,223 in 3,141 groups under the defaul
 ## Local verification
 
 All 372 unit and integration tests and 26 desktop and mobile tests passed. Both static builds passed search, storage, routing and image checks. The export matched the redacted database and all 69 detail chunks. The privacy check covered 320 static files. Type checking, isolated backup and restore, backend startup, SBOM validation and release configuration checks passed. No dependencies changed.
+
+## Publication
+
+[GitHub Pages](https://github.com/PNelsonFTP/ClassicCars/actions/runs/52353913429) published [4781a2d](https://github.com/PNelsonFTP/ClassicCars/commit/4781a2dccae6294df3a8dfb3038152050eb57a72). [Live checks](github-pages-2026-12-28.json) matched all 129 data files and confirmed the first result's December 28 observation date at three viewport widths. The closing documentation commit leaves the deployed application and data unchanged.

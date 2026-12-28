@@ -1,5 +1,13 @@
 # Validation — 1.1.0
 
+## December 28 inventory refresh
+
+[Local checks](docs/validation/refresh-2026-12-28-comparison.md#local-verification) passed on the December 28 export. [Live verification](docs/validation/github-pages-2026-12-28.json) covered 129 file hashes, 1440, 390 and 375 pixel widths, travel preferences, four starting cities, ZIP lookup, listing details, source coverage and shortlist persistence.
+
+A normal browser, a client without built-in decompression and two simulated missing-file scenarios all returned 520 nearby ads and 342 ads using the four-hour central estimate. The Mach 1 tribute and the archived Corvette warning appeared correctly across all four tests. The simulated errors were confined to test browser sessions.
+
+See the [CI record](docs/validation/github-ci-2026-12-28.json) for GitHub job results and the independent Node 24 run on macOS. All three SBOM documents passed schema validation and the lockfile comparison found no differences.
+
 ## December 23 inventory refresh
 
 The [release checks](docs/validation/refresh-2026-12-23-comparison.md#release-checks) passed on the final export. The [live verification record](docs/validation/github-pages-2026-12-23.json) covers all 128 file hashes, desktop and mobile screens at 1440, 390 and 375 pixels, travel preferences, four supported origins, ZIP lookup, detail pages, source coverage and shortlist persistence.
