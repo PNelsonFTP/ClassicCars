@@ -126,6 +126,55 @@ describe("sanitized live-source fixture contracts", () => {
     expect(r.listings[0].sourceListingId).toBe("6125");
     expect(r.listings[0].askingPrice).toBe(78875);
   });
+  it("prioritizes the ClassicCars sold alert over the retained For Sale heading", () => {
+    const ad = {
+      ...parse("classiccars", "classiccars-catalog").listings[0],
+      id: "classiccars:CC-2104715",
+      sourceListingId: "CC-2104715",
+    };
+    const ctx = context("classiccars", ad.url);
+    const html = fixture("classiccars-2104715-detail");
+    const banner = `<div class="alert-mod error"><div class="alert-message">
+      <span class="caps b">This vehicle has been sold</span></div></div>`;
+    const sold = parseDetail(html.replace("<h1", banner + "<h1"), ad, ctx);
+    expect(sold).toMatchObject({
+      availability: "sold",
+      sourceAvailability: "sold",
+      fieldEvidence: {
+        availability: {
+          value: "sold",
+          observedAt: ctx.observedAt,
+          sourceUrl: ad.url,
+        },
+      },
+    });
+    expect(sold.statusEvidence).toContain("sold");
+    expect(() =>
+      parseDetail(banner + html, { ...ad, sourceListingId: "CC-999" }, ctx),
+    ).toThrow(/identity/);
+    const reopened = parseDetail(html, sold, {
+      ...ctx,
+      observedAt: "2026-09-12T00:00:00Z",
+    });
+    expect(reopened).toMatchObject({
+      sourceAvailability: "active",
+      statusEvidence: null,
+    });
+  });
+  it("ignores incidental sold text outside the ClassicCars status alert", () => {
+    const ad = parse("classiccars", "classiccars-catalog").listings[0];
+    const html = fixture("classiccars-2104715-detail").replace(
+      "<h1",
+      '<div class="p-description">This vehicle has been sold before.</div><h1',
+    );
+    expect(
+      parseDetail(
+        html,
+        { ...ad, sourceListingId: "CC-2104715" },
+        context("classiccars"),
+      ).sourceAvailability,
+    ).toBe("active");
+  });
   it("requires exact ClassicCars detail identity and preserves off-site uncertainty", () => {
     const rows = parse("classiccars", "classiccars-catalog").listings;
     const base = rows[0];

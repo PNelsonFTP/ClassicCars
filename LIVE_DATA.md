@@ -1,5 +1,9 @@
 # Live data
 
+## December 31 inventory refresh
+
+The [4:39 p.m. Central export](docs/validation/refresh-2026-12-31-comparison.md) contains 6,931 ads in 6,799 groups. Eight sources supplied 3,631 fresh observations of distinct ads, including 94 new IDs. All 2,987 default nationwide results were observed December 31. The 502 nearby results include 17 new ads and 16 price drops. The refresh verified 324 sold notices and corrected another 265 ads from older evidence.
+
 ## December 28 inventory refresh
 
 The [12:01 p.m. Central export](docs/validation/refresh-2026-12-28-comparison.md) contains 6,837 public ads in 6,706 groups. Collectors observed 3,349 distinct ads and added 52 IDs, including eight near Wheaton. They recorded 34 price decreases, four increases and two seller-reported sales. All 520 default nearby results were observed December 28.

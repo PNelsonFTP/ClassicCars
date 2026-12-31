@@ -22,6 +22,8 @@ Run collection on the local backend with an initialized database. A scan changes
 
 ## Listing evidence and missing pages
 
+ClassicCars sometimes leaves the original “For Sale” heading and asking price on a sold ad. After matching the listing ID and checking any canonical URL, the detail parser gives the site's explicit “This vehicle has been sold” alert priority over that heading. It records the detail observation date and keeps the advertised price as an asking price. Seller descriptions, similar listings, missing pages and absence from a catalog do not establish a sale. A later matching detail page can establish that a car is available again.
+
 For ClassicCars ads titled by year and Ford Mach 1 trim, the collector can recover the missing Mustang model from the start of the same card's structured description. The SKU must match the listing URL and the prefix must explicitly name Mustang and Mach 1. The original title and any tribute, clone or replica qualifier remain intact. The search category alone supplies no identity evidence.
 
 When an indexed detail task is blocked by HTTP 404 or 410 after the last sighting, search checks the ad ID, URL and attempt date. A matching missing page moves a previously active or unknown non-auction ad to **stale**. Use **More filters → Availability → stale** to inspect the ad and the link warning. This applies to static and connected search and alert matching. The source status, last observation and history remain unchanged. An updated URL or newer observation supersedes the warning. Timeouts and temporary server errors do not establish a missing page.

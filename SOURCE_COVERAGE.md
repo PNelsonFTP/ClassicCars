@@ -1,5 +1,9 @@
 # Source coverage
 
+## December 31, 2026
+
+Eight sources supplied 96 verified catalog pages. All 1,409 regional ClassicCars ads matched the nationwide scan. JWS Classics returned HTTP 404 on its homepage and catalog. The eight older JWS ads keep their December 23 dates. See [source totals and exceptions](docs/validation/refresh-2026-12-31-comparison.md#coverage).
+
 ## December 28, 2026
 
 Eight sources supplied 96 catalog pages. All 1,416 regional ClassicCars ads matched the national scan. JWS Classics failed to connect on three attempts and retains eight ads from December 23. See [per-source coverage and access status](docs/validation/refresh-2026-12-28-comparison.md#coverage).

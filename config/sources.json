@@ -564,9 +564,9 @@
     "name": "JWS Classics",
     "category": "Classic dealer",
     "url": "https://www.jwsclassics.com",
-    "status": "partial",
+    "status": "blocked",
     "scope": "Greendale, WI dealer catalog and sold archive",
-    "note": "Corrected Accept header fixes robots HTTP 406 \u2192 200. Catalog HTTP 200 separates Current Inventory and Recently Sold. Detail endpoint still HTTP 500.",
+    "note": "The dealer homepage and catalog returned HTTP 404 on December 31. Retained ads show their last successful observation dates.",
     "enabled": true,
     "origins": ["https://www.jwsclassics.com"],
     "inventory": ["https://www.jwsclassics.com/inventory/"],
@@ -574,11 +574,11 @@
     "delayMs": 10000,
     "access": {
       "method": "Deterministic public HTML",
-      "checkedAt": "2026-09-12T21:50:00Z",
-      "outcome": "Corrected Accept header fixes robots HTTP 406 \u2192 200. Catalog HTTP 200 separates Current Inventory and Recently Sold. Detail endpoint still HTTP 500.",
-      "nextStep": "Catalog collection is enabled. Retain unknown asks and sold labels; request a dealer export or repaired details for enrichment.",
+      "checkedAt": "2026-12-31T22:04:24.561Z",
+      "outcome": "The catalog returned HTTP 404. Previous successful catalogs distinguished current inventory from recently sold cars. Detail pages previously returned HTTP 500.",
+      "nextStep": "Verify a working dealer catalog or obtain a dealer export before refreshing these ads.",
       "evidenceUrls": [
-        "https://www.jwsclassics.com/robots.txt",
+        "https://www.jwsclassics.com/",
         "https://www.jwsclassics.com/inventory/"
       ]
     },

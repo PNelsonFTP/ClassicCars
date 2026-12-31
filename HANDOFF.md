@@ -1,5 +1,9 @@
 # MuscleScout handoff — 1.1.0
 
+## December 31 refresh
+
+See the [refresh and sold listing review](docs/validation/refresh-2026-12-31-comparison.md). ClassicCars detail parser v2 handles explicit sold alerts above retained For Sale headings. All previous default nationwide ads were checked. Two missing pages are stale. JWS Classics returned HTTP 404 for both its homepage and catalog. Verify a working catalog before reopening that checkpoint. Keep the existing 500 Classic and Autotrader review pauses.
+
 ## December 28 refresh
 
 All 520 default Wheaton results have a December 28 observation. See [coverage and checks](docs/validation/refresh-2026-12-28-comparison.md). ClassicCars recovered its timed-out detail. JWS Classics remained unreachable after cooldown. Its next eligible scan can resume the pending catalog. Keep the existing 500 Classic and Autotrader review pauses.

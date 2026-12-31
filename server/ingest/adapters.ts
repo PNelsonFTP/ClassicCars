@@ -1064,9 +1064,13 @@ export function parseDetail(
           ? parseAsk(admPrice)
           : l.askingPrice;
   let photos = l.photos,
-    availability = l.sourceAvailability || l.availability;
+    availability = l.sourceAvailability || l.availability,
+    statusEvidence = l.statusEvidence;
   let statusObserved = admSold;
-  if (admSold) availability = "sold";
+  if (admSold) {
+    availability = "sold";
+    statusEvidence = "Seller marks this ad SOLD in its detail price field.";
+  }
   if (l.sourceId === "jsmotors") {
     let matchedProduct = false;
     $('script[type="application/ld+json"]').each((_, el) => {
@@ -1098,9 +1102,21 @@ export function parseDetail(
   if (l.sourceId === "classiccars") {
     const og = absolute($('meta[property="og:image"]').attr("content"), l.url);
     if (og) photos = [og, ...photos.filter((p) => p !== og)];
-    if (/^For Sale:/i.test($("h1").text())) {
+    // ClassicCars keeps the original For Sale heading on sold detail pages.
+    const sold = $(".alert-mod.error > .alert-message > span.caps.b")
+      .toArray()
+      .some((el) =>
+        /^This vehicle has been sold\.?$/i.test(clean($(el).text())),
+      );
+    if (sold) {
+      statusObserved = true;
+      availability = "sold";
+      statusEvidence =
+        "ClassicCars marks this vehicle as sold on the detail page.";
+    } else if (/^For Sale:/i.test($("h1").text())) {
       statusObserved = true;
       availability = isAuction ? "unknown" : "active";
+      statusEvidence = null;
     }
   }
   if (l.sourceId === "nsclassics") {
@@ -1169,9 +1185,7 @@ export function parseDetail(
     availability,
     // This detail result is a source observation, not an age-projected display state.
     sourceAvailability: availability,
-    statusEvidence: admSold
-      ? "Seller marks this ad SOLD in its detail price field."
-      : l.statusEvidence,
+    statusEvidence,
     fieldEvidence,
     photos: photos.slice(0, 100),
     vehicleLocation: location,
@@ -1211,7 +1225,7 @@ export function parseDetail(
     lastObservedAt: ctx.observedAt,
     lastNetworkCheckedAt: ctx.lastNetworkCheckedAt,
     evidenceRef: ctx.hash,
-    parserVersion: `${l.sourceId}-detail-${l.sourceId === "admcars" ? "v2" : "v1"}`,
+    parserVersion: `${l.sourceId}-detail-${["admcars", "classiccars"].includes(l.sourceId) ? "v2" : "v1"}`,
     lastDetailObservedAt: ctx.observedAt,
   });
 }
