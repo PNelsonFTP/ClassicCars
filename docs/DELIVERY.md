@@ -1,8 +1,16 @@
 # MuscleScout 1.1.0 delivery
 
+## December 31 inventory refresh
+
+[MuscleScout](https://pnelsonftp.github.io/ClassicCars/) serves [commit d8c20af](https://github.com/PNelsonFTP/ClassicCars/commit/d8c20afb876c6dbae83faf3fbaff55272ab2830a) from the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/53050122035). The [refresh report](validation/refresh-2026-12-31-comparison.md) explains the sold listing correction and source exceptions. All 2,987 default nationwide ads and 502 default Wheaton ads were observed December 31.
+
+[Live verification](validation/github-pages-2026-12-31.json) matched 130 public data files to the release. Search, travel filters, saved choices, source coverage, images and details passed at desktop and mobile widths. The normal and fallback catalog tests each excluded the sold Kentwood Mustang from default results and found it under sold.
+
+All six [GitHub validation jobs](https://github.com/PNelsonFTP/ClassicCars/actions/runs/53050114385) passed. See the [CI record](validation/github-ci-2026-12-31.json).
+
 ## December 28 inventory refresh
 
-[MuscleScout](https://pnelsonftp.github.io/ClassicCars/) serves [commit 4781a2d](https://github.com/PNelsonFTP/ClassicCars/commit/4781a2dccae6294df3a8dfb3038152050eb57a72) from the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/52353913429). The [refresh report](validation/refresh-2026-12-28-comparison.md) covers 6,837 ads in 6,706 groups and identifies the unavailable sources. All 520 default Wheaton ads were observed December 28.
+[MuscleScout](https://pnelsonftp.github.io/ClassicCars/) served [commit 4781a2d](https://github.com/PNelsonFTP/ClassicCars/commit/4781a2dccae6294df3a8dfb3038152050eb57a72) from the [Pages deployment](https://github.com/PNelsonFTP/ClassicCars/actions/runs/52353913429). The [refresh report](validation/refresh-2026-12-28-comparison.md) covers 6,837 ads in 6,706 groups and identifies the unavailable sources. All 520 default Wheaton ads were observed December 28.
 
 [Live verification](validation/github-pages-2026-12-28.json) matched all 129 public data files against Git. The first card showed the new observation date on desktop and mobile. A separate 375-pixel check confirmed the first card loaded its 1280 × 960 photo. No missing site assets, runtime errors or horizontal overflow were observed.
 

@@ -1,5 +1,13 @@
 # Validation — 1.1.0
 
+## December 31 inventory refresh
+
+[Local verification](docs/validation/refresh-2026-12-31-comparison.md#local-verification) passed on the final export. [Live checks](docs/validation/github-pages-2026-12-31.json) verified 130 file hashes, the December 31 observation date and the four-hour search at widths of 1440, 390 and 375 pixels. No missing site assets, runtime errors or horizontal overflow were observed.
+
+A normal browser, a browser without built-in decompression and two simulated missing-file cases passed. The compatibility test initially expected the default of 502 ads after reloading. The site retained the selected estimated drive filter correctly. The revised check confirmed 333 ads after reload in all four cases. The live UI also showed the JWS failure, the archived 404 warning, the Mach 1 tribute label and the corrected sold Mustang.
+
+All six [GitHub jobs](docs/validation/github-ci-2026-12-31.json) passed on the release commit, covering Linux, Windows, macOS, the container and browser tests.
+
 ## December 28 inventory refresh
 
 [Local checks](docs/validation/refresh-2026-12-28-comparison.md#local-verification) passed on the December 28 export. [Live verification](docs/validation/github-pages-2026-12-28.json) covered 129 file hashes, 1440, 390 and 375 pixel widths, travel preferences, four starting cities, ZIP lookup, listing details, source coverage and shortlist persistence.

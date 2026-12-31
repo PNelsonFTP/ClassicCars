@@ -48,3 +48,7 @@ The Wheaton results gained 17 new ads and lost 35 marked sold. All 502 were obse
 ## Local verification
 
 Type checking, all 374 unit and integration tests, 26 desktop and mobile tests, isolated release checks and both static builds passed. All three SBOM documents passed validation. The [export review](public-export-review-2026-12-31.json) verified database redaction, all 70 detail chunks and both static outputs. The privacy scan covered 322 files.
+
+## Publication
+
+[GitHub Pages](https://github.com/PNelsonFTP/ClassicCars/actions/runs/53050122035) published [d8c20af](https://github.com/PNelsonFTP/ClassicCars/commit/d8c20afb876c6dbae83faf3fbaff55272ab2830a). [Live checks](github-pages-2026-12-31.json) verified all 130 data files against the release and checked three desktop and mobile widths. The closing documentation commit leaves the deployed application and data unchanged.
